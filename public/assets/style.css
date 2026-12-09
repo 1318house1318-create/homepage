@@ -191,3 +191,6 @@ p{margin:0}
 .grid3 .news-card .d{font-size:13px}
 .split .notice-list a{padding:13px 2px}
 .split .notice-list .nt{font-size:15px}
+.ext-links{display:flex;flex-wrap:wrap;gap:10px}
+.ext-links .btn{font-size:15px;background:#fff}
+.site-footer .nts{background:#fff;font-size:14px;align-self:flex-start}

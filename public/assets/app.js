@@ -15,6 +15,7 @@ const SITE = {
   kakao: '#', // 카카오톡 채널 주소를 넣어 주세요
   applyForm: '#', // 프로그램 신청 구글폼 주소
   donate: 'support.html',
+  hometax: 'https://hometax.go.kr/websquare/websquare.html?w2xPath=/ui/pp/index_pp.xml&tmIdx=47&tm2lIdx=4710000000&tm3lIdx=4710010000', // 국세청 공익법인 결산서류 공시
   naeilConsult: '#' // 내일더하기 입학 상담 신청 주소
 };
 
@@ -72,6 +73,7 @@ function renderChrome() {
         <a href="${SITE.instagram}">인스타그램</a>
         <a href="${SITE.facebook}">페이스북</a>
       </nav>
+      <a class="btn btn-line nts" href="${SITE.hometax}" target="_blank" rel="noopener">국세청 공익법인 결산서류 공시 ↗</a>
     </div>`;
   document.body.append(footer);
 }
