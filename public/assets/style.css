@@ -202,3 +202,12 @@ p{margin:0}
 .sp-2{background:#E2ECF8;color:#2B5A93}
 .sp-3{background:#FBF0CF;color:#7A5A00}
 .nav{gap:4px 20px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+.space-logo{width:100%;max-width:360px;height:auto}
+.card-logo{width:100%;max-width:220px;height:auto;margin-bottom:4px}
+.logo-card{background:#fff;border-radius:18px;padding:14px 18px;display:inline-flex;align-self:flex-start}
+.logo-card img{width:100%;max-width:320px;height:auto}
+.logo-card.small{padding:8px 12px;border-radius:12px}
+.logo-card.small img{max-width:180px}
+.ci{display:flex;flex-wrap:wrap;gap:40px;align-items:center}
+.ci-mark{width:200px;height:200px;border-radius:24px;background:#EEF1F6}
