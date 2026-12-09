@@ -32,11 +32,11 @@ function parseEvents(html) {
 }
 
 function parsePhotos(html) {
-  const list = (html.match(/<ul class="list_photo">([\s\S]*?)<\/ul>/) || [])[1] || '';
+  const list = (html.match(/<ul[^>]*class="(?:list_photo|lst-photo)"[^>]*>([\s\S]*?)<\/ul>/) || [])[1] || '';
   return [...list.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map(([, li]) => {
     const a = li.match(/href="([^"]*read\.htm[^"]*)"/);
     const img = li.match(/<img[^>]+src="([^"]+)"/);
-    const t = li.match(/<p class="subject">([\s\S]*?)<\/p>/);
+    const t = li.match(/<p class="subject">([\s\S]*?)<\/p>/) || li.match(/<div class="title">([\s\S]*?)<\/div>/) || li.match(/<img[^>]+alt="([^"]*)"/);
     if (!a) return null;
     return { title: clean(t ? t[1] : ''), thumb: img ? BASE + img[1] : null, url: BASE + a[1].replace(/&amp;/g, '&') };
   }).filter(Boolean);
