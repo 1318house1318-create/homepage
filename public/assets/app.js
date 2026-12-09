@@ -21,7 +21,9 @@ const SITE = {
 
 const NAV = [
   ['about.html', '법인소개'],
-  ['space.html', '공간'],
+  ['space.html#chungka', '청카'],
+  ['space.html#ding2', '딩가동2번지'],
+  ['space.html#ding4', '딩가동4번지'],
   ['naeil.html', '내일더하기'],
   ['news.html', '소식'],
   ['index.html#video', '영상']
@@ -48,7 +50,7 @@ function renderChrome() {
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
       <nav class="nav" aria-label="주 메뉴">
-        ${NAV.map(([h, t]) => `<a href="${h}" class="${here === h ? 'on' : ''}">${t}</a>`).join('')}
+        ${NAV.map(([h, t]) => `<a href="${h}" class="${here === h.split('#')[0] && !h.includes('#') ? 'on' : ''}">${t}</a>`).join('')}
         <a class="btn btn-accent" href="${SITE.donate}">꿈 후원하기</a>
       </nav>
     </div>`;
@@ -173,7 +175,12 @@ async function renderSlider(el) {
 /* ---------- 공지 목록 ---------- */
 async function renderNotices(el) {
   const items = (await getNews()).filter(p => (p.tags || []).includes('공지') && !(p.tags || []).includes('보관')).slice(0, Number(el.dataset.limit || 5));
-  el.innerHTML = items.length ? items.map(p => `<li><a href="post.html?id=${encodeURIComponent(p.id)}"><span class="nt">${esc(p.title)}</span><span class="nd">${fmtDate(p.date)}</span></a></li>`).join('') : '<li class="muted">아직 공지가 없어요.</li>';
+  const SPACES = ['딩가동2번지', '딩가동4번지', '청카', '내일더하기'];
+  el.innerHTML = items.length ? items.map(p => {
+    const sp = SPACES.find(t => (p.tags || []).includes(t));
+    const badge = sp ? `<span class="sp sp-${SPACES.indexOf(sp)}">${esc(sp)}</span>` : '';
+    return `<li><a href="post.html?id=${encodeURIComponent(p.id)}">${badge}<span class="nt">${esc(p.title)}</span><span class="nd">${fmtDate(p.date)}</span></a></li>`;
+  }).join('') : '<li class="muted">아직 공지가 없어요.</li>';
 }
 
 /* ---------- 연혁 ---------- */

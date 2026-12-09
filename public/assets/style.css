@@ -194,3 +194,11 @@ p{margin:0}
 .ext-links{display:flex;flex-wrap:wrap;gap:10px}
 .ext-links .btn{font-size:15px;background:#fff}
 .site-footer .nts{background:#fff;font-size:14px;align-self:flex-start}
+.notice-list a{align-items:center}
+.notice-list .nt{flex:1 1 auto;min-width:0}
+.sp{flex:0 0 auto;font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;white-space:nowrap}
+.sp-0{background:#E3F1E6;color:#2E6B3A}
+.sp-1{background:#EEE6F6;color:#5B3A86}
+.sp-2{background:#E2ECF8;color:#2B5A93}
+.sp-3{background:#FBF0CF;color:#7A5A00}
+.nav{gap:4px 20px}
