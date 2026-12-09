@@ -75,11 +75,27 @@ for board, v in data['boards'].items():
         for pat, tag in KEYWORDS:
             if re.search(pat, text) and tag not in tags:
                 tags.append(tag)
+        if re.search(r'딩포|사이좋은', title) and '딩가동4번지' not in tags:
+            tags.append('딩가동4번지')
         # 제목에 딩가동4번지가 명확히 없으면, 딩가동4번지 꼬리표 대신 청카로 (대표님 요청)
-        if '딩가동4번지' in tags and not re.search(r'딩가동\s*4|딩4', title):
+        if '딩가동4번지' in tags and not re.search(r'딩가동\s*4|딩4|딩포|사이좋은', title):
             tags.remove('딩가동4번지')
             if not board.startswith('딩2') and '청카' not in tags:
                 tags.append('청카')
+        # 청소년활동 게시판 정리 (대표님 요청): 딩가동2번지 관련 단어가 제목에 있으면 딩가동2번지, 아니면 청카
+        D2 = r'딩가동\s*2|딩2|똑딱스|공간활동|나두해|재능나눔축제'
+        if re.search(D2, title):
+            for t in ('청카',):
+                if t in tags: tags.remove(t)
+            if '딩가동2번지' not in tags: tags.append('딩가동2번지')
+        elif '딩가동2번지' in tags and not board.startswith('딩2'):
+            tags.remove('딩가동2번지')
+            if board == '청소년활동' and '청카' not in tags and '내일더하기' not in title:
+                tags.append('청카')
+        if board == '청소년활동' and not re.search(D2, title) and '내일더하기' not in title and '딩가동4번지' not in tags and '청카' not in tags:
+            tags.append('청카')
+        if board == '청소년활동' and ('딩가동2번지' in tags or '딩가동4번지' in tags) and '청카' in tags:
+            tags.remove('청카')
         if OLD_COVID.search(text) and p['datetime'] < '2022-07-01':
             tags.append('보관')
         cover_full = p.get('thumb') or first_img(body)

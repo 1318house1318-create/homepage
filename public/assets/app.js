@@ -106,6 +106,8 @@ async function getNews() {
 // 메인 화면에서 빼는 글: '메인제외' 꼬리표, 예전 딩가동2번지 게시판 글
 function mainOk(p) {
   const t = p.tags || [];
+  // 예전 글 중 딩가동2번지 글은 메인에서 뺌 (새 글은 '메인제외' 꼬리표로 조절)
+  if (p.archive && t.includes('딩가동2번지')) return false;
   return !t.includes('메인제외') && !t.includes('보관') && !String(p.board || '').startsWith('딩2');
 }
 
