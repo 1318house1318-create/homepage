@@ -170,3 +170,9 @@ p{margin:0}
 .hy h3{font-size:22px;color:var(--accent)}
 .hy ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px}
 .hy .md{display:inline-block;min-width:62px;color:var(--muted);font-variant-numeric:tabular-nums;margin-right:6px}
+.logo img{height:40px;width:auto;mix-blend-mode:multiply}
+.more-btn{display:flex;margin:36px auto 0;min-width:180px}
+.count{margin:-12px 0 20px;font-size:14px}
+.post .body div{margin-bottom:4px}
+.post .body img{max-width:100%;height:auto}
+.more-btn[hidden]{display:none}

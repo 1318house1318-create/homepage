@@ -4,6 +4,7 @@
    링크나 연락처를 바꾸려면 아래 SITE 값만 고치면 됩니다. */
 
 const SITE = {
+  logo: 'https://lh3.googleusercontent.com/zflf3KAT9iN9RufmbSyr9-BjJlGndfUYl07rbpS8-Pfon6h-BY8uJstsRAcf3K5IjW9lji3wsNNAJml6WEabb_xuPer8OtBfg7BoCI3tXrAVTPAsF13l',
   name: '사단법인 1318상상발전소',
   address: '서울시 중랑구 중랑역로 142 지층 (묵동 250-13 B1)',
   phone: 'T. 02-424-7901 · FAX. 02-979-1997 · 대표 박상용',
@@ -41,7 +42,7 @@ function renderChrome() {
   header.className = 'site-header';
   header.innerHTML = `
     <div class="wrap">
-      <a class="logo" href="index.html">1318<span>상상</span>발전소</a>
+      <a class="logo" href="index.html"><img src="${SITE.logo}" alt="사단법인 1318상상발전소" width="512" height="111"></a>
       <button class="menu-toggle" aria-label="메뉴 열기" aria-expanded="false">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -87,7 +88,13 @@ async function getJSON(primary, fallback) {
 }
 let newsCache;
 async function getNews() {
-  if (!newsCache) newsCache = getJSON('/api/news', 'data/news.json').then(d => (d && d.items) || []);
+  if (!newsCache) newsCache = Promise.all([
+    getJSON('/api/news', 'data/news.json'),
+    getJSON('data/archive/index.json', null)
+  ]).then(([live, old]) => {
+    const items = [...((live && live.items) || []), ...((old && old.items) || [])];
+    return items.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+  });
   return newsCache;
 }
 
@@ -190,18 +197,31 @@ async function renderVideos(el) {
 
 /* ---------- 소식 목록 페이지 ---------- */
 async function renderNewsPage(el) {
-  const tags = ['전체', '청소년활동', '공지', '청카', '딩가동2번지', '딩가동4번지', '내일더하기'];
+  const tags = ['전체', '청소년활동', '공지', '청카', '딩가동2번지', '딩가동4번지', '내일더하기', '열린게시판', '예산공개'];
   const bar = document.querySelector('[data-filters]');
   let current = qs('tag') || '전체';
   const draw = async () => {
     bar.innerHTML = tags.map(t => `<button type="button" class="${t === current ? 'on' : ''}" data-t="${t}">${t}</button>`).join('');
     el.dataset.tag = current === '전체' ? '' : current;
+    el.dataset.limit = String(shown);
     await renderNews(el);
+    const all = (await getNews()).filter(p => !(p.tags || []).includes('보관') && (current === '전체' || (p.tags || []).includes(current)));
+    moreBtn.hidden = all.length <= shown;
+    count.textContent = `${all.length}개의 글`;
   };
+  let shown = 30;
+  const moreBtn = document.createElement('button');
+  moreBtn.type = 'button'; moreBtn.className = 'btn btn-line more-btn'; moreBtn.textContent = '더 보기';
+  moreBtn.addEventListener('click', () => { shown += 30; draw(); });
+  el.after(moreBtn);
+  const count = document.createElement('p');
+  count.className = 'muted count';
+  bar.after(count);
   bar.addEventListener('click', e => {
     const b = e.target.closest('button');
     if (!b) return;
     current = b.dataset.t;
+    shown = 30;
     history.replaceState(null, '', current === '전체' ? 'news.html' : `news.html?tag=${encodeURIComponent(current)}`);
     draw();
   });
@@ -211,7 +231,9 @@ async function renderNewsPage(el) {
 /* ---------- 글 상세 ---------- */
 async function renderPost(el) {
   const id = qs('id');
-  let post = id ? await getJSON(`/api/post/${encodeURIComponent(id)}`, null) : null;
+  let post = null;
+  if (id && id.startsWith('cl-')) post = await getJSON(`data/archive/posts/${encodeURIComponent(id)}.json`, null);
+  else if (id) post = await getJSON(`/api/post/${encodeURIComponent(id)}`, null);
   if (!post) {
     const p = (await getNews()).find(x => x.id === id);
     if (p) post = { ...p, html: `<p>${esc(p.summary || '')}</p>${p.source ? `<p><a class="more" href="${esc(p.source)}">원문 전체 보기 →</a></p>` : ''}` };
