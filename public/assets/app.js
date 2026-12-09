@@ -185,6 +185,19 @@ async function renderNotices(el) {
   }).join('') : '<li class="muted">아직 공지가 없어요.</li>';
 }
 
+/* ---------- 딩가동 사이트 글 ---------- */
+async function renderDingga(el) {
+  const data = await getJSON(`/api/dingga?space=${el.dataset.dingga}`, null);
+  if (!data || (!(data.events || []).length && !(data.photos || []).length)) { el.innerHTML = ''; return; }
+  const photos = (data.photos || []).slice(0, 4).map(p => `<a class="news-card" href="${esc(p.url)}" target="_blank" rel="noopener">
+      <div class="thumb" style="${p.thumb ? `background-image:url('${esc(p.thumb)}')` : ''}" role="img" aria-label="${esc(p.title)}"></div>
+      <span class="t">${esc(p.title)}</span></a>`).join('');
+  const events = (data.events || []).slice(0, 4).map(e => `<li><a href="${esc(e.url)}" target="_blank" rel="noopener"><span class="nt">${esc(e.title)}</span><span class="nd">${esc(e.date)}</span></a></li>`).join('');
+  el.innerHTML = `<h3 style="margin-top:28px">딩가동 사이트 최신 글 <span class="muted" style="font-size:14px;font-weight:500">자동으로 가져와요</span></h3>
+    ${photos ? `<div class="grid4 dingga-photos" style="margin-top:14px">${photos}</div>` : ''}
+    ${events ? `<ul class="notice-list" style="margin-top:18px">${events}</ul>` : ''}`;
+}
+
 /* ---------- 연혁 ---------- */
 async function renderHistory(el) {
   const data = await getJSON('data/history.json', null) || [];
@@ -268,7 +281,32 @@ async function renderPost(el) {
     <a class="more" href="news.html">← 소식 목록</a>
     <h1 style="margin-top:20px">${esc(post.title)}</h1>
     <div class="meta">${fmtDate(post.date)} ${(post.tags || []).map(t => `<a class="tag" href="news.html?tag=${encodeURIComponent(t)}">${esc(t)}</a>`).join('')}</div>
-    <div class="body">${post.html || ''}</div>`;
+    <div class="body">${post.html || ''}</div>
+    <div class="share">
+      <button type="button" class="btn btn-line" id="blog-copy">네이버 블로그용 복사</button>
+      <button type="button" class="btn btn-line" id="link-copy">글 주소 복사</button>
+      <span class="muted" id="copy-msg" role="status"></span>
+    </div>`;
+  const msg = el.querySelector('#copy-msg');
+  const say = t => { msg.textContent = t; setTimeout(() => { msg.textContent = ''; }, 4000); };
+  const pageUrl = location.href;
+  el.querySelector('#link-copy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(pageUrl); say('주소를 복사했어요.'); } catch (e) { say('복사하지 못했어요. 주소창의 주소를 직접 복사해 주세요.'); }
+  });
+  el.querySelector('#blog-copy').addEventListener('click', async () => {
+    const html = `<h2>${esc(post.title)}</h2>${post.html || ''}<p><br></p><p>원문: <a href="${esc(pageUrl)}">${esc(pageUrl)}</a></p><p>#1318상상발전소 #청소년 #중랑구</p>`;
+    const text = el.querySelector('.body').innerText + `\n\n원문: ${pageUrl}`;
+    try {
+      await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([text], { type: 'text/plain' }) })]);
+      say('복사했어요. 네이버 블로그 글쓰기 화면 본문에 붙여넣기(Ctrl+V) 하세요.');
+    } catch (e) {
+      const box = document.createElement('div'); box.contentEditable = 'true'; box.innerHTML = html;
+      box.style.cssText = 'position:fixed;left:-9999px'; document.body.append(box);
+      const r = document.createRange(); r.selectNodeContents(box); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      const ok = document.execCommand('copy'); box.remove(); sel.removeAllRanges();
+      say(ok ? '복사했어요. 네이버 블로그 글쓰기 화면에 붙여넣기 하세요.' : '복사하지 못했어요.');
+    }
+  });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -276,6 +314,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-slider]').forEach(renderSlider);
   document.querySelectorAll('[data-history]').forEach(renderHistory);
   document.querySelectorAll('[data-notice]').forEach(renderNotices);
+  document.querySelectorAll('[data-dingga]').forEach(renderDingga);
   document.querySelectorAll('[data-news]').forEach(renderNews);
   document.querySelectorAll('[data-videos]').forEach(renderVideos);
   document.querySelectorAll('[data-news-page]').forEach(renderNewsPage);
