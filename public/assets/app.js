@@ -1,0 +1,181 @@
+/* 1318상상발전소 홈페이지 공통 스크립트
+   - 머리글/바닥글을 모든 페이지에 넣고
+   - 노션 '소식'과 유튜브 최신 영상을 불러와 화면에 그립니다.
+   링크나 연락처를 바꾸려면 아래 SITE 값만 고치면 됩니다. */
+
+const SITE = {
+  name: '사단법인 1318상상발전소',
+  address: '서울시 중랑구 중랑역로 142 지층 (묵동 250-13 B1)',
+  phone: 'T. 02-424-7901 / 02-6212-7903~7905 · P. 02-979-1997',
+  youtube: 'https://www.youtube.com/@1318house',
+  instagram: 'https://www.instagram.com/1318_house',
+  facebook: 'https://www.facebook.com/1318house',
+  kakao: '#', // 카카오톡 채널 주소를 넣어 주세요
+  applyForm: '#', // 프로그램 신청 구글폼 주소
+  donate: 'support.html',
+  naeilConsult: '#' // 내일더하기 입학 상담 신청 주소
+};
+
+const NAV = [
+  ['about.html', '법인소개'],
+  ['space.html', '공간'],
+  ['naeil.html', '내일더하기'],
+  ['news.html', '소식'],
+  ['index.html#video', '영상']
+];
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function fmtDate(d) {
+  if (!d) return '';
+  const [y, m, day] = d.slice(0, 10).split('-');
+  return `${y}. ${Number(m)}. ${Number(day)}.`;
+}
+function qs(name) { return new URLSearchParams(location.search).get(name); }
+
+function renderChrome() {
+  const here = location.pathname.split('/').pop() || 'index.html';
+  const header = document.createElement('header');
+  header.className = 'site-header';
+  header.innerHTML = `
+    <div class="wrap">
+      <a class="logo" href="index.html">1318<span>상상</span>발전소</a>
+      <button class="menu-toggle" aria-label="메뉴 열기" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="nav" aria-label="주 메뉴">
+        ${NAV.map(([h, t]) => `<a href="${h}" class="${here === h ? 'on' : ''}">${t}</a>`).join('')}
+        <a class="btn btn-accent" href="${SITE.donate}">꿈 후원하기</a>
+      </nav>
+    </div>`;
+  document.body.prepend(header);
+  const btn = header.querySelector('.menu-toggle');
+  const nav = header.querySelector('.nav');
+  btn.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  });
+
+  const footer = document.createElement('footer');
+  footer.className = 'site-footer';
+  footer.innerHTML = `
+    <div class="wrap">
+      <div><strong>${SITE.name}</strong><br>${SITE.address}<br>${SITE.phone}</div>
+      <nav aria-label="하단 메뉴">
+        <a href="about.html#budget">예산공개</a>
+        <a href="about.html#people">조직도 및 연락처</a>
+        <a href="about.html#map">오시는 길</a>
+        <a href="${SITE.youtube}">유튜브</a>
+        <a href="${SITE.instagram}">인스타그램</a>
+        <a href="${SITE.facebook}">페이스북</a>
+      </nav>
+    </div>`;
+  document.body.append(footer);
+}
+
+/* ---------- 데이터 ---------- */
+async function getJSON(primary, fallback) {
+  try {
+    const r = await fetch(primary, { headers: { accept: 'application/json' } });
+    if (r.ok && (r.headers.get('content-type') || '').includes('json')) return await r.json();
+  } catch (e) {}
+  if (!fallback) return null;
+  const r = await fetch(fallback);
+  return r.ok ? r.json() : null;
+}
+let newsCache;
+async function getNews() {
+  if (!newsCache) newsCache = getJSON('/api/news', 'data/news.json').then(d => (d && d.items) || []);
+  return newsCache;
+}
+
+/* ---------- 소식 카드 ---------- */
+function newsCard(p) {
+  const img = p.cover ? `style="background-image:url('${esc(p.cover)}')"` : '';
+  const tags = (p.tags || []).filter(t => t !== '청소년활동' && t !== '보관').slice(0, 2);
+  return `<a class="news-card" href="post.html?id=${encodeURIComponent(p.id)}">
+    <div class="thumb" ${img} role="img" aria-label="${esc(p.title)} 대표 사진"></div>
+    <div class="tags">${(tags.length ? tags : (p.tags || []).slice(0, 1)).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+    <span class="t">${esc(p.title)}</span>
+    <span class="d">${fmtDate(p.date)}</span>
+  </a>`;
+}
+async function renderNews(el) {
+  const tag = el.dataset.tag;
+  const limit = Number(el.dataset.limit || 0);
+  let items = (await getNews()).filter(p => !(p.tags || []).includes('보관'));
+  if (tag) items = items.filter(p => (p.tags || []).includes(tag));
+  if (limit) items = items.slice(0, limit);
+  el.innerHTML = items.length ? items.map(newsCard).join('') : `<div class="empty">아직 올라온 소식이 없어요.</div>`;
+}
+
+/* ---------- 유튜브 ---------- */
+function videoCard(v) {
+  return `<div class="video">
+    <div class="frame">
+      <img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" loading="lazy">
+      <button class="play" data-id="${esc(v.id)}" aria-label="${esc(v.title || '영상')} 재생">
+        <span><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+      </button>
+    </div>
+    <span class="vt">${esc(v.title || '')}</span>
+  </div>`;
+}
+async function renderVideos(el) {
+  let data = await getJSON('/api/videos', 'data/videos.json');
+  if (!data || !(data.items || []).length) data = await getJSON('data/videos.json', null);
+  const items = ((data && data.items) || []).slice(0, Number(el.dataset.limit || 3));
+  el.innerHTML = items.map(videoCard).join('');
+  el.addEventListener('click', e => {
+    const b = e.target.closest('.play');
+    if (!b) return;
+    const f = b.parentElement;
+    f.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.id}?autoplay=1" title="유튜브 영상" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+  });
+}
+
+/* ---------- 소식 목록 페이지 ---------- */
+async function renderNewsPage(el) {
+  const tags = ['전체', '청소년활동', '공지', '청카', '딩가동2번지', '딩가동4번지', '내일더하기'];
+  const bar = document.querySelector('[data-filters]');
+  let current = qs('tag') || '전체';
+  const draw = async () => {
+    bar.innerHTML = tags.map(t => `<button type="button" class="${t === current ? 'on' : ''}" data-t="${t}">${t}</button>`).join('');
+    el.dataset.tag = current === '전체' ? '' : current;
+    await renderNews(el);
+  };
+  bar.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    current = b.dataset.t;
+    history.replaceState(null, '', current === '전체' ? 'news.html' : `news.html?tag=${encodeURIComponent(current)}`);
+    draw();
+  });
+  draw();
+}
+
+/* ---------- 글 상세 ---------- */
+async function renderPost(el) {
+  const id = qs('id');
+  let post = id ? await getJSON(`/api/post/${encodeURIComponent(id)}`, null) : null;
+  if (!post) {
+    const p = (await getNews()).find(x => x.id === id);
+    if (p) post = { ...p, html: `<p>${esc(p.summary || '')}</p>${p.source ? `<p><a class="more" href="${esc(p.source)}">원문 전체 보기 →</a></p>` : ''}` };
+  }
+  if (!post) { el.innerHTML = '<div class="empty">글을 찾을 수 없어요.</div>'; return; }
+  document.title = `${post.title} | 1318상상발전소`;
+  el.innerHTML = `
+    <a class="more" href="news.html">← 소식 목록</a>
+    <h1 style="margin-top:20px">${esc(post.title)}</h1>
+    <div class="meta">${fmtDate(post.date)} ${(post.tags || []).map(t => `<a class="tag" href="news.html?tag=${encodeURIComponent(t)}">${esc(t)}</a>`).join('')}</div>
+    <div class="body">${post.html || ''}</div>`;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderChrome();
+  document.querySelectorAll('[data-news]').forEach(renderNews);
+  document.querySelectorAll('[data-videos]').forEach(renderVideos);
+  document.querySelectorAll('[data-news-page]').forEach(renderNewsPage);
+  document.querySelectorAll('[data-post]').forEach(renderPost);
+});
