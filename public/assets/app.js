@@ -99,6 +99,12 @@ async function getNews() {
 }
 
 /* ---------- 소식 카드 ---------- */
+// 메인 화면에서 빼는 글: '메인제외' 꼬리표, 예전 딩가동2번지 게시판 글
+function mainOk(p) {
+  const t = p.tags || [];
+  return !t.includes('메인제외') && !t.includes('보관') && !String(p.board || '').startsWith('딩2');
+}
+
 function newsCard(p) {
   const img = p.cover ? `style="background-image:url('${esc(p.cover)}')"` : '';
   const tags = (p.tags || []).filter(t => t !== '청소년활동' && t !== '보관').slice(0, 2);
@@ -114,6 +120,7 @@ async function renderNews(el) {
   const limit = Number(el.dataset.limit || 0);
   let items = (await getNews()).filter(p => !(p.tags || []).includes('보관'));
   if (tag) items = items.filter(p => (p.tags || []).includes(tag));
+  if ('main' in el.dataset) items = items.filter(mainOk);
   if (limit) items = items.slice(0, limit);
   el.innerHTML = items.length ? items.map(newsCard).join('') : `<div class="empty">아직 올라온 소식이 없어요.</div>`;
 }
@@ -122,7 +129,7 @@ async function renderNews(el) {
 /* ---------- 메인 슬라이드 ---------- */
 // 노션에서 '메인' 꼬리표를 단 글이 있으면 그 글들을, 없으면 사진이 있는 최신 글 6개를 돌려 보여줍니다.
 async function renderSlider(el) {
-  const all = (await getNews()).filter(p => p.cover && !(p.tags || []).includes('보관'));
+  const all = (await getNews()).filter(p => p.cover && mainOk(p));
   const picked = all.filter(p => (p.tags || []).includes('메인'));
   const items = (picked.length ? picked : all).slice(0, 6);
   if (!items.length) { el.remove(); return; }
