@@ -7,7 +7,7 @@ export async function onRequestGet({ env, request }) {
       const items = [];
       let cursor;
       do {
-        const r = await notion(env, `databases/${env.NOTION_DB}/query`, {
+        const r = await notion(env, `databases/${String(env.NOTION_DB || '').trim()}/query`, {
           filter: { property: '게시', checkbox: { equals: true } },
           sorts: [{ property: '게시일', direction: 'descending' }],
           page_size: 100,
