@@ -280,4 +280,10 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-videos]').forEach(renderVideos);
   document.querySelectorAll('[data-news-page]').forEach(renderNewsPage);
   document.querySelectorAll('[data-post]').forEach(renderPost);
+  // 소식이 늦게 불러와져도 메뉴에서 고른 공간(#ding2 등) 위치로 정확히 이동
+  if (location.hash) {
+    const go = () => { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); };
+    getNews().then(() => setTimeout(go, 300));
+  }
 });
+window.addEventListener('hashchange', () => { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); });
