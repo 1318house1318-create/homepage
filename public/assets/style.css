@@ -176,3 +176,8 @@ p{margin:0}
 .post .body div{margin-bottom:4px}
 .post .body img{max-width:100%;height:auto}
 .more-btn[hidden]{display:none}
+.notice-list{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.notice-list li{border-bottom:1px solid var(--line)}
+.notice-list a{display:flex;justify-content:space-between;gap:16px;padding:16px 4px;min-height:44px}
+.notice-list .nt{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.notice-list .nd{flex:0 0 auto;color:var(--muted);font-size:14px}

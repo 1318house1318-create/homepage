@@ -161,6 +161,12 @@ async function renderSlider(el) {
   start();
 }
 
+/* ---------- 공지 목록 ---------- */
+async function renderNotices(el) {
+  const items = (await getNews()).filter(p => (p.tags || []).includes('공지') && !(p.tags || []).includes('보관')).slice(0, Number(el.dataset.limit || 5));
+  el.innerHTML = items.length ? items.map(p => `<li><a href="post.html?id=${encodeURIComponent(p.id)}"><span class="nt">${esc(p.title)}</span><span class="nd">${fmtDate(p.date)}</span></a></li>`).join('') : '<li class="muted">아직 공지가 없어요.</li>';
+}
+
 /* ---------- 연혁 ---------- */
 async function renderHistory(el) {
   const data = await getJSON('data/history.json', null) || [];
@@ -251,6 +257,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderChrome();
   document.querySelectorAll('[data-slider]').forEach(renderSlider);
   document.querySelectorAll('[data-history]').forEach(renderHistory);
+  document.querySelectorAll('[data-notice]').forEach(renderNotices);
   document.querySelectorAll('[data-news]').forEach(renderNews);
   document.querySelectorAll('[data-videos]').forEach(renderVideos);
   document.querySelectorAll('[data-news-page]').forEach(renderNewsPage);
