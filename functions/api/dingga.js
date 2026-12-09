@@ -49,7 +49,11 @@ export async function onRequestGet({ request }) {
   return cached(request, 1800, async () => {
     try {
       const [ev, ph] = await Promise.all([page(b.events), page(b.photos)]);
-      return json({ events: parseEvents(ev).slice(0, 6), photos: parsePhotos(ph).slice(0, 8), site: `${BASE}/bbs/${b.photos}` }, 1800);
+      let photos = parsePhotos(ph);
+      let events = parseEvents(ev);
+      // 갤러리가 사진형이 아니라 목록형으로 나오는 경우(딩가동4번지 등) 행사 목록에 합칩니다.
+      if (!photos.length) events = [...parseEvents(ph), ...events].sort((a, c) => String(c.date).localeCompare(String(a.date)));
+      return json({ events: events.slice(0, 6), photos: photos.slice(0, 8), site: `${BASE}/bbs/${b.photos}` }, 1800);
     } catch (e) {
       return json({ events: [], photos: [], error: String(e.message || e) }, 120);
     }
