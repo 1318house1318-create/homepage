@@ -110,6 +110,49 @@ async function renderNews(el) {
   el.innerHTML = items.length ? items.map(newsCard).join('') : `<div class="empty">아직 올라온 소식이 없어요.</div>`;
 }
 
+
+/* ---------- 메인 슬라이드 ---------- */
+// 노션에서 '메인' 꼬리표를 단 글이 있으면 그 글들을, 없으면 사진이 있는 최신 글 6개를 돌려 보여줍니다.
+async function renderSlider(el) {
+  const all = (await getNews()).filter(p => p.cover && !(p.tags || []).includes('보관'));
+  const picked = all.filter(p => (p.tags || []).includes('메인'));
+  const items = (picked.length ? picked : all).slice(0, 6);
+  if (!items.length) { el.remove(); return; }
+  const slides = el.querySelector('.slides');
+  const dots = el.querySelector('.dots');
+  slides.innerHTML = items.map((p, i) => `
+    <div class="slide${i === 0 ? ' on' : ''}" style="background-image:url('${esc(p.cover)}')" role="group" aria-roledescription="슬라이드" aria-label="${i + 1} / ${items.length}">
+      <div class="cap"><div class="wrap">
+        <span class="tag-pill">${esc((p.tags || []).find(t => t !== '메인') || '소식')}</span>
+        <h2>${esc(p.title)}</h2>
+        <span class="d">${fmtDate(p.date)}</span>
+        <a class="more" href="post.html?id=${encodeURIComponent(p.id)}">자세히 보기 →</a>
+      </div></div>
+    </div>`).join('');
+  dots.innerHTML = items.map((p, i) => `<button type="button" role="tab" aria-selected="${i === 0}" aria-label="${i + 1}번째 소식"><span></span></button>`).join('');
+  let cur = 0, timer = null, paused = false;
+  const show = n => {
+    cur = (n + items.length) % items.length;
+    slides.querySelectorAll('.slide').forEach((s, i) => s.classList.toggle('on', i === cur));
+    dots.querySelectorAll('button').forEach((d, i) => d.setAttribute('aria-selected', i === cur));
+  };
+  const start = () => { clearInterval(timer); if (!paused && items.length > 1) timer = setInterval(() => show(cur + 1), 5000); };
+  dots.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; show([...dots.children].indexOf(b)); start(); });
+  el.querySelector('.prev').addEventListener('click', () => { show(cur - 1); start(); });
+  el.querySelector('.next').addEventListener('click', () => { show(cur + 1); start(); });
+  const pb = el.querySelector('.pause');
+  pb.addEventListener('click', () => {
+    paused = !paused;
+    pb.setAttribute('aria-label', paused ? '자동 넘김 다시 시작' : '자동 넘김 멈추기');
+    pb.innerHTML = paused
+      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'
+      : '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>';
+    start();
+  });
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) paused = true;
+  start();
+}
+
 /* ---------- 유튜브 ---------- */
 function videoCard(v) {
   return `<div class="video">
@@ -174,6 +217,7 @@ async function renderPost(el) {
 
 document.addEventListener('DOMContentLoaded', () => {
   renderChrome();
+  document.querySelectorAll('[data-slider]').forEach(renderSlider);
   document.querySelectorAll('[data-news]').forEach(renderNews);
   document.querySelectorAll('[data-videos]').forEach(renderVideos);
   document.querySelectorAll('[data-news-page]').forEach(renderNewsPage);
