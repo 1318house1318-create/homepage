@@ -6,7 +6,8 @@
 const SITE = {
   name: '사단법인 1318상상발전소',
   address: '서울시 중랑구 중랑역로 142 지층 (묵동 250-13 B1)',
-  phone: 'T. 02-424-7901 / 02-6212-7903~7905 · P. 02-979-1997',
+  phone: 'T. 02-424-7901 · FAX. 02-979-1997 · 대표 박상용',
+  regno: '고유번호 122-82-33151 · tkdtkd1318@naver.com',
   youtube: 'https://www.youtube.com/@1318house',
   instagram: 'https://www.instagram.com/1318_house',
   facebook: 'https://www.facebook.com/1318house',
@@ -61,7 +62,7 @@ function renderChrome() {
   footer.className = 'site-footer';
   footer.innerHTML = `
     <div class="wrap">
-      <div><strong>${SITE.name}</strong><br>${SITE.address}<br>${SITE.phone}</div>
+      <div><strong>${SITE.name}</strong><br>${SITE.address}<br>${SITE.phone}<br>${SITE.regno}</div>
       <nav aria-label="하단 메뉴">
         <a href="about.html#budget">예산공개</a>
         <a href="about.html#people">조직도 및 연락처</a>
@@ -153,6 +154,15 @@ async function renderSlider(el) {
   start();
 }
 
+/* ---------- 연혁 ---------- */
+async function renderHistory(el) {
+  const data = await getJSON('data/history.json', null) || [];
+  el.innerHTML = data.map(g => `<div class="hy"><h3>${esc(g.y)}</h3><ul>${g.items.map(t => {
+    const m = t.match(/^([\d.~ ]+)\s(.*)$/);
+    return m ? `<li><span class="md">${esc(m[1].trim())}</span>${esc(m[2])}</li>` : `<li>${esc(t)}</li>`;
+  }).join('')}</ul></div>`).join('');
+}
+
 /* ---------- 유튜브 ---------- */
 function videoCard(v) {
   return `<div class="video">
@@ -218,6 +228,7 @@ async function renderPost(el) {
 document.addEventListener('DOMContentLoaded', () => {
   renderChrome();
   document.querySelectorAll('[data-slider]').forEach(renderSlider);
+  document.querySelectorAll('[data-history]').forEach(renderHistory);
   document.querySelectorAll('[data-news]').forEach(renderNews);
   document.querySelectorAll('[data-videos]').forEach(renderVideos);
   document.querySelectorAll('[data-news-page]').forEach(renderNewsPage);
