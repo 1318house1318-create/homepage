@@ -211,3 +211,21 @@ p{margin:0}
 .logo-card.small img{max-width:180px}
 .ci{display:flex;flex-wrap:wrap;gap:40px;align-items:center}
 .ci-mark{width:200px;height:200px;border-radius:24px;background:#EEF1F6}
+
+/* mobile fixes */
+@media (max-width:960px){.split{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){
+  .slider{height:440px}
+  .slide .cap{bottom:76px}
+  .slider-ui .prev,.slider-ui .next{display:none}
+  .dots{gap:2px}
+  .mission strong{font-size:17px}
+  .notice-list .nd{font-size:12px}
+  .head-row{margin-bottom:20px}
+  .section{padding:52px 0}
+  .hero{padding:40px 0 36px;gap:28px}
+  .rows>div{flex-direction:column;gap:2px}
+  .rows strong{flex:none}
+  .history .hy{grid-template-columns:56px 1fr}
+}
+html,body{overflow-x:hidden}
