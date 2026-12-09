@@ -1,0 +1,103 @@
+"""기존 크리에이터링크 게시글(JSON)을 새 홈페이지의 '보관 글' 데이터로 변환합니다."""
+import json, re, html, os, sys, shutil
+
+SRC = sys.argv[1]
+OUT = sys.argv[2]  # .../public/data/archive
+NOTION_SOURCES = {'370111','369221','368404','368400','363406','363404','363280','362116'}  # 이미 노션으로 옮긴 글
+
+BOARD_TAGS = {
+    '공지사항': ['공지'],
+    '청소년활동': ['청소년활동'],
+    '열린게시판': ['열린게시판'],
+    'FAQ': ['FAQ'],
+    '내일더하기-이야기': ['내일더하기'],
+    '입학문의-게시판': ['내일더하기', '입학안내'],
+    '딩2-공지': ['딩가동2번지', '공지'],
+    '딩2-청소년활동': ['딩가동2번지', '청소년활동'],
+    '예산공개': ['예산공개'],
+    '청소년-자치동아리활동': ['청소년활동', '자치동아리'],
+}
+KEYWORDS = [
+    (r'청카', '청카'),
+    (r'딩가동\s*2|딩2|딩가동 2번지', '딩가동2번지'),
+    (r'딩가동\s*4|딩4', '딩가동4번지'),
+    (r'내일더하기', '내일더하기'),
+    (r'학사일정', '학사일정'),
+]
+OLD_COVID = re.compile(r'거리두기|방역|코로나|비대면|온라인으로 진행')
+
+def clean_html(h):
+    h = re.sub(r'(?is)<(script|style|iframe|object|embed|form)[^>]*>.*?</\1>', '', h)
+    h = re.sub(r'(?i)\s(on\w+|style|class|contenteditable|data-[\w-]+)\s*=\s*("[^"]*"|\'[^\']*\'|[^\s>]+)', '', h)
+    h = re.sub(r'(?i)<span>(.*?)</span>', r'\1', h)
+    h = re.sub(r'(?i)<span\s*>', '', h)
+    h = h.replace('​', '')
+    h = re.sub(r'(?i)<div>\s*(&nbsp;|\s)*\s*</div>', '<div><br></div>', h)
+    h = re.sub(r'(?i)(<div><br></div>\s*){2,}', '<div><br></div>', h)
+    # 이미지 크기 제한 없는 원본(s0)은 그대로, alt 기본값 보강
+    h = re.sub(r'(?i)<img(?![^>]*\salt=)', '<img alt="활동 사진"', h)
+    h = re.sub(r'(?i)<img', '<img loading="lazy"', h)
+    # 링크는 새 창으로 열리지 않게 두되 javascript: 제거
+    h = re.sub(r'(?i)href\s*=\s*"javascript:[^"]*"', 'href="#"', h)
+    return h.strip()
+
+def plain(h, n=110):
+    t = re.sub(r'(?s)<[^>]+>', ' ', h)
+    t = html.unescape(t).replace('​', '')
+    t = re.sub(r'\s+', ' ', t).strip()
+    return (t[:n] + '…') if len(t) > n else t
+
+def first_img(h):
+    m = re.search(r'(?i)<img[^>]+src="([^"]+)"', h)
+    return m.group(1) if m else ''
+
+def sized(url, w=800):
+    if 'googleusercontent.com' in url:
+        url = re.sub(r'=[swh]\d+.*$', '', url)
+        return f'{url}=w{w}'
+    return url
+
+data = json.load(open(SRC))
+if os.path.exists(OUT):
+    shutil.rmtree(OUT)
+os.makedirs(os.path.join(OUT, 'posts'))
+
+index, seen = [], set()
+for board, v in data['boards'].items():
+    for p in v['posts']:
+        if p.get('depth', '0') != '0' or p['id'] in NOTION_SOURCES or p['id'] in seen:
+            continue
+        seen.add(p['id'])
+        title = html.unescape(p['title'] or '').strip()
+        body = clean_html(p.get('content') or '')
+        text = title + ' ' + plain(body, 400)
+        tags = list(BOARD_TAGS.get(board, []))
+        for pat, tag in KEYWORDS:
+            if re.search(pat, text) and tag not in tags:
+                tags.append(tag)
+        # 제목에 딩가동4번지가 명확히 없으면, 딩가동4번지 꼬리표 대신 청카로 (대표님 요청)
+        if '딩가동4번지' in tags and not re.search(r'딩가동\s*4|딩4', title):
+            tags.remove('딩가동4번지')
+            if not board.startswith('딩2') and '청카' not in tags:
+                tags.append('청카')
+        if OLD_COVID.search(text) and p['datetime'] < '2022-07-01':
+            tags.append('보관')
+        cover_full = p.get('thumb') or first_img(body)
+        pid = f'cl-{p["id"]}'
+        date = (p.get('datetime') or '')[:10]
+        index.append({
+            'id': pid, 'title': title, 'date': date, 'tags': tags,
+            'summary': plain(body), 'cover': sized(cover_full, 600) if cover_full else None,
+            'board': board, 'archive': True
+        })
+        json.dump({'id': pid, 'title': title, 'date': date, 'tags': tags, 'board': board,
+                   'cover': sized(cover_full, 1600) if cover_full else None,
+                   'source': f'https://1318house.org/forum/view/{p["id"]}', 'html': body},
+                  open(os.path.join(OUT, 'posts', f'{pid}.json'), 'w'), ensure_ascii=False)
+
+index.sort(key=lambda x: x['date'], reverse=True)
+json.dump({'items': index}, open(os.path.join(OUT, 'index.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+from collections import Counter
+c = Counter(t for i in index for t in i['tags'])
+print(len(index), 'posts;', dict(c))
+print('index size', os.path.getsize(os.path.join(OUT, 'index.json')))
