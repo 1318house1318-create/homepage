@@ -3,7 +3,7 @@ import json, re, html, os, sys, shutil
 
 SRC = sys.argv[1]
 OUT = sys.argv[2]  # .../public/data/archive
-NOTION_SOURCES = {'370111','369221','368404','368400','363406','363404','363280','362116'}  # 이미 노션으로 옮긴 글
+NOTION_SOURCES = {'363215','370111','369221','368404','368400','363406','363404','363280','362116'}  # 이미 노션으로 옮긴 글
 
 BOARD_TAGS = {
     '공지사항': ['공지'],
@@ -96,6 +96,9 @@ for board, v in data['boards'].items():
             tags.append('청카')
         if board == '청소년활동' and ('딩가동2번지' in tags or '딩가동4번지' in tags) and '청카' in tags:
             tags.remove('청카')
+        # 내일더하기 활동 글(학사일정·안내·결과 제외)은 청소년활동에도 표시 (대표님 요청)
+        if board == '내일더하기-이야기' and not re.search(r'학사일정|Q&A|검정고시|안내|결과', title) and '청소년활동' not in tags:
+            tags.insert(0, '청소년활동')
         if OLD_COVID.search(text) and p['datetime'] < '2022-07-01':
             tags.append('보관')
         cover_full = p.get('thumb') or first_img(body)
