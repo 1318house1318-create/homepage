@@ -204,10 +204,25 @@ async function renderDingga(el) {
 /* ---------- 연혁 ---------- */
 async function renderHistory(el) {
   const data = await getJSON('data/history.json', null) || [];
-  el.innerHTML = data.map(g => `<div class="hy"><h3>${esc(g.y)}</h3><ul>${g.items.map(t => {
-    const m = t.match(/^([\d.~ ]+)\s(.*)$/);
-    return m ? `<li><span class="md">${esc(m[1].trim())}</span>${esc(m[2])}</li>` : `<li>${esc(t)}</li>`;
-  }).join('')}</ul></div>`).join('');
+  // 설립·개소·수상·위탁 같은 큰 사건은 굵게 표시합니다.
+  const big = /설립|비영리|등록|시작|발족|지정|공간상|수상|표창|우수상|S등급|이전|공익법인/;
+  const jump = `<nav class="hy-jump" aria-label="연도 바로가기">${data.map(g => `<a href="#hy-${esc(g.y)}">${esc(g.y)}</a>`).join('')}</nav>`;
+  el.innerHTML = jump + `<ol class="hy-line">${data.map(g => `
+    <li class="hy" id="hy-${esc(g.y)}">
+      <h3>${esc(g.y)}</h3>
+      <div class="hy-body">
+        <ul>${g.items.map(t => {
+          const m = t.match(/^([\d.~ ]+)\s(.*)$/);
+          const txt = m ? m[2] : t;
+          return `<li${big.test(txt) ? ' class="big"' : ''}>${m ? `<span class="md">${esc(m[1].trim())}</span>` : ''}<span>${esc(txt)}</span></li>`;
+        }).join('')}</ul>
+        ${(g.photos || []).length ? `<div class="hy-photos">${g.photos.map(p => `
+          <a href="post.html?id=${encodeURIComponent(p.id)}" title="${esc(p.title)}">
+            <img src="${esc(p.src)}" alt="" loading="lazy"><span>${esc(p.title)}</span>
+          </a>`).join('')}</div>` : ''}
+      </div>
+    </li>`).join('')}</ol>`;
+  if (location.hash.startsWith('#hy-')) document.querySelector(location.hash)?.scrollIntoView();
 }
 
 /* ---------- 유튜브 ---------- */
