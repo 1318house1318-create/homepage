@@ -17,7 +17,7 @@ const SITE = {
   donate: 'support.html',
   donateRegular: 'https://link.donationbox.co.kr/donationBoxJoin.jsp?campaignuid=sGzUqy6LF0', // 정기 후원(도네이션박스)
   hometax: 'https://hometax.go.kr/websquare/websquare.html?w2xPath=/ui/pp/index_pp.xml&tmIdx=47&tm2lIdx=4710000000&tm3lIdx=4710010000', // 국세청 공익법인 결산서류 공시
-  naeilConsult: '#' // 내일더하기 입학 상담 신청 주소
+  naeilConsult: 'https://pf.kakao.com/_mPqCd/chat' // 내일더하기 입학 상담 (카카오톡 채널)
 };
 
 const NAV = [
