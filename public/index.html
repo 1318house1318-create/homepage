@@ -120,7 +120,14 @@
 
 </main>
 <script>
-document.addEventListener('DOMContentLoaded',()=>{document.getElementById('apply-link').href=SITE.applyForm;document.getElementById('kakao-link').href=SITE.kakao;});
+document.addEventListener('DOMContentLoaded',()=>{
+  // 주소가 아직 없으면 버튼을 숨깁니다.
+  [['apply-link',SITE.applyForm],['kakao-link',SITE.kakao]].forEach(([id,url])=>{
+    const a=document.getElementById(id);
+    if(!url||url==='#'){a.remove();return;}
+    a.href=url;a.target='_blank';a.rel='noopener';
+  });
+});
 </script>
 </body>
 </html>

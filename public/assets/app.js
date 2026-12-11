@@ -15,6 +15,7 @@ const SITE = {
   kakao: '#', // 카카오톡 채널 주소를 넣어 주세요
   applyForm: '#', // 프로그램 신청 구글폼 주소
   donate: 'support.html',
+  donateRegular: 'https://link.donationbox.co.kr/donationBoxJoin.jsp?campaignuid=sGzUqy6LF0', // 정기 후원(도네이션박스)
   hometax: 'https://hometax.go.kr/websquare/websquare.html?w2xPath=/ui/pp/index_pp.xml&tmIdx=47&tm2lIdx=4710000000&tm3lIdx=4710010000', // 국세청 공익법인 결산서류 공시
   naeilConsult: '#' // 내일더하기 입학 상담 신청 주소
 };
@@ -137,7 +138,9 @@ async function renderNews(el) {
 async function renderSlider(el) {
   const all = (await getNews()).filter(p => p.cover && mainOk(p));
   const picked = all.filter(p => (p.tags || []).includes('메인'));
-  const items = (picked.length ? picked : all).slice(0, 6);
+  // '메인' 꼬리표가 없으면 공지·학사일정은 빼고 청소년활동 글만 돌아갑니다.
+  const acts = all.filter(p => { const t = p.tags || []; return t.includes('청소년활동') && !t.includes('공지') && !t.includes('학사일정'); });
+  const items = (picked.length ? picked : acts).slice(0, 6);
   if (!items.length) { el.remove(); return; }
   const slides = el.querySelector('.slides');
   const dots = el.querySelector('.dots');
