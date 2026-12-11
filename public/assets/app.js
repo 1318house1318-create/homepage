@@ -313,34 +313,62 @@ async function renderPost(el) {
 }
 
 
-// 메인 팝업: 노션 '소식'에서 '팝업' 꼬리표를 단 글(가장 최근 것)을 띄웁니다.
-// '오늘 하루 보지 않기'를 누르면 그날은 다시 뜨지 않습니다.
+// 메인 팝업: 노션 '소식'에서 '팝업' 꼬리표를 단 글을 최근 순으로 최대 3개 띄웁니다.
+// 여러 개면 한 창 안에서 넘겨 볼 수 있고, '오늘 하루 보지 않기'를 누르면 그날은 다시 뜨지 않습니다.
 async function renderPopup() {
-  const p = (await getNews()).find(x => !x.archive && (x.tags || []).includes('팝업'));
-  if (!p) return;
-  const key = 'popup-hide-' + p.id;
+  const items = (await getNews()).filter(x => !x.archive && (x.tags || []).includes('팝업')).slice(0, 3);
+  if (!items.length) return;
+  const key = 'popup-hide-' + items.map(p => p.id).join(',');
   const today = new Date().toISOString().slice(0, 10);
   try { if (localStorage.getItem(key) === today) return; } catch (e) {}
   const box = document.createElement('div');
   box.className = 'popup-bg';
   box.innerHTML = `
-    <div class="popup" role="dialog" aria-modal="true" aria-label="${esc(p.title)}">
-      <a href="post.html?id=${encodeURIComponent(p.id)}" class="popup-body">
+    <div class="popup" role="dialog" aria-modal="true" aria-label="알림">
+      ${items.map((p, i) => `
+      <a href="post.html?id=${encodeURIComponent(p.id)}" class="popup-body"${i ? ' hidden' : ''}>
         ${p.cover ? `<img src="${esc(p.cover)}" alt="${esc(p.title)}">` : ''}
         <strong>${esc(p.title)}</strong>
         ${p.summary ? `<span>${esc(p.summary)}</span>` : ''}
-      </a>
+      </a>`).join('')}
+      ${items.length > 1 ? `
+      <div class="popup-nav">
+        <button type="button" data-act="prev" aria-label="이전 알림">‹</button>
+        <span class="popup-count" aria-live="polite">1 / ${items.length}</span>
+        <button type="button" data-act="next" aria-label="다음 알림">›</button>
+      </div>` : ''}
       <div class="popup-foot">
         <button type="button" data-act="today">오늘 하루 보지 않기</button>
         <button type="button" data-act="close">닫기</button>
       </div>
     </div>`;
+  const pages = [...box.querySelectorAll('.popup-body')];
+  let cur = 0;
+  const show = n => {
+    cur = (n + pages.length) % pages.length;
+    pages.forEach((el, i) => el.hidden = i !== cur);
+    const c = box.querySelector('.popup-count'); if (c) c.textContent = `${cur + 1} / ${pages.length}`;
+  };
   const close = () => { box.remove(); document.removeEventListener('keydown', onKey); };
-  const onKey = e => { if (e.key === 'Escape') close(); };
+  const onKey = e => {
+    if (e.key === 'Escape') close();
+    else if (pages.length > 1 && e.key === 'ArrowRight') show(cur + 1);
+    else if (pages.length > 1 && e.key === 'ArrowLeft') show(cur - 1);
+  };
   box.addEventListener('click', e => {
     const act = e.target.closest('button')?.dataset.act;
     if (act === 'today') { try { localStorage.setItem(key, today); } catch (err) {} close(); }
     else if (act === 'close' || e.target === box) close();
+    else if (act === 'next') show(cur + 1);
+    else if (act === 'prev') show(cur - 1);
+  });
+  // 휴대폰에서 옆으로 밀어 넘기기
+  let sx = null;
+  box.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', e => {
+    if (sx === null || pages.length < 2) return;
+    const dx = e.changedTouches[0].clientX - sx; sx = null;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
   });
   document.addEventListener('keydown', onKey);
   document.body.appendChild(box);
