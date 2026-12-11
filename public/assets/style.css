@@ -252,18 +252,25 @@ section[id]{scroll-margin-top:84px}
 .popup-nav button{width:36px;height:36px;border-radius:50%;border:1px solid #ddd;background:#fff;font-size:1.3rem;line-height:1;cursor:pointer;color:var(--ink)}
 .popup-count{font-size:.9rem;color:var(--muted);min-width:44px;text-align:center}
 
-/* 미션과 비전 도형 */
-.mv-mission{font-size:clamp(24px,4vw,40px);font-weight:800;line-height:1.35;margin:8px 0 36px;letter-spacing:-.02em}
-.mv-mission .kicker{display:block;font-size:14px;letter-spacing:.2em;color:var(--accent);margin-bottom:8px;font-weight:700}
-.mv-mission em{font-style:normal;color:var(--accent);white-space:nowrap}
+/* 미션과 비전 도형 (법인 로고 파란 계열) */
+#mission{--mv1:#2A5BD7;--mv2:#1FA2E0;--mv3:#7BB6F2;--mvink:#14306E}
+.mv-mission{margin:8px 0 40px}
+.mv-mission .kicker{display:block;font-size:14px;letter-spacing:.2em;color:var(--mv2);margin-bottom:8px;font-weight:700}
+.mv-mission .big{font-size:clamp(24px,4vw,40px);font-weight:800;line-height:1.35;margin:0;letter-spacing:-.02em}
+.mv-mission em{font-style:normal;color:var(--mv1);white-space:nowrap}
+.mv-mission .sub{margin:12px 0 0;color:var(--muted);font-size:17px;line-height:1.6;max-width:720px}
 .mv{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center}
 .mv-venn{width:100%;height:auto;max-width:520px;margin:0 auto;display:block}
-.mv-circles circle{opacity:.82;stroke:#FBF8F3;stroke-width:4}
-.mv-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
-.mv-list li{display:flex;gap:16px;align-items:flex-start;background:#fff;border-radius:16px;padding:20px 22px;border-left:6px solid var(--c)}
-.mv-list .c1{--c:#C2481A}.mv-list .c2{--c:#1F6F6A}.mv-list .c3{--c:#E9B44C}
+.mv-circles circle{opacity:.85;stroke:#FBF8F3;stroke-width:4}
+.mv-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.mv-list li{display:flex;gap:16px;align-items:flex-start;background:#fff;border-radius:16px;padding:18px 22px;border-left:6px solid var(--c)}
+.mv-list .c1{--c:var(--mv1)}.mv-list .c2{--c:var(--mv2)}.mv-list .c3{--c:var(--mv3)}
 .mv-list .num{font-weight:800;font-size:18px;color:var(--c);min-width:28px}
-.mv-list .c3 .num{color:#B07D14}
+.mv-list .c3 .num{color:#3F7FC9}
 .mv-list strong{font-size:20px;display:block;margin-bottom:4px}
 .mv-list p{margin:0;color:var(--muted);line-height:1.6}
+.mv-core{margin-top:14px;background:var(--mvink);color:#fff;border-radius:16px;padding:20px 22px}
+.mv-core .kicker{display:block;font-size:13px;letter-spacing:.15em;color:#9FD3F5;font-weight:700;margin-bottom:4px}
+.mv-core strong{font-size:22px;display:block;margin-bottom:6px}
+.mv-core p{margin:0;color:#D6E4F7;line-height:1.6}
 @media (max-width:860px){.mv{grid-template-columns:1fr;gap:28px}.mv-venn{max-width:400px}}
