@@ -12,7 +12,7 @@ const SITE = {
   youtube: 'https://www.youtube.com/@1318house',
   instagram: 'https://www.instagram.com/1318_house',
   facebook: 'https://www.facebook.com/1318house',
-  kakao: '#', // 카카오톡 채널 주소를 넣어 주세요
+  kakao: 'https://pf.kakao.com/_mPqCd/chat', // 카카오톡 채널 1:1 채팅
   applyForm: '#', // 프로그램 신청 구글폼 주소
   donate: 'support.html',
   donateRegular: 'https://link.donationbox.co.kr/donationBoxJoin.jsp?campaignuid=sGzUqy6LF0', // 정기 후원(도네이션박스)
