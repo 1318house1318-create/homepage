@@ -234,3 +234,15 @@ section[id]{scroll-margin-top:84px}
 .dingga-photos{grid-template-columns:repeat(2,minmax(0,1fr))}
 .dingga-photos .news-card .thumb{aspect-ratio:5/4;border-radius:10px}
 .dingga-photos .news-card .t{font-size:14px}
+
+/* 메인 팝업 */
+.popup-bg{position:fixed;inset:0;background:rgba(29,27,25,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:1000}
+.popup{background:#fff;border-radius:16px;max-width:420px;width:100%;max-height:90vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.popup-body{display:flex;flex-direction:column;gap:8px;padding:0 0 16px;color:var(--ink);text-decoration:none;overflow:auto}
+.popup-body img{width:100%;height:auto;display:block}
+.popup-body strong{font-size:1.1rem;padding:12px 18px 0}
+.popup-body span{color:var(--muted);padding:0 18px;font-size:.95rem}
+.popup-foot{display:flex;border-top:1px solid #eee}
+.popup-foot button{flex:1;padding:14px;border:0;background:#fff;font:inherit;font-size:.95rem;cursor:pointer;color:var(--ink)}
+.popup-foot button+button{border-left:1px solid #eee;font-weight:700}
+.popup-foot button:hover,.popup-foot button:focus-visible{background:#FBF8F3}
