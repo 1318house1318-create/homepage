@@ -20,13 +20,12 @@ const SITE = {
   naeilConsult: 'https://pf.kakao.com/_mPqCd/chat' // 내일더하기 입학 상담 (카카오톡 채널)
 };
 
+// 묶음: [작은 글씨, [[주소, 이름], ...]]
 const NAV = [
   ['about.html', '법인소개'],
-  ['chungka.html', '청카'],
-  ['ding2.html', '딩가동2번지'],
-  ['ding4.html', '딩가동4번지'],
-  ['naeil.html', '내일더하기'],
   ['programs.html', '꿈지원사업'],
+  ['청소년커뮤니티공간', [['chungka.html', '청카'], ['ding2.html', '딩가동2번지'], ['ding4.html', '딩가동4번지']]],
+  ['학교밖청소년 대안교육기관', [['naeil.html', '내일더하기']]],
   ['news.html', '소식'],
   ['index.html#video', '영상']
 ];
@@ -43,6 +42,8 @@ function qs(name) { return new URLSearchParams(location.search).get(name); }
 
 function renderChrome() {
   const here = location.pathname.split('/').pop() || 'index.html';
+  const hereF = here.includes('.') ? here : here + '.html';
+  const navLink = (h, t) => `<a href="${h}" class="${hereF === h.split('#')[0] && !h.includes('#') ? 'on' : ''}">${t}</a>`;
   const header = document.createElement('header');
   header.className = 'site-header';
   header.innerHTML = `
@@ -52,7 +53,9 @@ function renderChrome() {
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
       <nav class="nav" aria-label="주 메뉴">
-        ${NAV.map(([h, t]) => `<a href="${h}" class="${here === h.split('#')[0] && !h.includes('#') ? 'on' : ''}">${t}</a>`).join('')}
+        ${NAV.map(([h, t]) => Array.isArray(t)
+          ? `<span class="nav-g"><small>${t.length ? h : ''}</small><span class="nav-gl">${t.map(([a, b]) => navLink(a, b)).join('')}</span></span>`
+          : navLink(h, t)).join('')}
         <a class="btn btn-accent" href="${SITE.donate}">꿈 후원하기</a>
       </nav>
     </div>`;
@@ -423,3 +426,17 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 window.addEventListener('hashchange', () => { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); });
+
+// 꿈지원사업 작은 메뉴: 지금 보고 있는 분야 표시
+document.addEventListener('DOMContentLoaded', () => {
+  const links = [...document.querySelectorAll('.subnav a[href^="#"]')];
+  if (!links.length) return;
+  const fit = () => { const h = document.querySelector('.site-header'); const sn = document.querySelector('.subnav'); if (h && sn) sn.style.top = (h.offsetHeight - 1) + 'px'; };
+  setTimeout(fit, 0); addEventListener('resize', fit);
+  if (!('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  links.forEach(a => { const t = document.querySelector(a.getAttribute('href')); if (t) io.observe(t); });
+});
