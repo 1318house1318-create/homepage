@@ -3,9 +3,11 @@
 import { json, cached } from '../../lib/notion.js';
 
 const HANDLE = '@1318house';
+const CHANNEL_ID = 'UCF7ZD5UBcfdpkBry1v50nBA'; // @1318house 채널 고유번호
 
 async function channelId(env) {
   if (env.YT_CHANNEL_ID) return env.YT_CHANNEL_ID;
+  return CHANNEL_ID;
   const html = await (await fetch(`https://www.youtube.com/${HANDLE}`, { headers: { 'accept-language': 'ko' } })).text();
   const m = html.match(/"channelId":"(UC[\w-]{22})"/) || html.match(/channel_id=(UC[\w-]{22})/);
   if (!m) throw new Error('channel id not found');
@@ -26,6 +28,7 @@ export async function onRequestGet({ env, request }) {
         desc: decode((e.match(/<media:description>([\s\S]*?)<\/media:description>/) || [])[1] || ''),
         date: ((e.match(/<published>([^<]+)<\/published>/) || [])[1] || '').slice(0, 10)
       })).filter(v => v.id);
+      if (!items.length) throw new Error('empty feed');
       if (q) {
         // ?q=캠프|체험 : 제목이나 설명(태그 포함)에 그 말이 들어간 영상만
         let re; try { re = new RegExp(q); } catch (e) { re = null; }
@@ -47,7 +50,8 @@ export async function onRequestGet({ env, request }) {
       items = items.map(({ desc, ...v }) => v);
       return json({ items }, 900);
     } catch (e) {
-      return json({ items: [], error: String(e.message || e) }, 60);
+      const r = json({ items: [], error: String(e.message || e) }, 0);
+      return new Response(r.body, { status: 503, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
     }
   });
 }
