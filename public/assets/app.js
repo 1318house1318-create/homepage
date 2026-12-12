@@ -240,9 +240,11 @@ function videoCard(v) {
   </div>`;
 }
 async function renderVideos(el) {
-  let data = await getJSON('/api/videos', 'data/videos.json');
-  if (!data || !(data.items || []).length) data = await getJSON('data/videos.json', null);
+  const q = el.dataset.q;
+  let data = await getJSON(q ? `/api/videos?q=${encodeURIComponent(q)}` : '/api/videos', null);
+  if (!q && (!data || !(data.items || []).length)) data = await getJSON('data/videos.json', null);
   const items = ((data && data.items) || []).slice(0, Number(el.dataset.limit || 3));
+  if (!items.length && q) { (el.closest('[data-hide-empty]') || el).hidden = true; return; }
   el.innerHTML = items.map(videoCard).join('');
   el.addEventListener('click', e => {
     const b = e.target.closest('.play');

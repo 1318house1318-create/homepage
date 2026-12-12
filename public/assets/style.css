@@ -338,3 +338,7 @@ section[id]{scroll-margin-top:84px}
 .prog-items li{padding:7px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:14px;font-weight:600}
 .section.white .prog-items li{background:var(--bg)}
 @media (max-width:860px){.prog-head{grid-template-columns:1fr;gap:20px}.prog:nth-of-type(odd) .prog-photo{order:0}}
+.grid5.small .t{font-size:14px}
+.prog-videos{margin-top:32px}
+.prog-videos h3{font-size:18px;margin:0 0 14px}
+.prog-videos[hidden]{display:none}

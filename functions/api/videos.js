@@ -14,16 +14,38 @@ async function channelId(env) {
 
 const decode = s => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 
+// 채널 '동영상' 탭에서 더 많은 영상(제목)을 가져옵니다. 실패해도 RSS 결과만으로 동작합니다.
+async function moreVideos() {
+  try {
+    const html = await (await fetch(`https://www.youtube.com/${HANDLE}/videos`, { headers: { 'accept-language': 'ko' } })).text();
+    const out = [];
+    const re = /"videoId":"([\w-]{11})"[\s\S]{0,1500}?"title":\{"runs":\[\{"text":"((?:[^"\\]|\\.)*)"/g;
+    let m;
+    while ((m = re.exec(html))) out.push({ id: m[1], title: JSON.parse('"' + m[2] + '"'), date: '' });
+    return out;
+  } catch (e) { return []; }
+}
+
 export async function onRequestGet({ env, request }) {
+  const q = new URL(request.url).searchParams.get('q');
   return cached(request, 900, async () => {
     try {
       const id = await channelId(env);
       const xml = await (await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${id}`)).text();
-      const items = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map(([, e]) => ({
+      let items = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map(([, e]) => ({
         id: (e.match(/<yt:videoId>([\w-]{11})<\/yt:videoId>/) || [])[1],
         title: decode((e.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || ''),
+        desc: decode((e.match(/<media:description>([\s\S]*?)<\/media:description>/) || [])[1] || ''),
         date: ((e.match(/<published>([^<]+)<\/published>/) || [])[1] || '').slice(0, 10)
       })).filter(v => v.id);
+      if (q) {
+        // ?q=캠프|체험 : 제목이나 설명(태그 포함)에 그 말이 들어간 영상만
+        const seen = new Set(items.map(v => v.id));
+        for (const v of await moreVideos()) if (!seen.has(v.id)) { seen.add(v.id); items.push(v); }
+        let re; try { re = new RegExp(q); } catch (e) { re = null; }
+        items = re ? items.filter(v => re.test(v.title) || re.test(v.desc || '')) : [];
+      }
+      items = items.map(({ desc, ...v }) => v);
       return json({ items }, 900);
     } catch (e) {
       return json({ items: [], error: String(e.message || e) }, 60);
