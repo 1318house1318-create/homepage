@@ -138,6 +138,16 @@ async function renderNews(el) {
   const limit = Number(el.dataset.limit || 0);
   let items = (await getNews()).filter(p => !(p.tags || []).includes('보관'));
   if (tag) items = items.filter(p => (p.tags || []).includes(tag));
+  // data-any="학사일정|내일더하기+공지": 둘 중 하나라도 맞으면 (+는 '모두 포함')
+  if (el.dataset.any) {
+    const alts = el.dataset.any.split('|').map(a => a.split('+'));
+    items = items.filter(p => alts.some(a => a.every(t => (p.tags || []).includes(t))));
+  }
+  // data-not="공지,학사일정": 이 꼬리표가 달린 글은 빼기
+  if (el.dataset.not) {
+    const nots = el.dataset.not.split(',');
+    items = items.filter(p => !(p.tags || []).some(t => nots.includes(t)));
+  }
   // data-q="정규식": 제목으로 고르기, data-also="글id,글id": 함께 넣을 글
   if (el.dataset.q) {
     const re = new RegExp(el.dataset.q);

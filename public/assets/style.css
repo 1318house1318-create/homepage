@@ -468,3 +468,18 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 .support-photo img{display:block;width:100%;height:auto;max-height:380px;object-fit:cover;object-position:center 45%;border-radius:16px}
 .support-photo figcaption{margin-top:8px;font-size:13px;color:#777}
 @media(max-width:640px){.support-photo img{max-height:220px;border-radius:12px}}
+
+.naeil-news{display:grid;grid-template-columns:2fr 1fr;gap:24px;align-items:start}
+.nn-photos{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.nn-photos .news-card .thumb{aspect-ratio:4/3;border-radius:12px}
+.nn-photos .news-card .t{font-size:16px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nn-board{background:#fff;border-radius:14px;padding:20px 20px 16px}
+.nn-board h3{margin:0 0 12px;font-size:18px}
+.nn-board .board{border-top:2px solid var(--ink)}
+.nn-board .board-head{display:none}
+.nn-board .board-row .bn{display:none}
+.nn-board .board-row{grid-template-columns:minmax(0,1fr) auto;padding:11px 4px;gap:10px}
+.nn-board .board-row .bd{font-size:13px;color:#888}
+.nn-board .board-row .bt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nn-board .more{display:inline-block;margin-top:12px;font-size:14px}
+@media(max-width:860px){.naeil-news{grid-template-columns:1fr}}
