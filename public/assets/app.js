@@ -116,6 +116,7 @@ function mainOk(p) {
   return !t.includes('메인제외') && !t.includes('보관') && !String(p.board || '').startsWith('딩2');
 }
 
+const BOARD_TAGS = ['공지', '열린게시판', '예산공개'];
 function newsCard(p) {
   const img = p.cover ? `style="background-image:url('${esc(p.cover)}')"` : '';
   const tags = (p.tags || []).filter(t => t !== '청소년활동' && t !== '보관').slice(0, 2);
@@ -145,7 +146,17 @@ async function renderNews(el) {
     const pinned = pins.map(id => all.find(p => p.id === id)).filter(Boolean);
     items = [...pinned, ...items.filter(p => !pins.includes(p.id))];
   }
+  const total = items.length;
   if (limit) items = items.slice(0, limit);
+  // 공지·열린게시판·예산공개는 게시판(목록) 모양으로
+  const board = 'board' in el.dataset || BOARD_TAGS.includes(tag);
+  el.classList.toggle('board', board);
+  if (board) {
+    el.innerHTML = items.length ? `<div class="board-head"><span class="bn">번호</span><span class="bt">제목</span><span class="bd">작성일</span></div>` +
+      items.map((p, i) => `<a class="board-row" href="post.html?id=${encodeURIComponent(p.id)}"><span class="bn">${total - i}</span><span class="bt">${esc(p.title)}</span><span class="bd">${fmtDate(p.date)}</span></a>`).join('')
+      : `<div class="empty">등록된 글이 없습니다.</div>`;
+    return;
+  }
   el.innerHTML = items.length ? items.map(newsCard).join('') : `<div class="empty">등록된 소식이 없습니다.</div>`;
 }
 

@@ -431,3 +431,11 @@ img.space-hero-photo{width:100%;height:auto;object-fit:cover;display:block}
 .ci-text .ci-tag{color:#3A63CF;font-weight:800;font-size:15px}
 .subnav a.on2{background:var(--accent);border-color:var(--accent);color:#fff}
 body:has(.subnav) section[id]{scroll-margin-top:130px}
+/* 게시판 목록형 */
+.news-list.board,.board{display:block;border-top:2px solid var(--ink);background:#fff}
+.board-head,.board-row{display:grid;grid-template-columns:72px minmax(0,1fr) 120px;gap:12px;align-items:center;padding:13px 12px;border-bottom:1px solid var(--line)}
+.board-head{font-size:14px;font-weight:700;color:var(--muted);background:var(--bg)}
+.board-row:hover{background:#F6F9FE}
+.board-row .bt{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.board .bn,.board .bd{text-align:center;color:var(--muted);font-size:14px}
+@media (max-width:600px){.board-head{display:none}.board-row{grid-template-columns:minmax(0,1fr);gap:2px}.board-row .bn{display:none}.board-row .bd{text-align:left;font-size:13px}.board-row .bt{white-space:normal}}
