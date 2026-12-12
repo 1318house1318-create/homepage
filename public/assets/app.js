@@ -13,7 +13,7 @@ const SITE = {
   instagram: 'https://www.instagram.com/1318_house',
   facebook: 'https://www.facebook.com/1318house',
   kakao: 'https://pf.kakao.com/_mPqCd/chat', // 카카오톡 채널 1:1 채팅
-  applyForm: '#', // 프로그램 신청 구글폼 주소
+  applyForm: 'https://docs.google.com/forms/d/e/1FAIpQLScqzLCX3X_GvyouEj5JWwWW7eXNz-Of9MhysiAIZ4YzjXO8FQ/viewform', // 청소년활동 참여신청 구글폼
   donate: 'support.html',
   donateRegular: 'https://link.donationbox.co.kr/donationBoxJoin.jsp?campaignuid=sGzUqy6LF0', // 정기 후원(도네이션박스)
   hometax: 'https://hometax.go.kr/websquare/websquare.html?w2xPath=/ui/pp/index_pp.xml&tmIdx=47&tm2lIdx=4710000000&tm3lIdx=4710010000', // 국세청 공익법인 결산서류 공시
