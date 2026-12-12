@@ -86,7 +86,6 @@ function renderChrome() {
         <a href="${SITE.instagram}">인스타그램</a>
         <a href="${SITE.facebook}">페이스북</a>
       </nav>
-      <a class="btn btn-line nts" href="${SITE.hometax}" target="_blank" rel="noopener">국세청 공익법인 결산서류 공시 ↗</a>
     </div>`;
   document.body.append(footer);
 }
@@ -454,6 +453,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('[data-history]').forEach(renderHistory);
   document.querySelectorAll('[data-notice]').forEach(renderNotices);
   document.querySelectorAll('[data-dingga]').forEach(renderDingga);
+  document.querySelectorAll('[data-hometax]').forEach(a => a.href = SITE.hometax);
   document.querySelectorAll('[data-news]').forEach(renderNews);
   document.querySelectorAll('[data-videos]').forEach(renderVideos);
   document.querySelectorAll('[data-news-page]').forEach(renderNewsPage);
