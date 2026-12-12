@@ -80,13 +80,13 @@ function renderChrome() {
       </div>
       <nav aria-label="하단 메뉴">
         <a href="about.html#budget">예산공개</a>
+        <a href="${SITE.hometax}" target="_blank" rel="noopener">국세청 ↗</a>
         <a href="about.html#people">조직도 및 연락처</a>
         <a href="about.html#map">오시는 길</a>
         <a href="${SITE.youtube}">유튜브</a>
         <a href="${SITE.instagram}">인스타그램</a>
         <a href="${SITE.facebook}">페이스북</a>
       </nav>
-      <a class="btn btn-line nts" href="${SITE.hometax}" target="_blank" rel="noopener">국세청 공익법인 결산서류 공시 ↗</a>
     </div>`;
   document.body.append(footer);
 }
