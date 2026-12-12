@@ -413,3 +413,10 @@ img.space-hero-photo{width:100%;height:auto;object-fit:cover;display:block}
 .jcjy p{margin:0;font-size:14px;line-height:1.6;color:var(--muted)}
 .jcjy strong{color:var(--ink)}
 .sub-h3{font-size:18px;margin:24px 0 14px}
+.aims{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.aim{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 16px;display:flex;flex-direction:column;gap:8px}
+.aim-n{font-size:13px;font-weight:800;color:#3A63CF}
+.aim strong{font-size:16px;line-height:1.4}
+.aim ul{margin:0;padding-left:16px;color:var(--muted);font-size:13.5px;line-height:1.7}
+@media (max-width:900px){.aims{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.aims{grid-template-columns:1fr}}
