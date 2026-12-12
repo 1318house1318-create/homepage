@@ -483,3 +483,10 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 .nn-board .board-row .bt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nn-board .more{display:inline-block;margin-top:12px;font-size:14px}
 @media(max-width:860px){.naeil-news{grid-template-columns:1fr}}
+
+.naeil-cur{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+.naeil-cur .cur-list{display:grid;gap:14px}
+.naeil-cur .cur-list .card{padding:20px 24px}
+.naeil-cur #admission{margin-top:0}
+@media(max-width:860px){.naeil-cur{grid-template-columns:1fr}}
+@media(max-width:860px){.rows.compact>div{flex-direction:row;gap:12px}.rows.compact strong{flex:0 0 56px}}
