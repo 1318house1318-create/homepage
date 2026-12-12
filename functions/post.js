@@ -33,7 +33,9 @@ export async function onRequestGet(context) {
     ['og:title', p.title],
     ['og:description', p.summary || '사단법인 1318상상발전소 소식'],
     ['og:url', request.url],
-    ...(p.cover ? [['og:image', new URL(p.cover, request.url).href]] : [])
+    // 노션 사진 주소는 1시간 뒤 만료되므로, 노션 글은 늘 살아 있는 /api/cover/글ID 주소를 씁니다.
+    ...(p.cover ? [['og:image', id.startsWith('cl-') ? new URL(p.cover, request.url).href : new URL(`/api/cover/${id.replace(/[^0-9a-f-]/gi, '')}`, request.url).href],
+                   ['og:image:width', '1200'], ['og:image:height', '630']] : [])
   ];
   const meta = tags.map(([k, v]) => `<meta property="${k}" content="${escAttr(v)}">`).join('') +
     `<meta name="description" content="${escAttr(p.summary || '')}">` +
