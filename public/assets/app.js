@@ -131,6 +131,12 @@ async function renderNews(el) {
   const limit = Number(el.dataset.limit || 0);
   let items = (await getNews()).filter(p => !(p.tags || []).includes('보관'));
   if (tag) items = items.filter(p => (p.tags || []).includes(tag));
+  // data-q="정규식": 제목으로 고르기, data-also="글id,글id": 함께 넣을 글
+  if (el.dataset.q) {
+    const re = new RegExp(el.dataset.q);
+    const also = (el.dataset.also || '').split(',').filter(Boolean);
+    items = items.filter(p => re.test(p.title || '') || also.includes(p.id));
+  }
   if ('main' in el.dataset) items = items.filter(mainOk);
   // data-pin="글id": 그 글을 맨 앞에 고정
   if (el.dataset.pin) {
@@ -140,7 +146,7 @@ async function renderNews(el) {
     items = [...pinned, ...items.filter(p => !pins.includes(p.id))];
   }
   if (limit) items = items.slice(0, limit);
-  el.innerHTML = items.length ? items.map(newsCard).join('') : `<div class="empty">아직 올라온 소식이 없어요.</div>`;
+  el.innerHTML = items.length ? items.map(newsCard).join('') : `<div class="empty">등록된 소식이 없습니다.</div>`;
 }
 
 
@@ -197,7 +203,7 @@ async function renderNotices(el) {
     const sp = SPACES.find(t => (p.tags || []).includes(t));
     const badge = sp && !el.dataset.tag ? `<span class="sp sp-${SPACES.indexOf(sp)}">${esc(sp)}</span>` : '';
     return `<li><a href="post.html?id=${encodeURIComponent(p.id)}">${badge}<span class="nt">${esc(p.title)}</span><span class="nd">${fmtDate(p.date)}</span></a></li>`;
-  }).join('') : '<li class="muted" style="padding:14px 4px">아직 올라온 글이 없어요.</li>';
+  }).join('') : '<li class="muted" style="padding:14px 4px">등록된 글이 없습니다.</li>';
 }
 
 /* ---------- 딩가동 사이트 글 ---------- */
@@ -316,7 +322,7 @@ async function renderPost(el) {
     const p = (await getNews()).find(x => x.id === id);
     if (p) post = { ...p, html: `<p>${esc(p.summary || '')}</p>${p.source ? `<p><a class="more" href="${esc(p.source)}">원문 전체 보기 →</a></p>` : ''}` };
   }
-  if (!post) { el.innerHTML = '<div class="empty">글을 찾을 수 없어요.</div>'; return; }
+  if (!post) { el.innerHTML = '<div class="empty">글을 찾을 수 없습니다.</div>'; return; }
   document.title = `${post.title} | 1318상상발전소`;
   el.innerHTML = `
     <a class="more" href="news.html">← 소식 목록</a>
@@ -332,20 +338,20 @@ async function renderPost(el) {
   const say = t => { msg.textContent = t; setTimeout(() => { msg.textContent = ''; }, 4000); };
   const pageUrl = location.href;
   el.querySelector('#link-copy').addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(pageUrl); say('주소를 복사했어요.'); } catch (e) { say('복사하지 못했어요. 주소창의 주소를 직접 복사해 주세요.'); }
+    try { await navigator.clipboard.writeText(pageUrl); say('주소가 복사되었습니다.'); } catch (e) { say('복사하지 못했습니다. 주소창의 주소를 직접 복사해 주십시오.'); }
   });
   el.querySelector('#blog-copy').addEventListener('click', async () => {
     const html = `<h2>${esc(post.title)}</h2>${post.html || ''}<p><br></p><p>원문: <a href="${esc(pageUrl)}">${esc(pageUrl)}</a></p><p>#1318상상발전소 #청소년 #중랑구</p>`;
     const text = el.querySelector('.body').innerText + `\n\n원문: ${pageUrl}`;
     try {
       await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([text], { type: 'text/plain' }) })]);
-      say('복사했어요. 네이버 블로그 글쓰기 화면 본문에 붙여넣기(Ctrl+V) 하세요.');
+      say('복사되었습니다. 네이버 블로그 글쓰기 화면 본문에 붙여넣기(Ctrl+V) 하십시오.');
     } catch (e) {
       const box = document.createElement('div'); box.contentEditable = 'true'; box.innerHTML = html;
       box.style.cssText = 'position:fixed;left:-9999px'; document.body.append(box);
       const r = document.createRange(); r.selectNodeContents(box); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
       const ok = document.execCommand('copy'); box.remove(); sel.removeAllRanges();
-      say(ok ? '복사했어요. 네이버 블로그 글쓰기 화면에 붙여넣기 하세요.' : '복사하지 못했어요.');
+      say(ok ? '복사되었습니다. 네이버 블로그 글쓰기 화면에 붙여넣기 하십시오.' : '복사하지 못했습니다.');
     }
   });
 }
