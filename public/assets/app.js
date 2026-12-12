@@ -4,7 +4,7 @@
    링크나 연락처를 바꾸려면 아래 SITE 값만 고치면 됩니다. */
 
 const SITE = {
-  logo: 'https://lh3.googleusercontent.com/zflf3KAT9iN9RufmbSyr9-BjJlGndfUYl07rbpS8-Pfon6h-BY8uJstsRAcf3K5IjW9lji3wsNNAJml6WEabb_xuPer8OtBfg7BoCI3tXrAVTPAsF13l',
+  logo: '/media/img/677cc3442f04b563.webp',
   name: '사단법인 1318상상발전소',
   address: '서울시 중랑구 중랑역로 142 지층 (묵동 250-13 B1)',
   phone: 'T. 02-424-7901 · FAX. 02-979-1997 · 대표 박상용',
