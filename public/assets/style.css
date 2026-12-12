@@ -392,3 +392,4 @@ img.space-hero-photo{width:100%;height:auto;object-fit:cover;display:block}
 .subnav a:hover,.subnav a.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .prog{scroll-margin-top:130px}
 .nav a.btn{padding:10px 20px}
+.club-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.club-join{min-height:40px;padding:8px 18px;font-size:15px}
