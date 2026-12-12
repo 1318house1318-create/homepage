@@ -7,7 +7,7 @@ const SITE = {
   logo: '/media/img/677cc3442f04b563.webp',
   name: '사단법인 1318상상발전소',
   address: '서울시 중랑구 중랑역로 142 지층 (묵동 250-13 B1)',
-  phone: 'T. 02-424-7901 · FAX. 02-979-1997 · 대표 박상용',
+  phone: '법인 대표전화 02-424-7901 · FAX. 02-979-1997 · 대표 박상용',
   regno: '고유번호 122-82-33151 · tkdtkd1318@naver.com',
   youtube: 'https://www.youtube.com/@1318house',
   instagram: 'https://www.instagram.com/1318_house',
@@ -72,6 +72,12 @@ function renderChrome() {
   footer.innerHTML = `
     <div class="wrap">
       <div><strong>${SITE.name}</strong><br>${SITE.address}<br>${SITE.phone}<br>${SITE.regno}</div>
+      <div class="foot-tel"><strong>기관별 연락처</strong>
+        <span>청카 <a href="tel:0262127905">02-6212-7905</a></span>
+        <span>내일더하기 <a href="tel:0262127906">02-6212-7906</a></span>
+        <span>딩가동2번지 <a href="tel:0222077942">02-2207-7942</a></span>
+        <span>딩가동4번지 <a href="tel:0264937942">02-6493-7942</a></span>
+      </div>
       <nav aria-label="하단 메뉴">
         <a href="about.html#budget">예산공개</a>
         <a href="about.html#people">조직도 및 연락처</a>
