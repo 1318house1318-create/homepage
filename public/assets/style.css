@@ -273,8 +273,8 @@ section[id]{scroll-margin-top:84px}
 .popup-count{font-size:.9rem;color:var(--muted);min-width:44px;text-align:center}
 
 /* 미션과 비전 도형 (로고 파란 계열, 차분한 톤) */
-#mission{background:linear-gradient(180deg,#F6F9FE 0%,#EAF1FB 100%);color:var(--ink);padding:88px 0}
-.mv-mission{text-align:center;margin:0 auto 48px;max-width:820px}
+#mission{background:linear-gradient(180deg,#F6F9FE 0%,#EAF1FB 100%);color:var(--ink);padding:36px 0}
+.mv-mission{text-align:center;margin:0 auto 28px;max-width:820px}
 .mv-mission .kicker{display:inline-block;font-size:12px;letter-spacing:.3em;color:#3A63CF;font-weight:800;padding:5px 14px;background:#fff;border:1px solid #D3E0F5;border-radius:999px;margin-bottom:18px}
 .mv-mission .big{font-size:clamp(26px,4.2vw,44px);font-weight:900;line-height:1.35;margin:0;letter-spacing:-.03em;color:#1D2B4A}
 .mv-mission em{font-style:normal;white-space:nowrap;color:#3A63CF}
@@ -292,7 +292,7 @@ section[id]{scroll-margin-top:84px}
 .mv-core .kicker{display:block;font-size:12px;letter-spacing:.18em;color:#9FCBF2;font-weight:800;margin-bottom:6px}
 .mv-core strong{font-size:21px;display:block;margin-bottom:6px;font-weight:900}
 .mv-core p{margin:0;color:#D3DEF2;line-height:1.6;font-size:15px}
-@media (max-width:860px){#mission{padding:64px 0}.mv{grid-template-columns:1fr;gap:32px}.mv-venn{max-width:380px}.mv-mission{margin-bottom:32px}.mv-mission br.pc{display:none}}
+@media (max-width:860px){#mission{padding:28px 0}.mv{grid-template-columns:1fr;gap:32px}.mv-venn{max-width:380px}.mv-mission{margin-bottom:22px}.mv-mission br.pc{display:none}}
 
 /* 글 첨부파일 */
 .post .body .attach{margin:10px 0}
@@ -426,3 +426,8 @@ img.space-hero-photo{width:100%;height:auto;object-fit:cover;display:block}
 .aims.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 .aim p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
 @media (max-width:900px){.aims.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ci-mark{width:160px;height:160px}
+.ci-text p{margin:0;line-height:1.7;color:var(--muted)}
+.ci-text .ci-tag{color:#3A63CF;font-weight:800;font-size:15px}
+.subnav a.on2{background:var(--accent);border-color:var(--accent);color:#fff}
+body:has(.subnav) section[id]{scroll-margin-top:130px}
