@@ -395,7 +395,10 @@ async function renderPopup() {
 
 // 꿈지원사업: 분야 꼬리표가 붙은 가장 최근 사진을 대표사진으로
 async function renderCoverTag(el) {
-  const p = (await getNews()).find(x => x.cover && (x.tags || []).includes(el.dataset.coverTag));
+  const all = (await getNews()).filter(x => x.cover && (x.tags || []).includes(el.dataset.coverTag));
+  // data-cover-prefer: 대표로 보여줄 사업 이름(정규식). 맞는 글이 있으면 그 사진을 먼저 씁니다.
+  const pref = el.dataset.coverPrefer ? new RegExp(el.dataset.coverPrefer) : null;
+  const p = (pref && all.find(x => pref.test(x.title))) || all[0];
   if (p) el.style.backgroundImage = `url('${p.cover.replace(/'/g, "%27")}')`;
 }
 
