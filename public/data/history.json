@@ -135,12 +135,12 @@
    {
     "id": "cl-231089",
     "title": "제 8회 상상날개를 펴다!!",
-    "src": "/media/img/2baa5146c384bf21.webp"
+    "src": "/media/space/hist-ss8.webp"
    },
    {
     "id": "cl-222226",
     "title": "여름캠프 '어쩌다 제주'",
-    "src": "/media/img/364698ad84142e10.webp"
+    "src": "/media/space/hist-jeju2022.webp"
    }
   ]
  },
@@ -153,6 +153,11 @@
    "03.04 비영리사단법인 1318상상발전소 설립"
   ],
   "photos": [
+   {
+    "id": null,
+    "title": "딩가동2번지 위탁운영 시작",
+    "src": "/media/space/hist-ding2open.webp"
+   },
    {
     "id": "cl-187238",
     "title": "청소년꿈축제에 다녀왔어요!",
@@ -184,6 +189,11 @@
    "05.09 중랑구 어린이청소년 14개기관 네트워크 업무협약"
   ],
   "photos": [
+   {
+    "id": null,
+    "title": "제2차 해외교류캠프(태국 방콕·치앙마이)",
+    "src": "/media/space/hist-thai2019.webp"
+   },
    {
     "id": "cl-49715",
     "title": "2019년 청소년스스로캠프 '바다야! 놀자'",
