@@ -120,3 +120,8 @@ from collections import Counter
 c = Counter(t for i in index for t in i['tags'])
 print(len(index), 'posts;', dict(c))
 print('index size', os.path.getsize(os.path.join(OUT, 'index.json')))
+
+
+# 첨부파일: 크리에이터링크 목록 API에는 파일 링크가 빠져 있어서, 글을 직접 열어 모은 목록(tools/attachments.json)을
+# 다시 만들 때마다 글 맨 위에 '📎 파일이름' 링크로 붙입니다.
+# (이 작업은 2026-12-12에 공개 글 페이지에서 확인한 14건입니다. 다시 빌드한 뒤에는 tools/apply_attachments.py를 실행하세요.)
