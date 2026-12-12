@@ -38,7 +38,8 @@ SPACES = {
   lead='중랑구 네 번째 청소년커뮤니티공간이에요. 12세 이상 청소년이라면 누구나 무료로 자유롭게 쉬고, 배우고, 새로운 일에 도전할 수 있어요. 청소년운영위원회 \'딩동댕동\'과 함께 공간을 만들어 가요.',
   rows=[('대상','12세 이상 청소년 · 무료'),('위치','서울 중랑구 봉우재로6길 5 (면목동)<br>경의중앙선 중랑역 4번 출구 도보 10분'),('운영','화–금 12:00–21:00 · 토 12:00–20:00<br>일·월·법정공휴일 휴무'),('문의','02-6493-7942 / 7943 / 7979 · 1318house4@hanmail.net')],
   promise=[],
-  rooms=[('1층 홀','자유놀이 공간'),('2층 메인홀','함께 모이는 넓은 공간'),('다락방 2곳','아늑하게 쉬는 공간'),('노래방','청소년 전용'),('댄스 연습실','거울과 음향'),('주방','요리 활동'),('옥상 테라스','바깥 바람 쐬는 곳')],
+  rooms=[('1층 홀','자유놀이 공간','hall1'),('2층 전체홀','함께 모이는 넓은 공간','hall2'),('다락방 2곳','아늑하게 쉬는 공간','attic'),('노래방','청소년 전용','karaoke'),('댄스 연습실','거울과 음향','dance'),('주방','요리 활동','kitchen'),('옥상 테라스','바깥 바람 쐬는 곳','roof')],
+  hero_img='media/space/ding4-front.webp',
   council=('청소년운영위원회 딩동댕동','\'청소년 의견을 완전히 환영하고, 어떤 활동이든 재미있게!\'라는 뜻을 담은 이름이에요. 13세 이상 청소년이 한 달 2–3번 정기·기획 회의를 하며 딩가동4번지를 함께 만들어요.',['공간 운영 모니터링과 개선 제안','청소년 프로그램 기획과 운영','딩가동4번지 홍보','공간 이용 규칙 만들기']),
   clubs=[('댄스','리벌스 REVERSE','정기 연습','청소년 댄스팀 · 지역축제와 행사 공연')],
   clubs_note='기획 프로그램과 청소년 스스로캠프도 함께 열려요.',
@@ -47,10 +48,10 @@ SPACES = {
   map='서울 중랑구 봉우재로6길 5', prefer='축제|공연|리벌스|캠프|딩동댕동'),
 }
 
-def room(r):
+def room(r, pre=''):
     n, d = r[0], r[1]
-    img = r[2] if len(r) > 2 else None
-    pic = f'<img src="media/space/chungka-{img}.webp" alt="{E(n)}" loading="lazy">' if img else ''
+    img = (pre + r[2]) if len(r) > 2 and r[2] else None
+    pic = f'<img src="media/space/{img}.webp" alt="{E(n)}" loading="lazy">' if img else ''
     return f'<div class="room{" has-pic" if img else ""}">{pic}<div class="room-t"><strong>{E(n)}</strong><span>{E(d)}</span></div></div>'
 
 def page(k, s):
@@ -76,7 +77,7 @@ def page(k, s):
       <div class="rows">{rows}</div>
       {f'<div class="ext-links">{links}</div>' if links else ''}
     </div>
-    {f'<img class="space-hero-photo" src="{s["hero_img"]}" alt="{s["title"]} 전경" width="1400" height="934">' if s.get('hero_img') else f'<div class="space-hero-photo" data-cover-tag="{s["tag"]}" data-cover-prefer="{s.get("prefer","")}" role="img" aria-label="{s["title"]} 활동 사진"></div>'}
+    {f'<img class="space-hero-photo" src="{s["hero_img"]}" alt="{s["title"]} 전경" width="1400" height="934" style="aspect-ratio:4/3">' if s.get('hero_img') else f'<div class="space-hero-photo" data-cover-tag="{s["tag"]}" data-cover-prefer="{s.get("prefer","")}" role="img" aria-label="{s["title"]} 활동 사진"></div>'}
   </div>
   <nav class="wrap chips space-jump" aria-label="{s["title"]} 안내 바로가기">
     {'<a class="chip" href="#rooms">공간 둘러보기</a>' if s['rooms'] else ''}<a class="chip" href="#council">운영위원회</a><a class="chip" href="#clubs">동아리</a><a class="chip" href="#news">소식</a><a class="chip" href="#visit">오시는 길</a>
@@ -85,7 +86,7 @@ def page(k, s):
     if s['promise']:
         b.append('<section class="section white promise-sec"><div class="wrap"><h2>이용 약속</h2><ol class="promise">' + ''.join(f'<li><span>{i+1}</span>{E(p)}</li>' for i, p in enumerate(s['promise'])) + '</ol></div></section>')
     if s['rooms']:
-        b.append('<section class="section" id="rooms"><div class="wrap"><h2>공간 둘러보기</h2><div class="room-grid">' + ''.join(room(r) for r in s['rooms']) + '</div></div></section>')
+        b.append('<section class="section" id="rooms"><div class="wrap"><h2>공간 둘러보기</h2><div class="room-grid">' + ''.join(room(r, k + '-') for r in s['rooms']) + '</div></div></section>')
     cn, cd, ci = s['council']
     b.append(f'<section class="section white" id="council"><div class="wrap council"><div><span class="kicker">청소년 자치</span><h2>{E(cn)}</h2><p class="lead">{E(cd)}</p></div><ul class="council-list">' + ''.join(f'<li>{E(x)}</li>' for x in ci) + '</ul></div></section>')
     join = f'<a class="btn btn-accent club-join" href="https://pf.kakao.com/_mPqCd/chat" target="_blank" rel="noopener">동아리 하고 싶어요 클릭!</a>' if s.get('club_join') else ''
