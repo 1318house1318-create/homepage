@@ -241,7 +241,7 @@ function videoCard(v) {
 }
 async function renderVideos(el) {
   const q = el.dataset.q;
-  let data = await getJSON(q ? `/api/videos?q=${encodeURIComponent(q)}` : '/api/videos', null);
+  let data = await getJSON(q ? `/api/videos?q=${encodeURIComponent(q)}${el.dataset.x ? `&x=${encodeURIComponent(el.dataset.x)}` : ''}${el.dataset.list ? `&list=${el.dataset.list}` : ''}` : '/api/videos', null);
   if (!q && (!data || !(data.items || []).length)) data = await getJSON('data/videos.json', null);
   const items = ((data && data.items) || []).slice(0, Number(el.dataset.limit || 3));
   if (!items.length && q) { (el.closest('[data-hide-empty]') || el).hidden = true; return; }

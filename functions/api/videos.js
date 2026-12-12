@@ -14,18 +14,6 @@ async function channelId(env) {
 
 const decode = s => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 
-// 채널 '동영상' 탭에서 더 많은 영상(제목)을 가져옵니다. 실패해도 RSS 결과만으로 동작합니다.
-async function moreVideos() {
-  try {
-    const html = await (await fetch(`https://www.youtube.com/${HANDLE}/videos`, { headers: { 'accept-language': 'ko' } })).text();
-    const out = [];
-    const re = /"videoId":"([\w-]{11})"[\s\S]{0,1500}?"title":\{"runs":\[\{"text":"((?:[^"\\]|\\.)*)"/g;
-    let m;
-    while ((m = re.exec(html))) out.push({ id: m[1], title: JSON.parse('"' + m[2] + '"'), date: '' });
-    return out;
-  } catch (e) { return []; }
-}
-
 export async function onRequestGet({ env, request }) {
   const q = new URL(request.url).searchParams.get('q');
   return cached(request, 900, async () => {
@@ -40,10 +28,21 @@ export async function onRequestGet({ env, request }) {
       })).filter(v => v.id);
       if (q) {
         // ?q=캠프|체험 : 제목이나 설명(태그 포함)에 그 말이 들어간 영상만
-        const seen = new Set(items.map(v => v.id));
-        for (const v of await moreVideos()) if (!seen.has(v.id)) { seen.add(v.id); items.push(v); }
         let re; try { re = new RegExp(q); } catch (e) { re = null; }
+        const x = new URL(request.url).searchParams.get('x');
+        let rx = null; try { rx = x ? new RegExp(x) : null; } catch (e) {}
         items = re ? items.filter(v => re.test(v.title) || re.test(v.desc || '')) : [];
+        // 예전 영상 목록(data/videos-*.json)도 함께: ?list=camp
+        const list = (new URL(request.url).searchParams.get('list') || '').replace(/[^a-z]/g, '');
+        if (list) {
+          try {
+            const r = await env.ASSETS.fetch(new URL(`/data/videos-${list}.json`, request.url));
+            const extra = (await r.json()).items || [];
+            const seen = new Set(items.map(v => v.id));
+            for (const [id, title] of extra) if (!seen.has(id)) { seen.add(id); items.push({ id, title, date: '' }); }
+          } catch (e) {}
+        }
+        if (rx) items = items.filter(v => !rx.test(v.title));
       }
       items = items.map(({ desc, ...v }) => v);
       return json({ items }, 900);
