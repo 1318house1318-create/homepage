@@ -179,13 +179,14 @@ async function renderSlider(el) {
 
 /* ---------- 공지 목록 ---------- */
 async function renderNotices(el) {
-  const items = (await getNews()).filter(p => (p.tags || []).includes('공지') && !(p.tags || []).includes('보관')).slice(0, Number(el.dataset.limit || 5));
+  const tag = el.dataset.tag || '공지';
+  const items = (await getNews()).filter(p => (p.tags || []).includes(tag) && !(p.tags || []).includes('보관')).slice(0, Number(el.dataset.limit || 5));
   const SPACES = ['딩가동2번지', '딩가동4번지', '청카', '내일더하기'];
   el.innerHTML = items.length ? items.map(p => {
     const sp = SPACES.find(t => (p.tags || []).includes(t));
-    const badge = sp ? `<span class="sp sp-${SPACES.indexOf(sp)}">${esc(sp)}</span>` : '';
+    const badge = sp && !el.dataset.tag ? `<span class="sp sp-${SPACES.indexOf(sp)}">${esc(sp)}</span>` : '';
     return `<li><a href="post.html?id=${encodeURIComponent(p.id)}">${badge}<span class="nt">${esc(p.title)}</span><span class="nd">${fmtDate(p.date)}</span></a></li>`;
-  }).join('') : '<li class="muted">아직 공지가 없어요.</li>';
+  }).join('') : '<li class="muted" style="padding:14px 4px">아직 올라온 글이 없어요.</li>';
 }
 
 /* ---------- 딩가동 사이트 글 ---------- */

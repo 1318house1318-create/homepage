@@ -299,12 +299,31 @@ section[id]{scroll-margin-top:84px}
 .post .body .attach a{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;font-weight:700;text-decoration:none;color:var(--ink)}
 .post .body .attach a:hover{border-color:var(--accent)}
 
-/* 기관 마스코트 */
-.mascots{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap;padding:18px 20px 14px;background:#fff;border:1px solid var(--line);border-radius:18px;width:fit-content;max-width:100%}
-.section.white .mascots{background:var(--bg)}
-.mascots img{height:150px;width:auto;display:block;transition:transform .25s}
-.mascots img:hover{transform:translateY(-4px) rotate(-3deg)}
-.mascots span{flex-basis:100%;font-size:13px;color:var(--muted);font-weight:700}
+/* 기관 마스코트 — 로고·설명 옆에 자연스럽게 */
+.brand-row{display:flex;align-items:flex-end;gap:6px;flex-wrap:nowrap}
+.brand-row .space-logo{flex:0 1 360px;min-width:0}
+.brand-mascots{display:flex;align-items:flex-end;flex:none;margin-bottom:-6px}
+.brand-mascots img{height:96px;width:auto;display:block;transition:transform .25s}
+.brand-mascots img+img{margin-left:-14px}
+.brand-mascots img:hover{transform:translateY(-4px) rotate(-4deg)}
+.lead.with-mascot{overflow:hidden}
+.lead-mascot{float:right;height:120px;width:auto;margin:-6px 0 6px 14px;shape-outside:margin-box}
 .photo.has-mascot{position:relative}
 .hero-mascot{position:absolute;right:-10px;bottom:-20px;height:46%;width:auto;filter:drop-shadow(0 8px 16px rgba(0,0,0,.18))}
-@media (max-width:600px){.mascots img{height:120px}.hero-mascot{height:38%;right:0;bottom:-12px}}
+@media (max-width:600px){.brand-mascots img{height:70px}.brand-row .space-logo{flex-basis:220px}.lead-mascot{height:90px}.hero-mascot{height:38%;right:0;bottom:-12px}}
+
+/* 내일더하기: 시간표 · 학사일정 · 입학안내 3칸 */
+.info3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.info-box{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px;scroll-margin-top:90px}
+.info-box h3{font-size:19px;margin:0}
+.info-box .muted{margin:0;line-height:1.6}
+.info-box .more{margin-top:auto;font-size:14px}
+.notice-list.compact{border-top:1px solid var(--line)}
+.notice-list.compact a{padding:11px 2px;font-size:15px}
+.rows.compact{gap:8px}
+.rows.compact>div{font-size:15px}
+.rows.compact strong{flex:0 0 56px}
+.doc-mini{display:flex;flex-wrap:wrap;gap:6px}
+.doc-mini a{font-size:13px;padding:6px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:600}
+.info-box .btn{margin-top:auto;justify-content:center}
+@media (max-width:900px){.info3{grid-template-columns:1fr}}
