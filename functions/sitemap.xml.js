@@ -1,7 +1,7 @@
 // GET /sitemap.xml — 검색엔진(네이버·구글)이 홈페이지 글을 찾을 수 있게 목록을 만들어 줍니다.
 import { notion, pageToItem } from '../lib/notion.js';
 
-const PAGES = ['', 'about.html', 'space.html', 'naeil.html', 'programs.html', 'news.html', 'support.html'];
+const PAGES = ['', 'about.html', 'space.html', 'naeil.html', 'chungka.html', 'ding2.html', 'ding4.html', 'programs.html', 'news.html', 'support.html'];
 
 export async function onRequestGet({ env, request }) {
   const base = new URL(request.url).origin;

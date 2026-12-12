@@ -33,7 +33,7 @@ export async function onRequestGet({ env, request }) {
         let rx = null; try { rx = x ? new RegExp(x) : null; } catch (e) {}
         items = re ? items.filter(v => re.test(v.title) || re.test(v.desc || '')) : [];
         // 예전 영상 목록(data/videos-*.json)도 함께: ?list=camp
-        const list = (new URL(request.url).searchParams.get('list') || '').replace(/[^a-z]/g, '');
+        const list = (new URL(request.url).searchParams.get('list') || '').replace(/[^a-z0-9]/g, '');
         if (list) {
           try {
             const r = await env.ASSETS.fetch(new URL(`/data/videos-${list}.json`, request.url));
