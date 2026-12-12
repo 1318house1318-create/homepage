@@ -132,6 +132,13 @@ async function renderNews(el) {
   let items = (await getNews()).filter(p => !(p.tags || []).includes('보관'));
   if (tag) items = items.filter(p => (p.tags || []).includes(tag));
   if ('main' in el.dataset) items = items.filter(mainOk);
+  // data-pin="글id": 그 글을 맨 앞에 고정
+  if (el.dataset.pin) {
+    const pins = el.dataset.pin.split(',');
+    const all = await getNews();
+    const pinned = pins.map(id => all.find(p => p.id === id)).filter(Boolean);
+    items = [...pinned, ...items.filter(p => !pins.includes(p.id))];
+  }
   if (limit) items = items.slice(0, limit);
   el.innerHTML = items.length ? items.map(newsCard).join('') : `<div class="empty">아직 올라온 소식이 없어요.</div>`;
 }
