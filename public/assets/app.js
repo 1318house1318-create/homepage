@@ -54,7 +54,7 @@ function renderChrome() {
       </button>
       <nav class="nav" aria-label="주 메뉴">
         ${NAV.map(([h, t]) => Array.isArray(t)
-          ? `<span class="nav-g"><small>${t.length ? h : ''}</small><span class="nav-gl">${t.map(([a, b]) => navLink(a, b)).join('')}</span></span>`
+          ? `<span class="nav-g${t.length > 1 ? ' multi' : ''}"><small>${t.length ? h : ''}</small><span class="nav-gl">${t.map(([a, b]) => navLink(a, b)).join('')}</span></span>`
           : navLink(h, t)).join('')}
         <a class="btn btn-accent" href="${SITE.donate}">꿈 후원하기</a>
       </nav>

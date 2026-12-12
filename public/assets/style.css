@@ -439,3 +439,17 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 .board-row .bt{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .board .bn,.board .bd{text-align:center;color:var(--muted);font-size:14px}
 @media (max-width:600px){.board-head{display:none}.board-row{grid-template-columns:minmax(0,1fr);gap:2px}.board-row .bn{display:none}.board-row .bd{text-align:left;font-size:13px}.board-row .bt{white-space:normal}}
+/* 메뉴 묶음 괄호 */
+.nav-g.multi::before{content:'';position:absolute;top:0;left:-6px;right:-6px;height:7px;border:1.5px solid #C9D6EE;border-bottom:0;border-radius:7px 7px 0 0}
+.nav-g.multi small{left:8px;top:-6px;background:#FBF8F3;padding:0 5px;color:#3A63CF}
+@media (max-width:860px){.nav-g.multi::before{display:none}.nav-g.multi small{background:none;padding:0}.nav-g.multi .nav-gl{padding-left:12px;border-left:2px solid #C9D6EE}}
+/* 내일더하기 영상 */
+.naeil-feature{background:#E7F3F1}
+.nf-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:36px;align-items:center}
+.nf-video .video{gap:0}.nf-video .vt{display:none}
+.nf-video .frame{border-radius:18px;overflow:hidden;box-shadow:0 12px 30px rgba(20,70,65,.18)}
+.nf-kicker{display:inline-block;font-weight:800;color:var(--teal);font-size:15px;margin-bottom:10px}
+.nf-text h2{margin:0 0 12px;line-height:1.35}
+.nf-text p{margin:0 0 20px;color:var(--muted);line-height:1.7}
+.info3.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:860px){.nf-grid{grid-template-columns:1fr;gap:20px}.info3.two{grid-template-columns:1fr}}
