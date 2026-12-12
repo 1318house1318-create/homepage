@@ -250,12 +250,21 @@ function videoCard(v) {
   </div>`;
 }
 async function renderVideos(el) {
+  // data-one="영상ID|제목": 정해 둔 영상 하나만
+  if (el.dataset.one) {
+    const [id, title] = el.dataset.one.split('|');
+    el.innerHTML = videoCard({ id, title });
+  }
   const q = el.dataset.q;
+  if (el.dataset.one) { bindPlay(el); return; }
   let data = await getJSON(q ? `/api/videos?v=2&q=${encodeURIComponent(q)}${el.dataset.x ? `&x=${encodeURIComponent(el.dataset.x)}` : ''}${el.dataset.list ? `&list=${el.dataset.list}` : ''}` : '/api/videos?v=2', null);
   if (!q && (!data || !(data.items || []).length)) data = await getJSON('data/videos.json', null);
   const items = ((data && data.items) || []).slice(0, Number(el.dataset.limit || 3));
   if (!items.length && q) { (el.closest('[data-hide-empty]') || el).hidden = true; return; }
   el.innerHTML = items.map(videoCard).join('');
+  bindPlay(el);
+}
+function bindPlay(el) {
   el.addEventListener('click', e => {
     const b = e.target.closest('.play');
     if (!b) return;
