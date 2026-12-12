@@ -327,3 +327,14 @@ section[id]{scroll-margin-top:84px}
 .doc-mini a{font-size:13px;padding:6px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:600}
 .info-box .btn{margin-top:auto;justify-content:center}
 @media (max-width:900px){.info3{grid-template-columns:1fr}}
+
+/* 꿈지원사업 */
+.prog-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
+.prog:nth-of-type(odd) .prog-photo{order:2}
+.prog-photo{aspect-ratio:4/3;border-radius:22px;background:#E8EEF8 center/cover no-repeat}
+.prog-text h2{margin:6px 0 10px}
+.prog-text .kicker{color:#3A63CF;font-weight:800;letter-spacing:.06em}
+.prog-items{list-style:none;padding:0;margin:16px 0;display:flex;flex-wrap:wrap;gap:8px}
+.prog-items li{padding:7px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:14px;font-weight:600}
+.section.white .prog-items li{background:var(--bg)}
+@media (max-width:860px){.prog-head{grid-template-columns:1fr;gap:20px}.prog:nth-of-type(odd) .prog-photo{order:0}}

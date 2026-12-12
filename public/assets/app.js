@@ -26,6 +26,7 @@ const NAV = [
   ['space.html#ding2', '딩가동2번지'],
   ['space.html#ding4', '딩가동4번지'],
   ['naeil.html', '내일더하기'],
+  ['programs.html', '꿈지원사업'],
   ['news.html', '소식'],
   ['index.html#video', '영상']
 ];
@@ -253,7 +254,7 @@ async function renderVideos(el) {
 
 /* ---------- 소식 목록 페이지 ---------- */
 async function renderNewsPage(el) {
-  const tags = ['전체', '청소년활동', '공지', '청카', '딩가동2번지', '딩가동4번지', '내일더하기', '열린게시판', '예산공개'];
+  const tags = ['전체', '청소년활동', '공지', '청카', '딩가동2번지', '딩가동4번지', '내일더하기', '문화예술', '진로', '캠프', '자치', '열린게시판', '예산공개'];
   const bar = document.querySelector('[data-filters]');
   let current = qs('tag') || '전체';
   const draw = async () => {
@@ -391,9 +392,17 @@ async function renderPopup() {
   box.querySelector('[data-act="close"]').focus();
 }
 
+
+// 꿈지원사업: 분야 꼬리표가 붙은 가장 최근 사진을 대표사진으로
+async function renderCoverTag(el) {
+  const p = (await getNews()).find(x => x.cover && (x.tags || []).includes(el.dataset.coverTag));
+  if (p) el.style.backgroundImage = `url('${p.cover.replace(/'/g, "%27")}')`;
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   renderChrome();
   document.querySelectorAll('[data-slider]').forEach(renderSlider);
+  document.querySelectorAll('[data-cover-tag]').forEach(renderCoverTag);
   if (document.querySelector('[data-slider]')) renderPopup();
   document.querySelectorAll('[data-history]').forEach(renderHistory);
   document.querySelectorAll('[data-notice]').forEach(renderNotices);
