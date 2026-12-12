@@ -342,3 +342,30 @@ section[id]{scroll-margin-top:84px}
 .prog-videos{margin-top:32px}
 .prog-videos h3{font-size:18px;margin:0 0 14px}
 .prog-videos[hidden]{display:none}
+
+/* 기관별 페이지 */
+.space-hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:44px;align-items:center}
+.space-hero-text{display:flex;flex-direction:column;gap:18px}
+.space-title{font-size:clamp(40px,6vw,64px);font-weight:900;margin:0;letter-spacing:-.03em}
+.space-hero-photo{aspect-ratio:4/3;border-radius:24px;background:#E8EEF8 center/cover no-repeat}
+.space-jump{margin-top:32px}
+.promise{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.promise li{display:flex;align-items:center;gap:14px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px 20px;font-weight:700;font-size:17px}
+.promise li span{flex:none;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800}
+.room-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+.room{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.room strong{font-size:17px}
+.room span{color:var(--muted);font-size:14px;line-height:1.5}
+.council{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.council .kicker{color:var(--teal);font-weight:800}
+.council-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.council-list li{background:var(--bg);border-radius:14px;padding:14px 18px;font-weight:600;border-left:5px solid var(--teal)}
+.club-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.club{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.club-kind{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.05em}
+.club strong{font-size:19px}
+.club-time{font-size:14px;color:var(--teal);font-weight:700}
+.club p{margin:4px 0 0;color:var(--muted);font-size:14px;line-height:1.6}
+.visit{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+@media (max-width:900px){.space-hero-grid,.council{grid-template-columns:1fr;gap:24px}.room-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.club-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.promise{grid-template-columns:1fr}}
+@media (max-width:560px){.club-grid{grid-template-columns:1fr}}

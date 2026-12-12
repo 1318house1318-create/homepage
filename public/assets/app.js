@@ -22,9 +22,9 @@ const SITE = {
 
 const NAV = [
   ['about.html', '법인소개'],
-  ['space.html#chungka', '청카'],
-  ['space.html#ding2', '딩가동2번지'],
-  ['space.html#ding4', '딩가동4번지'],
+  ['chungka.html', '청카'],
+  ['ding2.html', '딩가동2번지'],
+  ['ding4.html', '딩가동4번지'],
   ['naeil.html', '내일더하기'],
   ['programs.html', '꿈지원사업'],
   ['news.html', '소식'],
@@ -256,7 +256,7 @@ async function renderVideos(el) {
 
 /* ---------- 소식 목록 페이지 ---------- */
 async function renderNewsPage(el) {
-  const tags = ['전체', '청소년활동', '공지', '청카', '딩가동2번지', '딩가동4번지', '내일더하기', '문화예술', '진로', '캠프', '자치', '열린게시판', '예산공개'];
+  const tags = ['전체', '청소년활동', '공지', '청카', '딩가동2번지', '딩가동4번지', '내일더하기', '문화예술', '진로', '캠프', '자치', '상상날개', '열린게시판', '예산공개'];
   const bar = document.querySelector('[data-filters]');
   let current = qs('tag') || '전체';
   const draw = async () => {
