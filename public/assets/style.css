@@ -248,7 +248,7 @@ p{margin:0}
   .rows>div{flex-direction:column;gap:2px}
   .rows strong{flex:none}
 }
-html,body{overflow-x:hidden}
+html,body{overflow-x:clip}
 section[id]{scroll-margin-top:84px}
 .share{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
 .dingga-photos{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -373,7 +373,7 @@ section[id]{scroll-margin-top:84px}
 /* 간격 줄이기 · 메뉴 묶음 · 공간 사진 · 꿈지원사업 작은 메뉴 */
 .head-row{margin-bottom:20px}
 .nav-g{position:relative;display:inline-flex}
-.nav-g small{position:absolute;top:-5px;left:50%;transform:translateX(-50%);font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:-.02em;white-space:nowrap;line-height:1}
+.nav-g small{position:absolute;top:-5px;left:-2px;font-size:10.5px;font-weight:600;color:var(--muted);letter-spacing:-.02em;white-space:nowrap;line-height:1}
 .nav-g .nav-gl{display:flex;gap:18px}
 .nav .btn{white-space:nowrap}
 @media (max-width:860px){
