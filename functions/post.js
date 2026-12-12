@@ -33,7 +33,7 @@ export async function onRequestGet(context) {
     ['og:title', p.title],
     ['og:description', p.summary || '사단법인 1318상상발전소 소식'],
     ['og:url', request.url],
-    ...(p.cover ? [['og:image', p.cover]] : [])
+    ...(p.cover ? [['og:image', new URL(p.cover, request.url).href]] : [])
   ];
   const meta = tags.map(([k, v]) => `<meta property="${k}" content="${escAttr(v)}">`).join('') +
     `<meta name="description" content="${escAttr(p.summary || '')}">` +
