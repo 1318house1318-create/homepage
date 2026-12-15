@@ -30,12 +30,15 @@ function parseFeed(xml) {
 // 채널 '동영상' 탭 화면에서 영상 번호와 제목을 뽑습니다 (RSS가 막혔을 때 쓰는 예비 방법)
 function parseVideosPage(html) {
   const out = [], seen = new Set();
-  for (const m of html.matchAll(/"videoId":"([\w-]{11})"[\s\S]{0,1500}?"title":\{"runs":\[\{"text":"((?:[^"\\]|\\.)*)"/g)) {
-    if (seen.has(m[1])) continue; seen.add(m[1]);
-    let title = m[2]; try { title = JSON.parse(`"${title}"`); } catch (e) {}
-    out.push({ id: m[1], title, desc: '', date: '' });
+  for (const seg of html.split('"lockupViewModel":{').slice(1)) {
+    const id = (seg.match(/\/vi\/([\w-]{11})\//) || seg.match(/"contentId":"([\w-]{11})"/) || [])[1];
+    const t = (seg.match(/"title":\{"content":"((?:[^"\\]|\\.)*)"/) || [])[1];
+    if (!id || seen.has(id)) continue;
+    seen.add(id);
+    let title = t || '';
+    try { title = JSON.parse(`"${title}"`); } catch (e) {}
+    out.push({ id, title, desc: '', date: '' });
   }
-  if (!out.length) for (const m of html.matchAll(/"videoId":"([\w-]{11})"/g)) if (!seen.has(m[1])) { seen.add(m[1]); out.push({ id: m[1], title: '', desc: '', date: '' }); }
   return out;
 }
 
