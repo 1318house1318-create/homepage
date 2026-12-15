@@ -16,18 +16,58 @@ async function channelId(env) {
 
 const decode = s => s.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 
+const UA = { 'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36', 'accept-language': 'ko-KR,ko;q=0.9' };
+
+function parseFeed(xml) {
+  return [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map(([, e]) => ({
+    id: (e.match(/<yt:videoId>([\w-]{11})<\/yt:videoId>/) || [])[1],
+    title: decode((e.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || ''),
+    desc: decode((e.match(/<media:description>([\s\S]*?)<\/media:description>/) || [])[1] || ''),
+    date: ((e.match(/<published>([^<]+)<\/published>/) || [])[1] || '').slice(0, 10)
+  })).filter(v => v.id);
+}
+
+// 채널 '동영상' 탭 화면에서 영상 번호와 제목을 뽑습니다 (RSS가 막혔을 때 쓰는 예비 방법)
+function parseVideosPage(html) {
+  const out = [], seen = new Set();
+  for (const m of html.matchAll(/"videoId":"([\w-]{11})"[\s\S]{0,1500}?"title":\{"runs":\[\{"text":"((?:[^"\\]|\\.)*)"/g)) {
+    if (seen.has(m[1])) continue; seen.add(m[1]);
+    let title = m[2]; try { title = JSON.parse(`"${title}"`); } catch (e) {}
+    out.push({ id: m[1], title, desc: '', date: '' });
+  }
+  if (!out.length) for (const m of html.matchAll(/"videoId":"([\w-]{11})"/g)) if (!seen.has(m[1])) { seen.add(m[1]); out.push({ id: m[1], title: '', desc: '', date: '' }); }
+  return out;
+}
+
+// 유튜브가 가끔 RSS를 비워서 돌려주므로 세 가지 길을 차례로 시도합니다.
+async function fetchVideos(id) {
+  const tries = [
+    async () => parseFeed(await (await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${id}`, { headers: UA })).text()),
+    async () => parseFeed(await (await fetch(`https://www.youtube.com/feeds/videos.xml?playlist_id=UU${id.slice(2)}`, { headers: UA })).text()),
+    async () => parseVideosPage(await (await fetch(`https://www.youtube.com/channel/${id}/videos`, { headers: UA })).text())
+  ];
+  for (const t of tries) {
+    try { const items = await t(); if (items.length) return items; } catch (e) {}
+  }
+  return [];
+}
+
+// 마지막으로 성공한 목록을 30일 보관해 두었다가, 유튜브가 응답하지 않을 때 대신 보여줍니다.
+const LAST_GOOD = new Request('https://1318house-cache.internal/videos-last-good');
+
 export async function onRequestGet({ env, request }) {
   const q = new URL(request.url).searchParams.get('q');
   return cached(request, 900, async () => {
     try {
       const id = await channelId(env);
-      const xml = await (await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${id}`)).text();
-      let items = [...xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)].map(([, e]) => ({
-        id: (e.match(/<yt:videoId>([\w-]{11})<\/yt:videoId>/) || [])[1],
-        title: decode((e.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || ''),
-        desc: decode((e.match(/<media:description>([\s\S]*?)<\/media:description>/) || [])[1] || ''),
-        date: ((e.match(/<published>([^<]+)<\/published>/) || [])[1] || '').slice(0, 10)
-      })).filter(v => v.id);
+      let items = await fetchVideos(id);
+      const store = caches.default;
+      if (items.length) {
+        await store.put(LAST_GOOD, new Response(JSON.stringify(items), { headers: { 'content-type': 'application/json', 'cache-control': 'public, s-maxage=2592000' } }));
+      } else {
+        const hit = await store.match(LAST_GOOD);
+        if (hit) items = await hit.json();
+      }
       if (!items.length) throw new Error('empty feed');
       if (q) {
         // ?q=캠프|체험 : 제목이나 설명(태그 포함)에 그 말이 들어간 영상만
