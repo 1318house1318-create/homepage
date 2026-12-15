@@ -236,12 +236,14 @@ async function renderNotices(el) {
 /* ---------- 딩가동 사이트 글 ---------- */
 async function renderDingga(el) {
   const data = await getJSON(`/api/dingga?space=${el.dataset.dingga}`, null);
-  if (!data || (!(data.events || []).length && !(data.photos || []).length)) { el.innerHTML = ''; return; }
+  if (!data || (!(data.events || []).length && !(data.photos || []).length && !(data.notices || []).length)) { el.innerHTML = ''; return; }
+  const notices = (data.notices || []).slice(0, 5).map(e => `<li><a href="${esc(e.url)}" target="_blank" rel="noopener"><span class="nt">${esc(e.title)}</span><span class="nd">${esc(e.date)}</span></a></li>`).join('');
   const photos = (data.photos || []).slice(0, 4).map(p => `<a class="news-card" href="${esc(p.url)}" target="_blank" rel="noopener">
       <div class="thumb" style="${p.thumb ? `background-image:url('${esc(p.thumb)}')` : ''}" role="img" aria-label="${esc(p.title)}"></div>
       <span class="t">${esc(p.title)}</span></a>`).join('');
   const events = (data.events || []).slice(0, 4).map(e => `<li><a href="${esc(e.url)}" target="_blank" rel="noopener"><span class="nt">${esc(e.title)}</span><span class="nd">${esc(e.date)}</span></a></li>`).join('');
   el.innerHTML = `<h3 style="margin-top:28px">딩가동 사이트 최신 글 <span class="muted" style="font-size:14px;font-weight:500">자동으로 가져와요</span></h3>
+    ${notices ? `<div class="dingga-notice"><h4>공지사항</h4><ul class="notice-list">${notices}</ul></div>` : ''}
     ${photos ? `<div class="grid4 dingga-photos" style="margin-top:14px">${photos}</div>` : ''}
     ${events ? `<ul class="notice-list" style="margin-top:18px">${events}</ul>` : ''}`;
 }

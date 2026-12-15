@@ -500,3 +500,6 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 .naeil-cur #admission .doc-mini a:hover{background:rgba(255,255,255,.22)}
 .naeil-cur #admission .btn{background:#fff;color:var(--teal)}
 @media(max-width:860px){.naeil-cur{grid-template-columns:1fr;gap:24px}.cur-row{grid-template-columns:1fr;gap:8px;padding:14px 2px}}
+
+.dingga-notice{margin-top:14px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 20px 8px}
+.dingga-notice h4{margin:0 0 6px;font-size:16px;color:var(--teal)}

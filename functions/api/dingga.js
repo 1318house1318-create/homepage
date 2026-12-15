@@ -14,8 +14,9 @@ const clean = s => String(s || '')
   .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
   .replace(/\s+/g, ' ').trim();
 
-async function page(code) {
-  const r = await fetch(`${BASE}/bbs/${code}`, { headers: { 'user-agent': 'Mozilla/5.0 (1318house.org homepage)', 'accept-language': 'ko' } });
+async function page(code, pg = 1) {
+  const url = pg > 1 ? `${BASE}/bbs_shop/list.htm?page=${pg}&board_code=${code}` : `${BASE}/bbs/${code}`;
+  const r = await fetch(url, { headers: { 'user-agent': 'Mozilla/5.0 (1318house.org homepage)', 'accept-language': 'ko' } });
   if (!r.ok) throw new Error(`dingga ${code} ${r.status}`);
   return r.text();
 }
@@ -29,6 +30,21 @@ function parseEvents(html) {
     if (!a) return null;
     return { title: clean(a[2]).replace(/\bphoto\b/g, '').trim(), date: d ? d[1] : '', url: BASE + a[1].replace(/&amp;/g, '&') };
   }).filter(Boolean);
+}
+
+// 공지사항(sub5_1)은 1~6번지가 함께 쓰는 게시판이라 제목 앞 [2번지]·[딩가동2번지]로 골라냅니다.
+function parseNotices(html, space) {
+  const mine = new RegExp(`^\\[\\s*(딩가동\\s*)?${space}\\s*번지\\s*\\]`);
+  const seen = new Set();
+  return [...html.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)].map(([, row]) => {
+    const a = row.match(/href="([^"]*read\.htm[^"]*idx=(\d+)[^"]*)"[^>]*>([\s\S]*?)<\/a>/);
+    const d = row.match(/(\d{4}-\d{2}-\d{2})/);
+    if (!a || seen.has(a[2])) return null;
+    seen.add(a[2]);
+    const title = clean(a[3]).replace(/\s*\b(new|photo)\b/g, '').trim();
+    if (!mine.test(title)) return null;
+    return { title: title.replace(mine, '').trim(), date: d ? d[1] : '', url: BASE + a[1].replace(/&amp;/g, '&') };
+  }).filter(Boolean).sort((x, y) => y.date.localeCompare(x.date));
 }
 
 function parsePhotos(html) {
@@ -48,14 +64,15 @@ export async function onRequestGet({ request }) {
   if (!b) return json({ error: 'space must be 2 or 4' }, 60);
   return cached(request, 1800, async () => {
     try {
-      const [ev, ph] = await Promise.all([page(b.events), page(b.photos)]);
+      const [ev, ph, n1, n2] = await Promise.all([page(b.events), page(b.photos), page('sub5_1').catch(() => ''), page('sub5_1', 2).catch(() => '')]);
+      const notices = parseNotices(n1 + n2, space);
       let photos = parsePhotos(ph);
       let events = parseEvents(ev);
       // 갤러리가 사진형이 아니라 목록형으로 나오는 경우(딩가동4번지 등) 행사 목록에 합칩니다.
       if (!photos.length) events = [...parseEvents(ph), ...events].sort((a, c) => String(c.date).localeCompare(String(a.date)));
-      return json({ events: events.slice(0, 6), photos: photos.slice(0, 8), site: `${BASE}/bbs/${b.photos}` }, 1800);
+      return json({ notices: notices.slice(0, 5), events: events.slice(0, 6), photos: photos.slice(0, 8), site: `${BASE}/bbs/${b.photos}` }, 1800);
     } catch (e) {
-      return json({ events: [], photos: [], error: String(e.message || e) }, 120);
+      return json({ notices: [], events: [], photos: [], error: String(e.message || e) }, 120);
     }
   });
 }
