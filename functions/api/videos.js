@@ -42,9 +42,22 @@ function parseVideosPage(html) {
   return out;
 }
 
-// 유튜브가 가끔 RSS를 비워서 돌려주므로 세 가지 길을 차례로 시도합니다.
-async function fetchVideos(id) {
+// 공식 YouTube Data API (Cloudflare 환경변수 YT_API_KEY 가 있을 때만). 업로드 목록 1회 조회 = 하루 무료 한도 10,000 중 1.
+async function fromApi(id, key) {
+  const u = `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=50&playlistId=UU${id.slice(2)}&key=${encodeURIComponent(key)}`;
+  const j = await (await fetch(u)).json();
+  return (j.items || []).map(({ snippet: s }) => ({
+    id: s.resourceId && s.resourceId.videoId,
+    title: s.title || '',
+    desc: s.description || '',
+    date: (s.publishedAt || '').slice(0, 10)
+  })).filter(v => v.id && v.title !== 'Private video' && v.title !== 'Deleted video');
+}
+
+// 공식 API → RSS → 재생목록 RSS → 채널 화면 순서로 시도합니다.
+async function fetchVideos(id, key) {
   const tries = [
+    ...(key ? [async () => fromApi(id, key)] : []),
     async () => parseFeed(await (await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${id}`, { headers: UA })).text()),
     async () => parseFeed(await (await fetch(`https://www.youtube.com/feeds/videos.xml?playlist_id=UU${id.slice(2)}`, { headers: UA })).text()),
     async () => parseVideosPage(await (await fetch(`https://www.youtube.com/channel/${id}/videos`, { headers: UA })).text())
@@ -63,7 +76,7 @@ export async function onRequestGet({ env, request }) {
   return cached(request, 900, async () => {
     try {
       const id = await channelId(env);
-      let items = await fetchVideos(id);
+      let items = await fetchVideos(id, env.YT_API_KEY);
       const store = caches.default;
       if (items.length) {
         await store.put(LAST_GOOD, new Response(JSON.stringify(items), { headers: { 'content-type': 'application/json', 'cache-control': 'public, s-maxage=2592000' } }));
