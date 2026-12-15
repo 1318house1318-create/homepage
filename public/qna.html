@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q&amp;A | 1318상상발전소</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js" defer></script>
+<meta property="og:title" content="Q&amp;A | 1318상상발전소">
+<meta property="og:description" content="궁금한 점을 남겨 주시면 담당자가 답변드립니다">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="사단법인 1318상상발전소">
+<meta property="og:image" content="https://homepage-a13.pages.dev/assets/og-logo.png">
+</head>
+<body>
+<main class="section">
+  <div class="wrap qna">
+    <div class="head-row"><div><h1>Q&amp;A</h1><p class="sub">궁금한 점을 남겨 주시면 담당자가 답변드립니다. 비밀글은 작성자와 관리자만 볼 수 있습니다.</p></div>
+      <button type="button" class="btn btn-accent" data-qna-open>질문하기</button></div>
+
+    <form class="qna-form" data-qna-form hidden>
+      <h2>질문하기</h2>
+      <label>제목<input name="title" maxlength="80" required></label>
+      <div class="qna-two">
+        <label>이름<input name="author" maxlength="20" required autocomplete="name"></label>
+        <label>비밀번호 (숫자 4자리)<input name="password" inputmode="numeric" pattern="\d{4}" maxlength="4" required autocomplete="new-password"></label>
+      </div>
+      <label>내용<textarea name="question" rows="7" maxlength="1900" required></textarea></label>
+      <label class="qna-check"><input type="checkbox" name="secret" checked> 비밀글로 쓰기 (작성자와 관리자만 볼 수 있어요)</label>
+      <label class="qna-hp" aria-hidden="true">웹사이트<input name="website" tabindex="-1" autocomplete="off"></label>
+      <p class="qna-note">전화번호·주소 같은 개인정보는 적지 말아 주세요. 비밀번호는 내 글을 다시 볼 때 필요합니다.</p>
+      <div class="qna-actions"><button type="submit" class="btn btn-accent">등록하기</button><button type="button" class="btn btn-line" data-qna-cancel>취소</button></div>
+      <p class="qna-msg" data-qna-msg></p>
+    </form>
+
+    <div class="board qna-board" data-qna></div>
+  </div>
+</main>
+</body>
+</html>

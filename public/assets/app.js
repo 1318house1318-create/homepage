@@ -50,9 +50,9 @@ function renderChrome() {
     'programs.html': [['#arts', '문화예술'], ['#career', '진로·학업멘토링'], ['#camp', '캠프·체험'], ['#self', '자치·참여'], ['#festival', '상상날개를 펴다']],
     'chungka.html': SPACE_SUB, 'ding2.html': SPACE_SUB, 'ding4.html': SPACE_SUB,
     'naeil.html': [['#aims', '지향하는 것'], ['#curriculum', '교육과정'], ['#admission', '입학 안내'], ['#news', '소식']],
-    'news.html': [['', '전체 소식'], ['?tag=공지', '공지사항'], ['?tag=청소년활동', '청소년활동'], ['?tag=열린게시판', '열린게시판'], ['?tag=예산공개', '예산공개']]
+    'news.html': [['', '전체 소식'], ['?tag=공지', '공지사항'], ['?tag=청소년활동', '청소년활동'], ['?tag=열린게시판', '열린게시판'], ['?tag=예산공개', '예산공개'], ['__QNA__', 'Q&A']]
   };
-  const drop = h => SUB[h] ? `<span class="nav-drop">${SUB[h].map(([a, b]) => `<a href="${h}${a}">${b}</a>`).join('')}</span>` : '';
+  const drop = h => SUB[h] ? `<span class="nav-drop">${SUB[h].map(([a, b]) => `<a href="${a === '__QNA__' ? 'qna.html' : h + a}">${b}</a>`).join('')}</span>` : '';
   const navLink0 = (h, t) => `<a href="${h}" class="${hereF === h.split('#')[0] && !h.includes('#') ? 'on' : ''}">${t}</a>`;
   const navLink = (h, t) => SUB[h] ? `<span class="nav-i">${navLink0(h, t)}${drop(h)}</span>` : navLink0(h, t);
   const header = document.createElement('header');
@@ -94,6 +94,7 @@ function renderChrome() {
         <a href="${SITE.hometax}" target="_blank" rel="noopener">국세청 ↗</a>
         <a href="about.html#people">조직도 및 연락처</a>
         <a href="about.html#map">오시는 길</a>
+        <a href="qna.html">Q&amp;A</a>
         <a href="${SITE.youtube}">유튜브</a>
         <a href="${SITE.instagram}">인스타그램</a>
         <a href="${SITE.facebook}">페이스북</a>
@@ -469,9 +470,56 @@ async function renderCoverTag(el) {
   if (p) el.style.backgroundImage = `url('${p.cover.replace(/'/g, "%27")}')`;
 }
 
+
+/* ---------- Q&A 게시판 ---------- */
+async function renderQna(el) {
+  const form = document.querySelector('[data-qna-form]');
+  const msg = form.querySelector('[data-qna-msg]');
+  const openBtn = document.querySelector('[data-qna-open]');
+  openBtn.addEventListener('click', () => { form.hidden = false; form.querySelector('input').focus(); });
+  form.querySelector('[data-qna-cancel]').addEventListener('click', () => { form.hidden = true; });
+  const body = it => `<div class="qna-body"><p class="qna-q">${esc(it.question).replace(/\n/g, '<br>')}</p>${it.answer ? `<div class="qna-a"><strong>답변${it.answerDate ? ` · ${esc(it.answerDate)}` : ''}</strong><p>${esc(it.answer).replace(/\n/g, '<br>')}</p></div>` : '<p class="qna-wait">답변을 준비하고 있습니다.</p>'}</div>`;
+  const load = async () => {
+    el.innerHTML = '<p class="muted">불러오는 중…</p>';
+    const r = await fetch('/api/qna').then(x => x.json()).catch(() => ({ items: [] }));
+    const items = r.items || [];
+    if (!items.length) { el.innerHTML = `<p class="empty">${r.error ? esc(r.error) : '아직 등록된 질문이 없습니다. 첫 질문을 남겨 주세요.'}</p>`; return; }
+    el.innerHTML = '<div class="board-head"><span>번호</span><span>제목</span><span>작성일</span></div>' + items.map((it, i) => `
+      <div class="qna-item" data-id="${esc(it.id)}">
+        <button type="button" class="board-row">
+          <span class="bn">${items.length - i}</span>
+          <span class="bt">${it.secret ? '🔒 ' : ''}${esc(it.title)} <em class="qna-state ${it.answered ? 'done' : ''}">${it.answered ? '답변완료' : '답변대기'}</em><small class="qna-by">${esc(it.author)}</small></span>
+          <span class="bd">${esc(it.date)}</span>
+        </button>
+        <div class="qna-open" hidden>${it.secret ? `<form class="qna-pw"><label>비밀번호 <input inputmode="numeric" maxlength="4" pattern="\\d{4}" required></label><button class="btn btn-line" type="submit">확인</button><span class="qna-err"></span></form>` : body(it)}</div>
+      </div>`).join('');
+    el.querySelectorAll('.qna-item').forEach(box => {
+      const panel = box.querySelector('.qna-open');
+      box.querySelector('.board-row').addEventListener('click', () => { panel.hidden = !panel.hidden; const i = panel.querySelector('input'); if (i && !panel.hidden) i.focus(); });
+      const pw = panel.querySelector('.qna-pw');
+      if (pw) pw.addEventListener('submit', async e => {
+        e.preventDefault();
+        const res = await fetch('/api/qna', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'view', id: box.dataset.id, password: pw.querySelector('input').value }) }).then(x => x.json()).catch(() => ({ error: '잠시 후 다시 시도해 주세요.' }));
+        if (res.item) panel.innerHTML = body(res.item); else pw.querySelector('.qna-err').textContent = res.error || '확인하지 못했습니다.';
+      });
+    });
+  };
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = new FormData(form);
+    msg.textContent = '등록하는 중…';
+    const res = await fetch('/api/qna', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'write', title: f.get('title'), author: f.get('author'), password: f.get('password'), question: f.get('question'), secret: !!f.get('secret'), website: f.get('website') }) }).then(x => x.json()).catch(() => ({ error: '잠시 후 다시 시도해 주세요.' }));
+    if (res.ok) { form.reset(); form.hidden = true; msg.textContent = ''; await load(); alertBox('질문이 등록되었습니다. 답변은 이 게시판에서 확인하실 수 있습니다.'); }
+    else msg.textContent = res.error || '등록하지 못했습니다.';
+  });
+  const alertBox = t => { const p = document.createElement('p'); p.className = 'qna-done'; p.textContent = t; el.before(p); setTimeout(() => p.remove(), 6000); };
+  load();
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   renderChrome();
   document.querySelectorAll('[data-slider]').forEach(renderSlider);
+  document.querySelectorAll('[data-qna]').forEach(renderQna);
   document.querySelectorAll('[data-cover-tag]').forEach(renderCoverTag);
   if (document.querySelector('[data-slider]')) renderPopup();
   document.querySelectorAll('[data-history]').forEach(renderHistory);
