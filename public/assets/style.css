@@ -465,7 +465,7 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 .vol>div{flex:1;min-width:280px;max-width:760px}
 
 .support-photo{margin:28px 0 0}
-.support-photo img{display:block;width:100%;height:auto;max-height:380px;object-fit:cover;object-position:center 45%;border-radius:16px}
+.support-photo img{display:block;width:100%;height:auto;max-height:380px;object-fit:cover;object-position:center 78%;border-radius:16px}
 .support-photo figcaption{margin-top:8px;font-size:13px;color:#777}
 @media(max-width:640px){.support-photo img{max-height:220px;border-radius:12px}}
 
