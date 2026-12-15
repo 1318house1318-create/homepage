@@ -43,7 +43,18 @@ function qs(name) { return new URLSearchParams(location.search).get(name); }
 function renderChrome() {
   const here = location.pathname.split('/').pop() || 'index.html';
   const hereF = here.includes('.') ? here : here + '.html';
-  const navLink = (h, t) => `<a href="${h}" class="${hereF === h.split('#')[0] && !h.includes('#') ? 'on' : ''}">${t}</a>`;
+  // PC에서 메뉴에 마우스를 올리면 나오는 하위 메뉴
+  const SPACE_SUB = [['#rooms', '공간 둘러보기'], ['#council', '청소년운영위원회'], ['#clubs', '동아리'], ['#news', '소식'], ['#visit', '오시는 길']];
+  const SUB = {
+    'about.html': [['#ci', '로고 소개'], ['#mission', '미션·비전'], ['#principles', '운영 지향점'], ['#history', '연혁'], ['#people', '조직도·연락처'], ['#budget', '예산공개'], ['#map', '오시는 길']],
+    'programs.html': [['#arts', '문화예술'], ['#career', '진로·학업멘토링'], ['#camp', '캠프·체험'], ['#self', '자치·참여'], ['#festival', '상상날개를 펴다']],
+    'chungka.html': SPACE_SUB, 'ding2.html': SPACE_SUB, 'ding4.html': SPACE_SUB,
+    'naeil.html': [['#aims', '지향하는 것'], ['#curriculum', '교육과정'], ['#admission', '입학 안내'], ['#news', '소식']],
+    'news.html': [['', '전체 소식'], ['?tag=공지', '공지사항'], ['?tag=청소년활동', '청소년활동'], ['?tag=열린게시판', '열린게시판'], ['?tag=예산공개', '예산공개']]
+  };
+  const drop = h => SUB[h] ? `<span class="nav-drop">${SUB[h].map(([a, b]) => `<a href="${h}${a}">${b}</a>`).join('')}</span>` : '';
+  const navLink0 = (h, t) => `<a href="${h}" class="${hereF === h.split('#')[0] && !h.includes('#') ? 'on' : ''}">${t}</a>`;
+  const navLink = (h, t) => SUB[h] ? `<span class="nav-i">${navLink0(h, t)}${drop(h)}</span>` : navLink0(h, t);
   const header = document.createElement('header');
   header.className = 'site-header';
   header.innerHTML = `
