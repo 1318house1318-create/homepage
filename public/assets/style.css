@@ -503,3 +503,7 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 
 .dingga-notice{margin-top:14px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 20px 8px}
 .dingga-notice h4{margin:0 0 6px;font-size:16px;color:var(--teal)}
+
+.council-img{margin-top:18px;width:100%;max-width:480px;aspect-ratio:16/10;object-fit:cover;border-radius:16px}
+.club.has-img{padding-top:0;overflow:hidden}
+.club-img{display:block;max-width:none;width:calc(100% + 2*var(--club-pad,20px));margin:0 calc(-1*var(--club-pad,20px)) 14px;aspect-ratio:16/10;object-fit:cover}

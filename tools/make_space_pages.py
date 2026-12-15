@@ -26,7 +26,7 @@ SPACES = {
   rows=[('대상','12세(초5)–19세(고3) 청소년 · 무료'),('위치','서울 중랑구 면목천로 127 (면목동 1505-9)<br>7호선 면목역 3번 출구 도보 5분'),('운영','화–금 12:00–21:00 · 토 12:00–20:00<br>일·월·법정공휴일 휴무'),('문의','02-2207-7942 / 02-2207-7940 · 1318powerhouse@hanmail.net')],
   promise=['오며 가며 인사하기','좋은 말 사용하기 (비속어 사용 X)','사용한 물품은 스스로 정리하기'],
   rooms=[('중앙홀','휴식 및 모임 공간','hall'),('중앙홀 2','프로그램·행사 공간','hall2'),('자유놀이공간','보드게임 및 놀이 공간','play'),('2층 다락방','휴식 공간','attic'),('노래방','청소년 전용','karaoke'),('옥상테라스','야외 휴식 공간','roof'),('밤의 옥상테라스','야간 전경','night')],
-  hero_img='media/space/ding2-front.webp',
+  hero_img='media/space/ding2-main.webp', hero_alt='딩가동2번지 5주년 생일파티 단체사진', council_img='media/space/ding2-council.webp', club_imgs={'나두해':'media/space/ding2-club-nadu.webp','똑딱스':'media/space/ding2-club-ttok.webp'},
   council=('청소년운영위원회 청아리아리','딩가동2번지의 공간 운영과 프로그램 기획에 참여하는 청소년운영위원회입니다. 2026년 현재 5기가 활동하고 있습니다.',['공간 운영에 청소년 의견 담기','기획 프로그램 (딩2 손끝 공방, 딩2 휴게소 등)','소식지 만들기','중랑 청소년 꿈축제 참여']),
   clubs=[('자기계발','나두해','정기모임','\'나를 찾아가면서 두려워도 함께 해\'라는 뜻으로, 새로운 분야에 도전하는 자기계발 동아리'),('조립','똑딱스','정기모임','다양한 도구로 작품을 만들며 문제해결력과 창의력을 기르는 조립 동아리')],
   clubs_note='',
@@ -78,7 +78,7 @@ def page(k, s):
       <div class="rows">{rows}</div>
       {f'<div class="ext-links">{links}</div>' if links else ''}
     </div>
-    {f'<img class="space-hero-photo" src="{s["hero_img"]}" alt="{s["title"]} 전경" width="1400" height="934" style="aspect-ratio:4/3">' if s.get('hero_img') else f'<div class="space-hero-photo" data-cover-tag="{s["tag"]}" data-cover-prefer="{s.get("prefer","")}" role="img" aria-label="{s["title"]} 활동 사진"></div>'}
+    {f'<img class="space-hero-photo" src="{s["hero_img"]}" alt="{s.get("hero_alt", s["title"] + " 전경")}" width="1400" height="934" style="aspect-ratio:4/3">' if s.get('hero_img') else f'<div class="space-hero-photo" data-cover-tag="{s["tag"]}" data-cover-prefer="{s.get("prefer","")}" role="img" aria-label="{s["title"]} 활동 사진"></div>'}
   </div>
   <nav class="wrap chips space-jump" aria-label="{s["title"]} 안내 바로가기">
     {'<a class="chip" href="#rooms">공간 둘러보기</a>' if s['rooms'] else ''}<a class="chip" href="#council">운영위원회</a><a class="chip" href="#clubs">동아리</a><a class="chip" href="#news">소식</a><a class="chip" href="#visit">오시는 길</a>
@@ -89,9 +89,9 @@ def page(k, s):
     if s['rooms']:
         b.append('<section class="section" id="rooms"><div class="wrap"><h2>공간 둘러보기</h2><div class="room-grid">' + ''.join(room(r, k + '-') for r in s['rooms']) + '</div></div></section>')
     cn, cd, ci = s['council']
-    b.append(f'<section class="section white" id="council"><div class="wrap council"><div><span class="kicker">청소년 자치</span><h2>{E(cn)}</h2><p class="lead">{E(cd)}</p></div><ul class="council-list">' + ''.join(f'<li>{E(x)}</li>' for x in ci) + '</ul></div></section>')
+    b.append(f'<section class="section white" id="council"><div class="wrap council"><div><span class="kicker">청소년 자치</span><h2>{E(cn)}</h2><p class="lead">{E(cd)}</p>' + (f'<img class="council-img" src="{s["council_img"]}" alt="{E(cn)} 활동 사진" loading="lazy">' if s.get('council_img') else '') + '</div><ul class="council-list">' + ''.join(f'<li>{E(x)}</li>' for x in ci) + '</ul></div></section>')
     join = f'<a class="btn btn-accent club-join" href="https://pf.kakao.com/_mPqCd/chat" target="_blank" rel="noopener">동아리 하고 싶어요 클릭!</a>' if s.get('club_join') else ''
-    b.append(f'<section class="section" id="clubs"><div class="wrap"><div class="club-head"><h2>동아리</h2>{join}</div>' + (f'<p class="lead" style="margin:8px 0 20px">{E(s["clubs_note"])}</p>' if s['clubs_note'] else '<div style="height:20px"></div>') + '<div class="club-grid">' + ''.join(f'<div class="club"><span class="club-kind">{E(kd)}</span><strong>{E(n)}</strong><span class="club-time">{E(t)}</span>' + (f'<p>{E(a)}</p>' if a else '') + '</div>' for kd, n, t, a in s['clubs']) + '</div></div></section>')
+    b.append(f'<section class="section" id="clubs"><div class="wrap"><div class="club-head"><h2>동아리</h2>{join}</div>' + (f'<p class="lead" style="margin:8px 0 20px">{E(s["clubs_note"])}</p>' if s['clubs_note'] else '<div style="height:20px"></div>') + '<div class="club-grid">' + ''.join((f'<img class="club-img" src="{s["club_imgs"][n]}" alt="{E(n)} 활동 사진" loading="lazy">' if n in s.get('club_imgs', {}) else '').join(['<div class="club' + (' has-img' if n in s.get('club_imgs', {}) else '') + '">', '']) + f'<span class="club-kind">{E(kd)}</span><strong>{E(n)}</strong><span class="club-time">{E(t)}</span>' + (f'<p>{E(a)}</p>' if a else '') + '</div>' for kd, n, t, a in s['clubs']) + '</div></div></section>')
     v = s['videos']
     b.append(f'''<section class="section white" id="news"><div class="wrap">
     <div class="head-row"><div><h2>{s["title"]} 소식</h2></div><a class="more" href="news.html?tag={s["tag"]}">소식 모두 보기 →</a></div>
