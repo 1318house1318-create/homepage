@@ -59,13 +59,6 @@ async function fetchVideos(id) {
 const LAST_GOOD = new Request('https://1318house-cache.internal/videos-last-good');
 
 export async function onRequestGet({ env, request }) {
-  if (new URL(request.url).searchParams.get('debug') === '1318') {
-    const out = {};
-    for (const [k, u] of [['rss', `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`], ['page', `https://www.youtube.com/channel/${CHANNEL_ID}/videos`]]) {
-      try { const r = await fetch(u, { headers: UA }); const t = await r.text(); out[k] = { status: r.status, len: t.length, lockups: t.split('"lockupViewModel":{').length - 1, vids: (t.match(/"videoId":"/g) || []).length, head: t.slice(0, 200), sample: t.slice(t.indexOf('"videoId"'), t.indexOf('"videoId"') + 1200) }; } catch (e) { out[k] = String(e); }
-    }
-    return new Response(JSON.stringify(out), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
-  }
   const q = new URL(request.url).searchParams.get('q');
   return cached(request, 900, async () => {
     try {
