@@ -88,7 +88,7 @@ export async function onRequestPost({ env, request }) {
       await caches.default.put(key, new Response('1', { headers: { 'cache-control': 'public, s-maxage=60' } }));
       return out({ ok: true });
     } catch (e) {
-      return out({ error: '글을 저장하지 못했습니다. 잠시 후 다시 시도해 주세요.', detail: String(e.message || e).slice(0, 300) }, 503);
+      return out({ error: '글을 저장하지 못했습니다. 잠시 후 다시 시도해 주세요.' }, 503);
     }
   }
   return out({ error: '잘못된 요청입니다.' }, 400);
