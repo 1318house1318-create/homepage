@@ -12,7 +12,7 @@ SPACES = {
   promise=['오며 가며 선생님과 인사하기','좋은 말 사용하기 (비속어 사용 X)','사용한 물품은 스스로 정리하기'],
   rooms=[('밴드 연습실','큰 방 · 이용대장 작성 후 무료','band'),('작은 밴드 연습실','소규모 합주 · 이용대장 작성 후 무료','band2'),('댄스 연습실','거울과 음향 · 이용대장 작성 후 무료','dance'),('청소년 전용 노래방','무료 이용','karaoke'),('꿈꾸는 다락방','휴식 공간','attic'),('프로그램실','동아리·학습 공간, 노트북 대여 가능','program'),('카페 · 요리쿡쿡 주방','음료 제조 및 요리·베이킹 활동','cafe'),('놀거리 · 화장대','웹툰·도서·보드게임·추억의 오락기·PC, 연습용 메이크업 화장대',None)],
   hero_img='media/space/chungka-hall.webp',
-  council=('청소년운영위원회 MoA','중1~고3 청소년으로 구성된 청소년 자치기구입니다. 2025년 11기가 활동하였으며, 정기회의를 통해 청카 운영과 행사를 기획합니다.',['청소년 프로그램 기획 · 청소년 의견 듣기','청소년 봉사 기획','청소년 스스로캠프 기획 (8월)','공간 이용 규칙 건의와 결정','신학기 이벤트 · 상상날개 기획']),
+  council_sub='(중랑구청소년자치활동기구연합회)', council=('청소년자치위원회 중청자연','중1~고3 청소년으로 구성된 청소년 자치기구입니다. 정기회의를 통해 청카 운영과 행사를 기획합니다.',['청소년 프로그램 기획 · 청소년 의견 듣기','청소년 봉사 기획','청소년 스스로캠프 기획 (8월)','공간 이용 규칙 건의와 결정','신학기 이벤트 · 상상날개 기획']),
   clubs=[('밴드','엠버스트 9기','매주 토 16:00–20:00','밴드대회 참가 · 지역축제 공연봉사 · 버스킹 · 밴드 영상 제작'),('댄스','Attention 어텐션','매주 수 16:30–18:00','댄스대회 참가 · 지역축제 공연봉사 · 댄스 영상 촬영'),('일러스트','펜 & 브러쉬','매주 금 18:00–20:00','웹툰 · 이모티콘 · 홍보물 제작 · 자원봉사'),('사진','뽀또','매주 화 18:00–20:00','출사 · 사진에세이북 제작 · 자원봉사'),('영상','선글라스시네마','매주 토 15:00–17:00','숏폼 영상 제작 · 행사 촬영')],
   club_join=True, club_imgs={'엠버스트 9기':['media/space/chungka-club-amburst1.webp','media/space/chungka-club-amburst2.webp']},
   clubs_note='청카에서는 청소년 자치동아리 활동을 지원합니다. 동아리 참여 및 신규 동아리 결성은 문의해 주십시오.',
@@ -27,7 +27,7 @@ SPACES = {
   promise=['오며 가며 선생님과 인사하기','좋은 말 사용하기 (비속어 사용 X)','사용한 물품은 스스로 정리하기'],
   rooms=[('중앙홀','휴식 및 모임 공간','hall'),('중앙홀 2','프로그램·행사 공간','hall2'),('자유놀이공간','보드게임 및 놀이 공간','play'),('2층 다락방','휴식 공간','attic'),('노래방','청소년 전용','karaoke'),('옥상테라스','야외 휴식 공간','roof'),('밤의 옥상테라스','야간 전경','night')],
   hero_img='media/space/ding2-main.webp', hero_alt='딩가동2번지 5주년 생일파티 단체사진', council_img='media/space/ding2-council.webp', club_imgs={'나두해':'media/space/ding2-club-nadu.webp','똑딱스':'media/space/ding2-club-ttok.webp'},
-  council=('청소년운영위원회 청아리아리','딩가동2번지의 공간 운영과 프로그램 기획에 참여하는 청소년운영위원회입니다. 2026년 현재 5기가 활동하고 있습니다.',['공간 운영에 청소년 의견 담기','기획 프로그램 (딩2 손끝 공방, 딩2 휴게소 등)','소식지 만들기','중랑 청소년 꿈축제 참여']),
+  council=('청소년운영위원회 청아리아리','딩가동2번지의 공간 운영과 프로그램 기획에 참여하는 청소년운영위원회입니다. 2026년 현재 5기가 활동하고 있습니다.',['공간 운영에 청소년 의견 담기','기획 프로그램 (딩2 손끝 공방, 딩2 휴게소 등)','중랑 청소년 꿈축제 참여']),
   clubs=[('자기계발','나두해','정기모임','\'나를 찾아가면서 두려워도 함께 해\'라는 뜻으로, 새로운 분야에 도전하는 자기계발 동아리'),('조립','똑딱스','정기모임','다양한 도구로 작품을 만들며 문제해결력과 창의력을 기르는 조립 동아리')],
   clubs_note='',
   videos=dict(title='딩가동2번지 영상', q='딩가동2번지|딩2|재능나눔축제', x='내일더하기|딩가동4번지', list='ding2'),
@@ -41,7 +41,7 @@ SPACES = {
   promise=['오며 가며 선생님과 인사하기','좋은 말 사용하기 (비속어 사용 X)','사용한 물품은 스스로 정리하기'],
   rooms=[('1층 홀','자유놀이 공간','hall1'),('2층 전체홀','모임 및 프로그램 공간','hall2'),('다락방 2곳','휴식 공간','attic'),('노래방','청소년 전용','karaoke'),('댄스 연습실','거울과 음향','dance'),('주방','요리 활동 공간','kitchen'),('옥상 테라스','야외 휴식 공간','roof')],
   hero_img='media/space/ding4-front.webp',
-  council=('청소년운영위원회 딩동댕동','\'청소년 의견을 완전히 환영하고, 어떤 활동이든 재미있게!\'라는 뜻을 담은 청소년운영위원회입니다. 13세 이상 청소년이 월 2~3회 정기·기획회의를 통해 공간 운영에 참여합니다.',['공간 운영 모니터링과 개선 제안','청소년 프로그램 기획과 운영','딩가동4번지 홍보','공간 이용 규칙 만들기']),
+  council=('청소년운영위원회 딩동댕동','\'청소년 의견을 완전히 환영하고, 어떤 활동이든 재미있게!\'라는 뜻을 담은 청소년운영위원회입니다. 13세 이상 청소년이 월 2~3회 정기·기획회의를 통해 공간 운영에 참여합니다.',['공간 운영 모니터링과 개선 제안','청소년 프로그램 기획과 운영']),
   clubs=[('댄스','리벌스 REVERSE','정기 모임 · 지역축제 · 대회 · 공연','무대마다 뒤집어 놓겠다는 당찬 포부를 가진 청소년 댄스동아리')],
   clubs_note='', club_imgs={'리벌스 REVERSE':'media/space/ding4-club-reverse.webp'},
   videos=dict(title='딩가동4번지 영상', q='딩가동4번지|리벌스|REVERSE|Reverse', x='내일더하기', list='ding4'),
@@ -97,9 +97,9 @@ def page(k, s):
     if s['rooms']:
         rooms_html = ('<section class="section white" id="rooms"><div class="wrap"><h2>공간 둘러보기</h2><div class="room-grid">' + ''.join(room(r, k + '-') for r in s['rooms']) + '</div></div></section>')
     cn, cd, ci = s['council']
-    b.append(f'<section class="section white" id="council"><div class="wrap council"><div><span class="kicker">청소년 자치</span><h2>{E(cn)}</h2><p class="lead">{E(cd)}</p>' + (f'<img class="council-img" src="{s["council_img"]}" alt="{E(cn)} 활동 사진" loading="lazy">' if s.get('council_img') else '') + '</div><ul class="council-list">' + ''.join(f'<li>{E(x)}</li>' for x in ci) + '</ul></div></section>')
+    b.append(f'<section class="section white" id="council"><div class="wrap council"><div><span class="kicker">청소년 자치</span><h2>{E(cn)}</h2>{f'<p class="council-sub">{E(s["council_sub"])}</p>' if s.get('council_sub') else ''}<p class="lead">{E(cd)}</p>' + (f'<img class="council-img" src="{s["council_img"]}" alt="{E(cn)} 활동 사진" loading="lazy">' if s.get('council_img') else '') + '</div><ul class="council-list">' + ''.join(f'<li>{E(x)}</li>' for x in ci) + '</ul></div></section>')
     join = f'<a class="btn btn-accent club-join" href="https://docs.google.com/forms/d/e/1FAIpQLScqzLCX3X_GvyouEj5JWwWW7eXNz-Of9MhysiAIZ4YzjXO8FQ/viewform" target="_blank" rel="noopener">동아리 하고 싶어요 클릭!</a>' if s.get('club_join') else ''
-    b.append(f'<section class="section" id="clubs"><div class="wrap"><div class="club-head"><h2>동아리</h2>{join}</div>' + (f'<p class="lead" style="margin:8px 0 20px">{E(s["clubs_note"])}</p>' if s['clubs_note'] else '<div style="height:20px"></div>') + '<div class="club-grid">' + ''.join(club_pic(n, s.get('club_imgs', {}).get(n)).join(['<div class="club' + (' has-img' if n in s.get('club_imgs', {}) else '') + (' wide' if isinstance(s.get('club_imgs', {}).get(n), list) else '') + '">', '']) + f'<span class="club-kind">{E(kd)}</span><strong>{E(n)}</strong><span class="club-time">{E(t)}</span>' + (f'<p>{E(a)}</p>' if a else '') + '</div>' for kd, n, t, a in s['clubs']) + '</div></div></section>')
+    b.append(f'<section class="section" id="clubs"><div class="wrap"><div class="club-head"><h2>동아리</h2>{join}</div>' + (f'<p class="lead" style="margin:8px 0 20px">{E(s["clubs_note"])}' + (' <a class="kakao-link" href="https://pf.kakao.com/_mPqCd" target="_blank" rel="noopener">[카카오톡 채널 1318상상발전소]</a>' if s.get('club_join') else '') + '</p>' if s['clubs_note'] else '<div style="height:20px"></div>') + '<div class="club-grid">' + ''.join(club_pic(n, s.get('club_imgs', {}).get(n)).join(['<div class="club' + (' has-img' if n in s.get('club_imgs', {}) else '') + (' wide' if isinstance(s.get('club_imgs', {}).get(n), list) else '') + '">', '']) + f'<span class="club-kind">{E(kd)}</span><strong>{E(n)}</strong><span class="club-time">{E(t)}</span>' + (f'<p>{E(a)}</p>' if a else '') + '</div>' for kd, n, t, a in s['clubs']) + '</div></div></section>')
     v = s['videos']
     b.append(f'''<section class="section" id="news"><div class="wrap">
     <div class="head-row"><div><h2>{s["title"]} 소식</h2></div><a class="more" href="news.html?tag={s["tag"]}">소식 모두 보기 →</a></div>
