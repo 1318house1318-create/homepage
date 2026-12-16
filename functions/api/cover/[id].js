@@ -9,7 +9,16 @@ export async function onRequestGet({ env, params, request }) {
   // 인스타그램은 JPG만 받으므로 /api/cover/글ID.jpg 로 부르면 JPG로 바꿔서 돌려줍니다.
   if (/\.jpg$/i.test(raw)) {
     const src = new URL(`/api/cover/${id}`, request.url).href;
-    const r = await fetch(`https://wsrv.nl/?url=${encodeURIComponent(src)}&output=jpg&q=88&w=1440&we`);
+    // 인스타그램 비율(세로 4:5 ~ 가로 1.91:1)을 벗어나면 가운데를 기준으로 잘라 맞춥니다.
+    const base = `https://wsrv.nl/?url=${encodeURIComponent(src)}`;
+    let fit = '&w=1440&we';
+    try {
+      const info = await (await fetch(`${base}&output=json`)).json();
+      const ratio = info.width / info.height;
+      if (ratio < 0.8) fit = '&w=1080&h=1350&fit=cover&a=attention';
+      else if (ratio > 1.91) fit = '&w=1440&h=754&fit=cover&a=attention';
+    } catch (e) {}
+    const r = await fetch(`${base}&output=jpg&q=88${fit}`);
     if (!r.ok) return new Response('convert error', { status: 502 });
     return new Response(r.body, { headers: { 'content-type': 'image/jpeg', 'cache-control': 'public, max-age=300' } });
   }
