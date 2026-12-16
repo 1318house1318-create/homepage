@@ -580,3 +580,8 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 @media(max-width:1000px){.org-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tel-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.org-group{grid-template-columns:1fr;gap:10px}.org-gl b{display:inline;margin-left:4px;font-size:16px}.org-ceo .hist{columns:1}.org-ceo-h strong{font-size:26px}.tel-list{grid-template-columns:1fr}.hist li{white-space:normal}}
 @media(max-width:420px){.org-grid{grid-template-columns:1fr}}
+/* 메인 영상: 두 줄만 (PC 4×2, 휴대폰 2×2) */
+@media (max-width:860px){.home-videos > :nth-child(n+5){display:none}}
+/* 청소년커뮤니티공간 표시를 묶음 가운데로 */
+.nav-g.multi small{left:50%;transform:translateX(-50%)}
+@media (max-width:860px){.nav-g.multi small{left:auto;transform:none}}
