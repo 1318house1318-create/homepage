@@ -609,3 +609,4 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 .club-imgs img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 @media(max-width:700px){.club.wide{grid-column:auto}.club-imgs{grid-template-columns:1fr}}
 .council-sub{margin:-4px 0 10px;font-size:15px;color:var(--muted)}.kakao-link{color:#3C1E1E;background:#FEE500;border-radius:6px;padding:1px 8px;font-weight:600;font-size:.92em;text-decoration:none;white-space:nowrap}
+.club-sub{font-size:14px;font-weight:500;color:var(--muted);margin-left:4px}
