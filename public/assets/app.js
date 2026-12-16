@@ -44,7 +44,7 @@ function renderChrome() {
   const here = location.pathname.split('/').pop() || 'index.html';
   const hereF = here.includes('.') ? here : here + '.html';
   // PC에서 메뉴에 마우스를 올리면 나오는 하위 메뉴
-  const SPACE_SUB = [['#rooms', '공간 둘러보기'], ['#council', '청소년운영위원회'], ['#clubs', '동아리'], ['#news', '소식'], ['#visit', '오시는 길']];
+  const SPACE_SUB = [['#news', '소식'], ['#council', '청소년운영위원회'], ['#clubs', '동아리'], ['#rooms', '공간 둘러보기'], ['#visit', '오시는 길']];
   const SUB = {
     'about.html': [['#ci', '로고 소개'], ['#mission', '미션·비전'], ['#principles', '운영 지향점'], ['#history', '연혁'], ['#people', '조직도·연락처'], ['#budget', '예산공개'], ['#map', '오시는 길']],
     'programs.html': [['#arts', '문화예술'], ['#career', '진로·학업멘토링'], ['#camp', '캠프·체험'], ['#self', '자치·참여'], ['#festival', '상상날개를 펴다']],

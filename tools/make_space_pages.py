@@ -42,7 +42,7 @@ SPACES = {
   rooms=[('1층 홀','자유놀이 공간','hall1'),('2층 전체홀','모임 및 프로그램 공간','hall2'),('다락방 2곳','휴식 공간','attic'),('노래방','청소년 전용','karaoke'),('댄스 연습실','거울과 음향','dance'),('주방','요리 활동 공간','kitchen'),('옥상 테라스','야외 휴식 공간','roof')],
   hero_img='media/space/ding4-front.webp',
   council=('청소년운영위원회 딩동댕동','\'청소년 의견을 완전히 환영하고, 어떤 활동이든 재미있게!\'라는 뜻을 담은 청소년운영위원회입니다. 13세 이상 청소년이 월 2~3회 정기·기획회의를 통해 공간 운영에 참여합니다.',['공간 운영 모니터링과 개선 제안','청소년 프로그램 기획과 운영','딩가동4번지 홍보','공간 이용 규칙 만들기']),
-  clubs=[('댄스','리벌스 REVERSE','정기 연습','무대마다 뒤집어 놓겠다는 당찬 포부를 가진 청소년 댄스동아리')],
+  clubs=[('댄스','리벌스 REVERSE','정기 모임 · 지역축제 · 대회 · 공연','무대마다 뒤집어 놓겠다는 당찬 포부를 가진 청소년 댄스동아리')],
   clubs_note='', club_imgs={'리벌스 REVERSE':'media/space/ding4-club-reverse.webp'},
   videos=dict(title='딩가동4번지 영상', q='딩가동4번지|리벌스|REVERSE|Reverse', x='내일더하기', list='ding4'),
   dingga='4', links=[('딩가동 사이트 · 딩가동4번지 소식','https://dingga.jungnang.go.kr/bbs/sub2_7'),('청운위 딩동댕동','https://dingga.jungnang.go.kr/page/sub2_4_1'),('청소년 기획프로그램','https://dingga.jungnang.go.kr/page/sub2_4_2')],
@@ -81,23 +81,27 @@ def page(k, s):
     {f'<img class="space-hero-photo" src="{s["hero_img"]}" alt="{s.get("hero_alt", s["title"] + " 전경")}" width="1400" height="934" style="aspect-ratio:4/3">' if s.get('hero_img') else f'<div class="space-hero-photo" data-cover-tag="{s["tag"]}" data-cover-prefer="{s.get("prefer","")}" role="img" aria-label="{s["title"]} 활동 사진"></div>'}
   </div>
   <nav class="wrap chips space-jump" aria-label="{s["title"]} 안내 바로가기">
-    {'<a class="chip" href="#rooms">공간 둘러보기</a>' if s['rooms'] else ''}<a class="chip" href="#council">운영위원회</a><a class="chip" href="#clubs">동아리</a><a class="chip" href="#news">소식</a><a class="chip" href="#visit">오시는 길</a>
+    <a class="chip" href="#news">소식</a><a class="chip" href="#council">운영위원회</a><a class="chip" href="#clubs">동아리</a>{'<a class="chip" href="#rooms">공간 둘러보기</a>' if s['rooms'] else ''}<a class="chip" href="#visit">오시는 길</a>
   </nav>
 </section>''')
     if s['promise']:
         b.append('<section class="section white promise-sec"><div class="wrap"><h2>이용 약속</h2><ol class="promise">' + ''.join(f'<li><span>{i+1}</span>{E(p)}</li>' for i, p in enumerate(s['promise'])) + '</ol></div></section>')
+    top_i = len(b)
+    rooms_html = ''
     if s['rooms']:
-        b.append('<section class="section" id="rooms"><div class="wrap"><h2>공간 둘러보기</h2><div class="room-grid">' + ''.join(room(r, k + '-') for r in s['rooms']) + '</div></div></section>')
+        rooms_html = ('<section class="section white" id="rooms"><div class="wrap"><h2>공간 둘러보기</h2><div class="room-grid">' + ''.join(room(r, k + '-') for r in s['rooms']) + '</div></div></section>')
     cn, cd, ci = s['council']
     b.append(f'<section class="section white" id="council"><div class="wrap council"><div><span class="kicker">청소년 자치</span><h2>{E(cn)}</h2><p class="lead">{E(cd)}</p>' + (f'<img class="council-img" src="{s["council_img"]}" alt="{E(cn)} 활동 사진" loading="lazy">' if s.get('council_img') else '') + '</div><ul class="council-list">' + ''.join(f'<li>{E(x)}</li>' for x in ci) + '</ul></div></section>')
     join = f'<a class="btn btn-accent club-join" href="https://pf.kakao.com/_mPqCd/chat" target="_blank" rel="noopener">동아리 하고 싶어요 클릭!</a>' if s.get('club_join') else ''
     b.append(f'<section class="section" id="clubs"><div class="wrap"><div class="club-head"><h2>동아리</h2>{join}</div>' + (f'<p class="lead" style="margin:8px 0 20px">{E(s["clubs_note"])}</p>' if s['clubs_note'] else '<div style="height:20px"></div>') + '<div class="club-grid">' + ''.join((f'<img class="club-img" src="{s["club_imgs"][n]}" alt="{E(n)} 활동 사진" loading="lazy">' if n in s.get('club_imgs', {}) else '').join(['<div class="club' + (' has-img' if n in s.get('club_imgs', {}) else '') + '">', '']) + f'<span class="club-kind">{E(kd)}</span><strong>{E(n)}</strong><span class="club-time">{E(t)}</span>' + (f'<p>{E(a)}</p>' if a else '') + '</div>' for kd, n, t, a in s['clubs']) + '</div></div></section>')
     v = s['videos']
-    b.append(f'''<section class="section white" id="news"><div class="wrap">
+    b.append(f'''<section class="section" id="news"><div class="wrap">
     <div class="head-row"><div><h2>{s["title"]} 소식</h2></div><a class="more" href="news.html?tag={s["tag"]}">소식 모두 보기 →</a></div>
     {f'<div class="naeil-news space-news" style="margin-top:20px" data-space-news="{s["tag"]}" data-dingga="{s["dingga"]}"></div>' if s['dingga'] else f'<div class="grid5 small" data-news data-tag="{s["tag"]}" data-limit="5" style="margin-top:20px"></div>'}
     <div class="prog-videos" data-hide-empty><h3>{v["title"]}</h3><div class="grid4" data-videos data-q="{v["q"]}" data-x="{v["x"]}" data-list="{v["list"]}" data-limit="4"></div></div>
   </div></section>''')
+    b.insert(top_i, b.pop())  # 소식을 이용 약속 바로 아래로
+    if rooms_html: b.append(rooms_html)  # 공간 둘러보기는 오시는 길 위로
     q = s.get('mapq', s['map']).replace(' ', '+')
     b.append(f'<section class="section" id="visit"><div class="wrap visit"><div><h2>오시는 길</h2><p class="lead">{E(s["map"])}</p></div><a class="btn btn-line" href="https://map.naver.com/p/search/{q}" target="_blank" rel="noopener">네이버 지도에서 보기 ↗</a></div></section>')
     b.append('\n</main>\n</body>\n</html>\n')
