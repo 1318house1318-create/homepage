@@ -3,8 +3,16 @@
 // 노션에 직접 올린 사진은 주소가 1시간 뒤 만료되므로, 요청 때마다 새 주소로 받아 전달합니다.
 import { notion, pageToItem } from '../../../lib/notion.js';
 
-export async function onRequestGet({ env, params }) {
-  const id = String(params.id || '').replace(/[^0-9a-f-]/gi, '');
+export async function onRequestGet({ env, params, request }) {
+  const raw = String(params.id || '');
+  const id = raw.replace(/\.jpg$/i, '').replace(/[^0-9a-f-]/gi, '');
+  // 인스타그램은 JPG만 받으므로 /api/cover/글ID.jpg 로 부르면 JPG로 바꿔서 돌려줍니다.
+  if (/\.jpg$/i.test(raw)) {
+    const src = new URL(`/api/cover/${id}`, request.url).href;
+    const r = await fetch(`https://wsrv.nl/?url=${encodeURIComponent(src)}&output=jpg&q=88&w=1440&we`);
+    if (!r.ok) return new Response('convert error', { status: 502 });
+    return new Response(r.body, { headers: { 'content-type': 'image/jpeg', 'cache-control': 'public, max-age=300' } });
+  }
   if (!id) return new Response('no id', { status: 400 });
   try {
     const page = await notion(env, `pages/${id}`);
