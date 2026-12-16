@@ -595,3 +595,11 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 .sn-k.n{background:#E3F1EC;color:var(--teal)}
 .sn-k.e{background:#FDEDE3;color:#C0561C}
 @media(max-width:600px){.sn-photos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* 동아리가 하나뿐이면 사진 옆에 설명 */
+.club-grid:has(> .club:only-child){grid-template-columns:1fr}
+.club.has-img:only-child{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:28px;align-content:center;padding:0 28px 0 0;max-width:980px}
+.club.has-img:only-child .club-img{grid-row:1 / span 5;width:100%;margin:0;height:100%;aspect-ratio:16/9;object-fit:cover}
+.club.has-img:only-child .club-kind{margin-top:28px;align-self:end}
+.club.has-img:only-child strong{font-size:24px}
+.club.has-img:only-child p{font-size:16px;margin-bottom:28px}
+@media(max-width:700px){.club.has-img:only-child{display:flex;flex-direction:column;padding:0 20px 20px}.club.has-img:only-child .club-img{width:calc(100% + 40px);margin:0 -20px 14px;height:auto}.club.has-img:only-child .club-kind{margin-top:0;align-self:flex-start}.club.has-img:only-child p{margin-bottom:0}}
