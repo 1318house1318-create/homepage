@@ -13,8 +13,8 @@ SPACES = {
   rooms=[('밴드 연습실','큰 방 · 이용대장 작성 후 무료','band'),('작은 밴드 연습실','소규모 합주 · 이용대장 작성 후 무료','band2'),('댄스 연습실','거울과 음향 · 이용대장 작성 후 무료','dance'),('청소년 전용 노래방','무료 이용','karaoke'),('꿈꾸는 다락방','휴식 공간','attic'),('프로그램실','동아리·학습 공간, 노트북 대여 가능','program'),('카페 · 요리쿡쿡 주방','음료 제조 및 요리·베이킹 활동','cafe'),('놀거리 · 화장대','웹툰·도서·보드게임·추억의 오락기·PC, 연습용 메이크업 화장대',None)],
   hero_img='media/space/chungka-hall.webp',
   council=('청소년운영위원회 MoA','중1~고3 청소년으로 구성된 청소년 자치기구입니다. 2025년 11기가 활동하였으며, 정기회의를 통해 청카 운영과 행사를 기획합니다.',['청소년 프로그램 기획 · 청소년 의견 듣기','청소년 봉사 기획','청소년 스스로캠프 기획 (8월)','공간 이용 규칙 건의와 결정','신학기 이벤트 · 상상날개 기획']),
-  clubs=[('밴드','엠버스트 크레센도','매주 토 16:00–18:00','밴드대회 참가 · 지역축제 공연봉사 · 버스킹'),('밴드','엠버스트 커넥팅','매주 토 18:00–20:00','밴드대회 참가 · 지역축제 공연봉사 · 버스킹 · 밴드 영상 제작'),('댄스','Attention 어텐션','매주 수 16:30–18:00','댄스대회 참가 · 지역축제 공연봉사 · 댄스 영상 촬영'),('일러스트','펜 & 브러쉬','매주 금 18:00–20:00','웹툰 · 이모티콘 · 홍보물 제작 · 자원봉사'),('사진','뽀또','매주 화 18:00–20:00','출사 · 사진에세이북 제작 · 자원봉사'),('영상','선글라스시네마','매주 토 15:00–17:00','숏폼 영상 제작 · 행사 촬영')],
-  club_join=True,
+  clubs=[('밴드','엠버스트 9기','매주 토 16:00–20:00','밴드대회 참가 · 지역축제 공연봉사 · 버스킹 · 밴드 영상 제작'),('댄스','Attention 어텐션','매주 수 16:30–18:00','댄스대회 참가 · 지역축제 공연봉사 · 댄스 영상 촬영'),('일러스트','펜 & 브러쉬','매주 금 18:00–20:00','웹툰 · 이모티콘 · 홍보물 제작 · 자원봉사'),('사진','뽀또','매주 화 18:00–20:00','출사 · 사진에세이북 제작 · 자원봉사'),('영상','선글라스시네마','매주 토 15:00–17:00','숏폼 영상 제작 · 행사 촬영')],
+  club_join=True, club_imgs={'엠버스트 9기':['media/space/chungka-club-amburst1.webp','media/space/chungka-club-amburst2.webp']},
   clubs_note='청카에서는 청소년 자치동아리 활동을 지원합니다. 동아리 참여 및 신규 동아리 결성은 문의해 주십시오.',
   videos=dict(title='청카 동아리 영상', q='엠버스트|어텐션|Attention|M-burst|M burst|펜앤브러쉬|선글라스|뽀또|신학기', x='딩가동|내일더하기|REVERSE|리벌스', list='chungka'),
   dingga=None, links=[],
@@ -55,6 +55,12 @@ def room(r, pre=''):
     pic = f'<img src="media/space/{img}.webp" alt="{E(n)}" loading="lazy">' if img else ''
     return f'<div class="room{" has-pic" if img else ""}">{pic}<div class="room-t"><strong>{E(n)}</strong><span>{E(d)}</span></div></div>'
 
+def club_pic(n, v):
+    if not v: return ''
+    if isinstance(v, list):
+        return '<div class="club-imgs">' + ''.join(f'<img src="{x}" alt="{E(n)} 공연 사진 {i+1}" loading="lazy">' for i, x in enumerate(v)) + '</div>'
+    return f'<img class="club-img" src="{v}" alt="{E(n)} 활동 사진" loading="lazy">'
+
 def page(k, s):
     h = head_src.replace('<title>공간 | 1318상상발전소</title>', f'<title>{s["title"]} | 1318상상발전소</title>')
     h = h.replace('<meta property="og:title" content="공간 | 1318상상발전소">', f'<meta property="og:title" content="{s["title"]} | 1318상상발전소">')
@@ -92,8 +98,8 @@ def page(k, s):
         rooms_html = ('<section class="section white" id="rooms"><div class="wrap"><h2>공간 둘러보기</h2><div class="room-grid">' + ''.join(room(r, k + '-') for r in s['rooms']) + '</div></div></section>')
     cn, cd, ci = s['council']
     b.append(f'<section class="section white" id="council"><div class="wrap council"><div><span class="kicker">청소년 자치</span><h2>{E(cn)}</h2><p class="lead">{E(cd)}</p>' + (f'<img class="council-img" src="{s["council_img"]}" alt="{E(cn)} 활동 사진" loading="lazy">' if s.get('council_img') else '') + '</div><ul class="council-list">' + ''.join(f'<li>{E(x)}</li>' for x in ci) + '</ul></div></section>')
-    join = f'<a class="btn btn-accent club-join" href="https://pf.kakao.com/_mPqCd/chat" target="_blank" rel="noopener">동아리 하고 싶어요 클릭!</a>' if s.get('club_join') else ''
-    b.append(f'<section class="section" id="clubs"><div class="wrap"><div class="club-head"><h2>동아리</h2>{join}</div>' + (f'<p class="lead" style="margin:8px 0 20px">{E(s["clubs_note"])}</p>' if s['clubs_note'] else '<div style="height:20px"></div>') + '<div class="club-grid">' + ''.join((f'<img class="club-img" src="{s["club_imgs"][n]}" alt="{E(n)} 활동 사진" loading="lazy">' if n in s.get('club_imgs', {}) else '').join(['<div class="club' + (' has-img' if n in s.get('club_imgs', {}) else '') + '">', '']) + f'<span class="club-kind">{E(kd)}</span><strong>{E(n)}</strong><span class="club-time">{E(t)}</span>' + (f'<p>{E(a)}</p>' if a else '') + '</div>' for kd, n, t, a in s['clubs']) + '</div></div></section>')
+    join = f'<a class="btn btn-accent club-join" href="https://docs.google.com/forms/d/e/1FAIpQLScqzLCX3X_GvyouEj5JWwWW7eXNz-Of9MhysiAIZ4YzjXO8FQ/viewform" target="_blank" rel="noopener">동아리 하고 싶어요 클릭!</a>' if s.get('club_join') else ''
+    b.append(f'<section class="section" id="clubs"><div class="wrap"><div class="club-head"><h2>동아리</h2>{join}</div>' + (f'<p class="lead" style="margin:8px 0 20px">{E(s["clubs_note"])}</p>' if s['clubs_note'] else '<div style="height:20px"></div>') + '<div class="club-grid">' + ''.join(club_pic(n, s.get('club_imgs', {}).get(n)).join(['<div class="club' + (' has-img' if n in s.get('club_imgs', {}) else '') + (' wide' if isinstance(s.get('club_imgs', {}).get(n), list) else '') + '">', '']) + f'<span class="club-kind">{E(kd)}</span><strong>{E(n)}</strong><span class="club-time">{E(t)}</span>' + (f'<p>{E(a)}</p>' if a else '') + '</div>' for kd, n, t, a in s['clubs']) + '</div></div></section>')
     v = s['videos']
     b.append(f'''<section class="section" id="news"><div class="wrap">
     <div class="head-row"><div><h2>{s["title"]} 소식</h2></div><a class="more" href="news.html?tag={s["tag"]}">소식 모두 보기 →</a></div>

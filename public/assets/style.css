@@ -603,3 +603,8 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 .club.has-img:only-child strong{font-size:24px}
 .club.has-img:only-child p{font-size:16px;margin-bottom:28px}
 @media(max-width:700px){.club.has-img:only-child{display:flex;flex-direction:column;padding:0 20px 20px}.club.has-img:only-child .club-img{width:calc(100% + 40px);margin:0 -20px 14px;height:auto}.club.has-img:only-child .club-kind{margin-top:0;align-self:flex-start}.club.has-img:only-child p{margin-bottom:0}}
+/* 사진 두 장짜리 넓은 동아리 카드 (엠버스트) */
+.club.wide{grid-column:span 2;padding-top:0;overflow:hidden}
+.club-imgs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 -20px 14px}
+.club-imgs img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+@media(max-width:700px){.club.wide{grid-column:auto}.club-imgs{grid-template-columns:1fr}}
