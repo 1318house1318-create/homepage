@@ -70,7 +70,16 @@ export async function onRequestGet({ request }) {
       let events = parseEvents(ev);
       // 갤러리가 사진형이 아니라 목록형으로 나오는 경우(딩가동4번지 등) 행사 목록에 합칩니다.
       if (!photos.length) events = [...parseEvents(ph), ...events].sort((a, c) => String(c.date).localeCompare(String(a.date)));
-      return json({ notices: notices.slice(0, 5), events: events.slice(0, 6), photos: photos.slice(0, 8), site: `${BASE}/bbs/${b.photos}` }, 1800);
+      // 목록의 작은 미리보기(250×200)는 흐리므로, 글을 열어 원본 사진을 찾아 적당한 크기로 줄여 씁니다.
+      photos = photos.slice(0, 8);
+      await Promise.all(photos.slice(0, 6).map(async p => {
+        try {
+          const html = await (await fetch(p.url, { headers: { 'user-agent': 'Mozilla/5.0' } })).text();
+          const m = html.match(/src="(\/img_up\/shop_pds\/[^"]+?\/bbs\/[^"]+?\.(?:jpe?g|png|gif|webp))"/i);
+          if (m) p.image = `https://wsrv.nl/?url=${encodeURIComponent(BASE + m[1])}&w=640&h=480&fit=cover&output=webp&q=80`;
+        } catch (e) {}
+      }));
+      return json({ notices: notices.slice(0, 5), events: events.slice(0, 6), photos, site: `${BASE}/bbs/${b.photos}` }, 1800);
     } catch (e) {
       return json({ notices: [], events: [], photos: [], error: String(e.message || e) }, 120);
     }

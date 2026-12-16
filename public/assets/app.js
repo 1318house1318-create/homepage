@@ -265,10 +265,10 @@ async function renderDingga(el) {
 /* ---------- 딩가동 소식: 왼쪽 사진 2칸 + 오른쪽 게시판 1칸 ---------- */
 async function renderSpaceNews(el) {
   const tag = el.dataset.spaceNews;
-  const [data, news] = await Promise.all([getJSON(`/api/dingga?space=${el.dataset.dingga}`, null), getNews()]);
+  const [data, news] = await Promise.all([getJSON(`/api/dingga?space=${el.dataset.dingga}&v=2`, null), getNews()]);
   const d = data || {};
   const ours = news.filter(p => (p.tags || []).includes(tag) && !(p.tags || []).includes('보관') && p.cover);
-  const site = (d.photos || []).filter(p => p.thumb);
+  const site = (d.photos || []).filter(p => p.thumb || p.image).map(p => ({ ...p, thumb: p.image || p.thumb }));
   const cards = [...site.slice(0, 3).map(p => ({ href: p.url, ext: true, img: p.thumb, t: p.title, sub: '딩가동 사이트' })),
                  ...ours.slice(0, 3).map(p => ({ href: `post.html?id=${encodeURIComponent(p.id)}`, img: p.cover, t: p.title, sub: fmtDate(p.date) }))];
   const more = [...site.slice(3), ...ours.slice(3)];
