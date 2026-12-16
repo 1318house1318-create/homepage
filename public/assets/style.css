@@ -549,3 +549,16 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 .qna-pw input{width:90px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;margin-left:6px}
 .qna-err{color:#C0392B;font-size:14px}
 @media (max-width:600px){.qna-two{grid-template-columns:1fr}.qna .head-row{flex-wrap:wrap;gap:12px}}
+
+/* 임원 현황 */
+.sub-h{font-size:19px;margin:26px 0 12px}
+.sub-h small{font-size:13px;font-weight:500;color:var(--muted);margin-left:8px}
+.officers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.officer{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:3px}
+.officer .o-role{font-size:12.5px;font-weight:700;color:var(--teal)}
+.officer strong{font-size:17px}
+.officer .o-desc{font-size:13.5px;color:var(--muted);line-height:1.45}
+.officer.lead-o{background:var(--teal);border-color:var(--teal)}
+.officer.lead-o .o-role,.officer.lead-o strong,.officer.lead-o .o-desc{color:#fff}
+.officer.audit .o-role{color:#B5651D}
+@media(max-width:860px){.officers{grid-template-columns:repeat(2,minmax(0,1fr))}}
