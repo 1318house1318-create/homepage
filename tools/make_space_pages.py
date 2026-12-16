@@ -95,9 +95,8 @@ def page(k, s):
     v = s['videos']
     b.append(f'''<section class="section white" id="news"><div class="wrap">
     <div class="head-row"><div><h2>{s["title"]} 소식</h2></div><a class="more" href="news.html?tag={s["tag"]}">소식 모두 보기 →</a></div>
-    <div class="grid5 small" data-news data-tag="{s["tag"]}" data-limit="5" style="margin-top:20px"></div>
+    {f'<div class="naeil-news space-news" style="margin-top:20px" data-space-news="{s["tag"]}" data-dingga="{s["dingga"]}"></div>' if s['dingga'] else f'<div class="grid5 small" data-news data-tag="{s["tag"]}" data-limit="5" style="margin-top:20px"></div>'}
     <div class="prog-videos" data-hide-empty><h3>{v["title"]}</h3><div class="grid4" data-videos data-q="{v["q"]}" data-x="{v["x"]}" data-list="{v["list"]}" data-limit="4"></div></div>
-    {f'<div style="margin-top:32px" data-dingga="{s["dingga"]}"></div>' if s['dingga'] else ''}
   </div></section>''')
     q = s.get('mapq', s['map']).replace(' ', '+')
     b.append(f'<section class="section" id="visit"><div class="wrap visit"><div><h2>오시는 길</h2><p class="lead">{E(s["map"])}</p></div><a class="btn btn-line" href="https://map.naver.com/p/search/{q}" target="_blank" rel="noopener">네이버 지도에서 보기 ↗</a></div></section>')

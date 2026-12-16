@@ -262,6 +262,30 @@ async function renderDingga(el) {
     ${events ? `<ul class="notice-list" style="margin-top:18px">${events}</ul>` : ''}`;
 }
 
+/* ---------- 딩가동 소식: 왼쪽 사진 2칸 + 오른쪽 게시판 1칸 ---------- */
+async function renderSpaceNews(el) {
+  const tag = el.dataset.spaceNews;
+  const [data, news] = await Promise.all([getJSON(`/api/dingga?space=${el.dataset.dingga}`, null), getNews()]);
+  const d = data || {};
+  const ours = news.filter(p => (p.tags || []).includes(tag) && !(p.tags || []).includes('보관') && p.cover);
+  const site = (d.photos || []).filter(p => p.thumb);
+  const cards = [...site.slice(0, 3).map(p => ({ href: p.url, ext: true, img: p.thumb, t: p.title, sub: '딩가동 사이트' })),
+                 ...ours.slice(0, 3).map(p => ({ href: `post.html?id=${encodeURIComponent(p.id)}`, img: p.cover, t: p.title, sub: fmtDate(p.date) }))];
+  const more = [...site.slice(3), ...ours.slice(3)];
+  while (cards.length < 6 && more.length) { const p = more.shift(); cards.push(p.thumb ? { href: p.url, ext: true, img: p.thumb, t: p.title, sub: '딩가동 사이트' } : { href: `post.html?id=${encodeURIComponent(p.id)}`, img: p.cover, t: p.title, sub: fmtDate(p.date) }); }
+  const rows = [...(d.notices || []).map(x => ({ ...x, k: '공지' })), ...(d.events || []).map(x => ({ ...x, k: '행사' }))]
+    .sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 8);
+  el.innerHTML = `
+    <div class="nn-photos sn-photos">${cards.map(c => `<a class="news-card" href="${esc(c.href)}"${c.ext ? ' target="_blank" rel="noopener"' : ''}>
+      <div class="thumb" style="background-image:url('${esc(c.img)}')" role="img" aria-label="${esc(c.t)}"></div>
+      <span class="t">${esc(c.t)}</span><span class="d">${esc(c.sub)}</span></a>`).join('') || '<div class="empty">등록된 소식이 없습니다.</div>'}</div>
+    <div class="nn-board">
+      <h3>공지 · 행사</h3>
+      ${rows.length ? `<div class="board">${rows.map(r => `<a class="board-row" href="${esc(r.url)}" target="_blank" rel="noopener"><span class="bt"><em class="sn-k ${r.k === '공지' ? 'n' : 'e'}">${r.k}</em>${esc(r.title)}</span><span class="bd">${esc((r.date || '').slice(2).replace(/-/g, '.'))}</span></a>`).join('')}</div>` : '<p class="muted">등록된 글이 없습니다.</p>'}
+      <a class="more" href="https://dingga.jungnang.go.kr/bbs/sub5_1" target="_blank" rel="noopener">딩가동 사이트에서 보기 ↗</a>
+    </div>`;
+}
+
 /* ---------- 연혁 ---------- */
 async function renderHistory(el) {
   const data = await getJSON('data/history.json', null) || [];
@@ -526,7 +550,8 @@ document.addEventListener('DOMContentLoaded', () => {
   if (document.querySelector('[data-slider]')) renderPopup();
   document.querySelectorAll('[data-history]').forEach(renderHistory);
   document.querySelectorAll('[data-notice]').forEach(renderNotices);
-  document.querySelectorAll('[data-dingga]').forEach(renderDingga);
+  document.querySelectorAll('[data-space-news]').forEach(renderSpaceNews);
+  document.querySelectorAll('[data-dingga]:not([data-space-news])').forEach(renderDingga);
   document.querySelectorAll('[data-hometax]').forEach(a => a.href = SITE.hometax);
   document.querySelectorAll('[data-news]').forEach(renderNews);
   document.querySelectorAll('[data-videos]').forEach(renderVideos);
