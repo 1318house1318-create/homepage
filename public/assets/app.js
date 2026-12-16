@@ -135,9 +135,11 @@ function mainOk(p) {
 }
 
 const BOARD_TAGS = ['공지', '열린게시판', '예산공개'];
-function newsCard(p) {
+const PLACE_TAGS = ['청카', '딩가동2번지', '딩가동4번지', '내일더하기'];
+function newsCard(p, only) {
   const img = p.cover ? `style="background-image:url('${esc(p.cover)}')"` : '';
-  const tags = (p.tags || []).filter(t => t !== '청소년활동' && t !== '보관').slice(0, 2);
+  // 공간 페이지(청카·딩가동·내일더하기)에서는 그 공간 꼬리표만 보여 줍니다
+  const tags = only ? [only] : (p.tags || []).filter(t => t !== '청소년활동' && t !== '보관' && t !== '메인' && t !== '메인제외').slice(0, 3);
   return `<a class="news-card" href="post.html?id=${encodeURIComponent(p.id)}">
     <div class="thumb" ${img} role="img" aria-label="${esc(p.title)} 대표 사진"></div>
     <div class="tags">${(tags.length ? tags : (p.tags || []).slice(0, 1)).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
@@ -185,7 +187,7 @@ async function renderNews(el) {
       : `<div class="empty">등록된 글이 없습니다.</div>`;
     return;
   }
-  el.innerHTML = items.length ? items.map(newsCard).join('') : `<div class="empty">등록된 소식이 없습니다.</div>`;
+  el.innerHTML = items.length ? items.map(p => newsCard(p, PLACE_TAGS.includes(tag) ? tag : '')).join('') : `<div class="empty">등록된 소식이 없습니다.</div>`;
 }
 
 
