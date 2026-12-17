@@ -628,22 +628,40 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
-/* ---------- (미리보기) 다가오는 일정 ---------- */
+/* ---------- (미리보기) 일정: 달력 + 다가오는 일정 ---------- */
 // 실제로는 노션 '일정' 표에서 가져옵니다. 지금은 모양을 보여 주는 예시입니다.
+const CAL_SP = { '청카': '#C2491D', '딩가동2번지': '#2E8B57', '딩가동4번지': '#1F9BB0', '내일더하기': '#7A5BD6', '법인': '#3E6FD8' };
+const CAL_EV = [
+  { d: '2026-12-18', time: '10:00', t: '내일더하기 겨울 방학식', sp: '내일더하기' },
+  { d: '2026-12-20', time: '18:00', t: '엠버스트 연말 공연', sp: '청카' },
+  { d: '2026-12-24', time: '14:00', t: '크리스마스 파티', sp: '청카' },
+  { d: '2026-12-24', time: '16:00', t: '딩동댕동 송년회', sp: '딩가동4번지' },
+  { d: '2026-12-26', time: '', t: '딩2 손끝 공방', sp: '딩가동2번지' },
+  { d: '2026-12-30', time: '19:00', t: '정기 이사회', sp: '법인' }
+];
+const CAL_W = ['일', '월', '화', '수', '목', '금', '토'];
+function renderCalendar(el) {
+  const y = 2026, m = 11, today = 17;
+  const first = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate();
+  let cells = '';
+  for (let i = 0; i < first; i++) cells += '<span></span>';
+  for (let d = 1; d <= days; d++) {
+    const key = `${y}-12-${String(d).padStart(2, '0')}`;
+    const es = CAL_EV.filter(e => e.d === key);
+    cells += `<span class="cal-d${es.length ? ' has' : ''}${(first + d - 1) % 7 === 0 ? ' sun' : ''}${d === today ? ' today' : ''}">${d}<em>${es.map(e => `<i style="background:${CAL_SP[e.sp]}"></i>`).join('')}</em></span>`;
+  }
+  el.innerHTML = `<div class="cal-box">
+    <div class="cal-top"><strong>${y}년 ${m + 1}월</strong><span><button type="button" aria-label="이전 달">‹</button><button type="button" aria-label="다음 달">›</button></span></div>
+    <div class="cal-grid cal-w">${CAL_W.map(w => `<span>${w}</span>`).join('')}</div>
+    <div class="cal-grid">${cells}</div>
+    <div class="cal-legend">${Object.entries(CAL_SP).map(([k, c]) => `<span><i style="background:${c}"></i>${k}</span>`).join('')}</div>
+  </div>`;
+}
 function renderUpcoming(el) {
-  const SP = { '청카': '#C2491D', '딩가동2번지': '#2E8B57', '딩가동4번지': '#1F9BB0', '내일더하기': '#7A5BD6', '법인': '#3E6FD8' };
-  const ev = [
-    { d: '2026-12-20', time: '18:00', t: '엠버스트 연말 공연', sp: '청카' },
-    { d: '2026-12-24', time: '14:00', t: '크리스마스 파티', sp: '청카' },
-    { d: '2026-12-24', time: '16:00', t: '딩동댕동 송년회', sp: '딩가동4번지' },
-    { d: '2026-12-26', time: '', t: '딩2 손끝 공방', sp: '딩가동2번지' },
-    { d: '2026-12-30', time: '19:00', t: '정기 이사회', sp: '법인' }
-  ];
-  const W = ['일', '월', '화', '수', '목', '금', '토'];
-  const days = [...new Set(ev.map(e => e.d))];
-  el.innerHTML = days.map(d => {
-    const dt = new Date(d + 'T00:00:00');
-    return `<li><div class="up-date"><b>${dt.getMonth() + 1}.${dt.getDate()}</b><span>${W[dt.getDay()]}</span></div><div class="up-evs">${ev.filter(e => e.d === d).map(e => `<div class="up-ev"><i style="background:${SP[e.sp]}"></i><strong>${esc(e.t)}</strong><span>${esc(e.sp)}${e.time ? ' · ' + e.time : ''}</span></div>`).join('')}</div></li>`;
+  el.innerHTML = CAL_EV.map(e => {
+    const dt = new Date(e.d + 'T00:00:00');
+    return `<li style="--c:${CAL_SP[e.sp]}"><div class="up-date"><b>${dt.getMonth() + 1}.${dt.getDate()}</b><span>${CAL_W[dt.getDay()]}</span></div><div class="up-ev"><strong>${esc(e.t)}</strong><span>${esc(e.sp)}${e.time ? ' · ' + e.time : ''}</span></div></li>`;
   }).join('');
 }
+document.querySelectorAll('[data-calendar]').forEach(renderCalendar);
 document.querySelectorAll('[data-upcoming]').forEach(renderUpcoming);
