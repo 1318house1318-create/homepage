@@ -628,40 +628,52 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
-/* ---------- (미리보기) 일정: 달력 + 다가오는 일정 ---------- */
-// 실제로는 노션 '일정' 표에서 가져옵니다. 지금은 모양을 보여 주는 예시입니다.
+/* ---------- 일정: 달력 + 다가오는 일정 (노션 '일정' 데이터베이스) ---------- */
 const CAL_SP = { '청카': '#C2491D', '딩가동2번지': '#2E8B57', '딩가동4번지': '#1F9BB0', '내일더하기': '#7A5BD6', '법인': '#3E6FD8' };
-const CAL_EV = [
-  { d: '2026-12-18', time: '10:00', t: '내일더하기 겨울 방학식', sp: '내일더하기' },
-  { d: '2026-12-20', time: '18:00', t: '엠버스트 연말 공연', sp: '청카' },
-  { d: '2026-12-24', time: '14:00', t: '크리스마스 파티', sp: '청카' },
-  { d: '2026-12-24', time: '16:00', t: '딩동댕동 송년회', sp: '딩가동4번지' },
-  { d: '2026-12-26', time: '', t: '딩2 손끝 공방', sp: '딩가동2번지' },
-  { d: '2026-12-30', time: '19:00', t: '정기 이사회', sp: '법인' }
-];
 const CAL_W = ['일', '월', '화', '수', '목', '금', '토'];
-function renderCalendar(el) {
-  const y = 2026, m = 11, today = 17;
-  const first = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate();
-  let cells = '';
-  for (let i = 0; i < first; i++) cells += '<span></span>';
-  for (let d = 1; d <= days; d++) {
-    const key = `${y}-12-${String(d).padStart(2, '0')}`;
-    const es = CAL_EV.filter(e => e.d === key);
-    cells += `<span class="cal-d${es.length ? ' has' : ''}${(first + d - 1) % 7 === 0 ? ' sun' : ''}${d === today ? ' today' : ''}">${d}<em>${es.map(e => `<i style="background:${CAL_SP[e.sp]}"></i>`).join('')}</em></span>`;
-  }
-  el.innerHTML = `<div class="cal-box">
-    <div class="cal-top"><strong>${y}년 ${m + 1}월</strong><span><button type="button" aria-label="이전 달">‹</button><button type="button" aria-label="다음 달">›</button></span></div>
-    <div class="cal-grid cal-w">${CAL_W.map(w => `<span>${w}</span>`).join('')}</div>
-    <div class="cal-grid">${cells}</div>
-    <div class="cal-legend">${Object.entries(CAL_SP).map(([k, c]) => `<span><i style="background:${c}"></i>${k}</span>`).join('')}</div>
-  </div>`;
-}
-function renderUpcoming(el) {
-  el.innerHTML = CAL_EV.map(e => {
+const kstToday = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+const ymd = (y, m, d) => `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+// 여러 날 일정이면 시작~종료 날짜 모두에 점을 찍습니다
+const onDay = (e, key) => e.d === key || (e.end && e.d <= key && key <= e.end);
+async function renderSchedule(row) {
+  const data = await getJSON('/api/events', null);
+  const ev = (data && data.items) || [];
+  const today = kstToday();
+  const upcoming = ev.filter(e => (e.end || e.d) >= today);
+  // 다가오는 일정이 없으면 이 줄을 통째로 숨깁니다
+  if (!upcoming.length) { row.remove(); return; }
+  const calEl = row.querySelector('[data-calendar]');
+  const listEl = row.querySelector('[data-upcoming]');
+  let y = +today.slice(0, 4), m = +today.slice(5, 7) - 1;
+  const drawCal = () => {
+    const first = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate();
+    let cells = '';
+    for (let i = 0; i < first; i++) cells += '<span></span>';
+    for (let d = 1; d <= days; d++) {
+      const key = ymd(y, m, d);
+      const es = ev.filter(e => onDay(e, key));
+      const tip = es.map(e => e.t).join(', ');
+      cells += `<span class="cal-d${es.length ? ' has' : ''}${(first + d - 1) % 7 === 0 ? ' sun' : ''}${key === today ? ' today' : ''}"${tip ? ` title="${esc(tip)}"` : ''}>${d}<em>${es.slice(0, 3).map(e => `<i style="background:${CAL_SP[e.sp] || '#888'}"></i>`).join('')}</em></span>`;
+    }
+    calEl.innerHTML = `<div class="cal-box">
+      <div class="cal-top"><strong>${y}년 ${m + 1}월</strong><span><button type="button" data-m="-1" aria-label="이전 달">‹</button><button type="button" data-m="1" aria-label="다음 달">›</button></span></div>
+      <div class="cal-grid cal-w">${CAL_W.map(w => `<span>${w}</span>`).join('')}</div>
+      <div class="cal-grid">${cells}</div>
+      <div class="cal-legend">${Object.entries(CAL_SP).map(([k, c]) => `<span><i style="background:${c}"></i>${k}</span>`).join('')}</div>
+    </div>`;
+  };
+  calEl.addEventListener('click', e => {
+    const b = e.target.closest('button[data-m]'); if (!b) return;
+    m += +b.dataset.m; if (m < 0) { m = 11; y--; } if (m > 11) { m = 0; y++; }
+    drawCal();
+  });
+  drawCal();
+  listEl.innerHTML = upcoming.slice(0, 12).map(e => {
     const dt = new Date(e.d + 'T00:00:00');
-    return `<li style="--c:${CAL_SP[e.sp]}"><div class="up-date"><b>${dt.getMonth() + 1}.${dt.getDate()}</b><span>${CAL_W[dt.getDay()]}</span></div><div class="up-ev"><strong>${esc(e.t)}</strong><span>${esc(e.sp)}${e.time ? ' · ' + e.time : ''}</span></div></li>`;
+    const ed = e.end ? new Date(e.end + 'T00:00:00') : null;
+    const date = `<b>${dt.getMonth() + 1}.${dt.getDate()}</b><span>${CAL_W[dt.getDay()]}${ed ? ` ~${ed.getMonth() + 1}.${ed.getDate()}` : ''}</span>`;
+    const body = `<div class="up-date">${date}</div><div class="up-ev"><strong>${esc(e.t)}</strong><span>${esc(e.sp)}${e.time ? ' · ' + e.time : ''}</span></div>`;
+    return `<li style="--c:${CAL_SP[e.sp] || '#888'}">${e.post ? `<a href="post.html?id=${encodeURIComponent(e.post)}">${body}</a>` : body}</li>`;
   }).join('');
 }
-document.querySelectorAll('[data-calendar]').forEach(renderCalendar);
-document.querySelectorAll('[data-upcoming]').forEach(renderUpcoming);
+document.querySelectorAll('[data-schedule]').forEach(renderSchedule);
