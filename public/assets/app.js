@@ -463,9 +463,7 @@ async function renderPopup() {
     <div class="popup" role="dialog" aria-modal="true" aria-label="알림">
       ${items.map((p, i) => `
       <a href="post.html?id=${encodeURIComponent(p.id)}" class="popup-body"${i ? ' hidden' : ''}>
-        ${p.cover ? `<img src="${esc(p.cover)}" alt="${esc(p.title)}">` : ''}
-        <strong>${esc(p.title)}</strong>
-        ${p.summary ? `<span>${esc(p.summary)}</span>` : ''}
+        ${p.cover ? `<img src="${esc(p.cover)}" alt="${esc(p.title)} (누르면 원글로 이동)">` : `<strong>${esc(p.title)}</strong>${p.summary ? `<span>${esc(p.summary)}</span>` : ''}`}
       </a>`).join('')}
       ${items.length > 1 ? `
       <div class="popup-nav">
