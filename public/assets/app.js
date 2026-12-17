@@ -238,7 +238,7 @@ async function renderSlider(el) {
 /* ---------- 공지 목록 ---------- */
 async function renderNotices(el) {
   const tag = el.dataset.tag || '공지';
-  const items = (await getNews()).filter(p => (p.tags || []).includes(tag) && !(p.tags || []).includes('보관')).slice(0, Number(el.dataset.limit || 5));
+  const items = (await getNews()).filter(p => (p.tags || []).includes(tag) && !(p.tags || []).includes('보관') && !(p.tags || []).includes('메인제외')).slice(0, Number(el.dataset.limit || 5));
   const SPACES = ['딩가동2번지', '딩가동4번지', '청카', '내일더하기'];
   el.innerHTML = items.length ? items.map(p => {
     const sp = SPACES.find(t => (p.tags || []).includes(t));
