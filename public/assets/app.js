@@ -451,6 +451,11 @@ async function renderPost(el) {
 
 // 메인 팝업: 노션 '소식'에서 '팝업' 꼬리표를 단 글을 최근 순으로 최대 3개 띄웁니다.
 // 여러 개면 한 창 안에서 넘겨 볼 수 있고, '오늘 하루 보지 않기'를 누르면 그날은 다시 뜨지 않습니다.
+// 팝업 사진은 원본이 커서 늦게 뜨므로 줄인 사진을 씁니다 (실패하면 원본).
+function popupImg(p) {
+  const src = /^https:\/\/prod-files|amazonaws/.test(p.cover) ? location.origin + '/api/cover/' + p.id : new URL(p.cover, location.href).href;
+  return 'https://wsrv.nl/?url=' + encodeURIComponent(src) + '&w=900&output=webp&q=85';
+}
 async function renderPopup() {
   const items = (await getNews()).filter(x => !x.archive && (x.tags || []).includes('팝업')).slice(0, 3);
   if (!items.length) return;
@@ -463,7 +468,7 @@ async function renderPopup() {
     <div class="popup" role="dialog" aria-modal="true" aria-label="알림">
       ${items.map((p, i) => `
       <a href="post.html?id=${encodeURIComponent(p.id)}" class="popup-body"${i ? ' hidden' : ''}>
-        ${p.cover ? `<img src="${esc(p.cover)}" alt="${esc(p.title)} (누르면 원글로 이동)">` : `<strong>${esc(p.title)}</strong>${p.summary ? `<span>${esc(p.summary)}</span>` : ''}`}
+        ${p.cover ? `<img src="${esc(popupImg(p))}" onerror="this.onerror=null;this.src='${esc(p.cover)}'" alt="${esc(p.title)} (누르면 원글로 이동)">` : `<strong>${esc(p.title)}</strong>${p.summary ? `<span>${esc(p.summary)}</span>` : ''}`}
       </a>`).join('')}
       ${items.length > 1 ? `
       <div class="popup-nav">
