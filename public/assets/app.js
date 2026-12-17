@@ -81,7 +81,6 @@ function renderChrome() {
   // 하단 로고 띠: img가 있으면 로고, 없으면 이름 글자로 표시 (로고 파일을 받으면 img만 채우면 됨)
   const LOGOS = [
     { name: '사단법인 1318상상발전소', img: SITE.logo, url: 'about.html' },
-    { name: '청카', url: 'chungka.html' },
     { name: '딩가동2번지', img: 'assets/logo-ding2.png', url: 'ding2.html' },
     { name: '딩가동4번지', img: 'assets/logo-ding4.png', url: 'ding4.html' },
     { name: '내일더하기', img: 'assets/logo-naeil.png', url: 'naeil.html' },
