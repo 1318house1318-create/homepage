@@ -628,42 +628,22 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
-/* ---------- (미리보기) 이달의 일정 ---------- */
-async function renderCalendar(el) {
-  const y = 2026, m = 11; // 2026년 12월 (예시)
+/* ---------- (미리보기) 다가오는 일정 ---------- */
+// 실제로는 노션 '일정' 표에서 가져옵니다. 지금은 모양을 보여 주는 예시입니다.
+function renderUpcoming(el) {
   const SP = { '청카': '#C2491D', '딩가동2번지': '#2E8B57', '딩가동4번지': '#1F9BB0', '내일더하기': '#7A5BD6', '법인': '#3E6FD8' };
   const ev = [
-    { d: 6, t: '중청자연 정기회의', sp: '청카' },
-    { d: 13, t: '딩2 손끝 공방', sp: '딩가동2번지' },
-    { d: 18, t: '내일더하기 겨울 방학식', sp: '내일더하기' },
-    { d: 20, t: '엠버스트 연말 공연', sp: '청카' },
-    { d: 24, t: '크리스마스 파티', sp: '청카' },
-    { d: 26, t: '딩동댕동 송년회', sp: '딩가동4번지' },
-    { d: 30, t: '정기 이사회', sp: '법인' }
+    { d: '2026-12-20', time: '18:00', t: '엠버스트 연말 공연', sp: '청카' },
+    { d: '2026-12-24', time: '14:00', t: '크리스마스 파티', sp: '청카' },
+    { d: '2026-12-24', time: '16:00', t: '딩동댕동 송년회', sp: '딩가동4번지' },
+    { d: '2026-12-26', time: '', t: '딩2 손끝 공방', sp: '딩가동2번지' },
+    { d: '2026-12-30', time: '19:00', t: '정기 이사회', sp: '법인' }
   ];
-  const first = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate();
-  let cells = '';
-  for (let i = 0; i < first; i++) cells += '<span></span>';
-  for (let d = 1; d <= days; d++) {
-    const es = ev.filter(e => e.d === d);
-    const dow = (first + d - 1) % 7;
-    cells += `<span class="cal-d${es.length ? ' has' : ''}${dow === 0 ? ' sun' : ''}">${d}${es.length ? `<i style="background:${SP[es[0].sp]}"></i>` : ''}</span>`;
-  }
   const W = ['일', '월', '화', '수', '목', '금', '토'];
-  el.innerHTML = `
-    <div class="cal-box">
-      <div class="cal-top"><strong>${y}년 ${m + 1}월</strong><span><button type="button" aria-label="이전 달">‹</button><button type="button" aria-label="다음 달">›</button></span></div>
-      <div class="cal-grid cal-w">${W.map(w => `<span>${w}</span>`).join('')}</div>
-      <div class="cal-grid">${cells}</div>
-      <div class="cal-legend">${Object.entries(SP).map(([k, c]) => `<span><i style="background:${c}"></i>${k}</span>`).join('')}</div>
-    </div>
-    <ul class="cal-list">${ev.map(e => `<li><span class="cal-date">${m + 1}.${e.d} (${W[new Date(y, m, e.d).getDay()]})</span><span class="cal-t">${esc(e.t)}</span><span class="cal-sp" style="color:${SP[e.sp]};border-color:${SP[e.sp]}">${esc(e.sp)}</span></li>`).join('')}</ul>`;
+  const days = [...new Set(ev.map(e => e.d))];
+  el.innerHTML = days.map(d => {
+    const dt = new Date(d + 'T00:00:00');
+    return `<li><div class="up-date"><b>${dt.getMonth() + 1}.${dt.getDate()}</b><span>${W[dt.getDay()]}</span></div><div class="up-evs">${ev.filter(e => e.d === d).map(e => `<div class="up-ev"><i style="background:${SP[e.sp]}"></i><strong>${esc(e.t)}</strong><span>${esc(e.sp)}${e.time ? ' · ' + e.time : ''}</span></div>`).join('')}</div></li>`;
+  }).join('');
 }
-
-/* ---------- (미리보기) 사진 갤러리 ---------- */
-async function renderGallery(el) {
-  const items = (await getNews()).filter(p => { const t = p.tags || []; return p.cover && mainOk(p) && t.includes('청소년활동') && !t.includes('공지') && !t.includes('학사일정'); }).slice(0, 10);
-  el.innerHTML = items.map(p => `<a href="post.html?id=${encodeURIComponent(p.id)}" class="gal-i"><img src="${esc(p.cover)}" alt="${esc(p.title)}" loading="lazy"><span>${esc(p.title)}</span></a>`).join('');
-}
-document.querySelectorAll('[data-calendar]').forEach(renderCalendar);
-document.querySelectorAll('[data-gallery]').forEach(renderGallery);
+document.querySelectorAll('[data-upcoming]').forEach(renderUpcoming);
