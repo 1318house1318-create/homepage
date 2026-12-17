@@ -47,7 +47,7 @@ function renderChrome() {
   // PC에서 메뉴에 마우스를 올리면 나오는 하위 메뉴
   const SPACE_SUB = [['#news', '소식'], ['#council', '청소년운영위원회'], ['#clubs', '동아리'], ['#rooms', '공간 둘러보기'], ['#visit', '오시는 길']];
   const SUB = {
-    'about.html': [['#ci', '로고 소개'], ['#mission', '미션·비전'], ['#principles', '운영 지향점'], ['#story', '우리 이야기'], ['#spaces', '운영 공간'], ['#history', '연혁'], ['#people', '조직도·연락처'], ['#budget', '예산공개'], ['#map', '오시는 길']],
+    'about.html': [['#ci', '로고 소개'], ['#mission', '미션·비전'], ['#principles', '운영 지향점'], ['#story', '변화와 성장'], ['#spaces', '운영 공간'], ['#history', '연혁'], ['#people', '조직도·연락처'], ['#budget', '예산공개'], ['#map', '오시는 길']],
     'programs.html': [['#arts', '문화예술'], ['#career', '진로·학업멘토링'], ['#camp', '캠프·체험'], ['#self', '자치·참여'], ['#festival', '상상날개를 펴다']],
     'chungka.html': SPACE_SUB, 'ding2.html': SPACE_SUB, 'ding4.html': SPACE_SUB,
     'naeil.html': [['#aims', '지향하는 것'], ['#curriculum', '교육과정'], ['#admission', '입학 안내'], ['#news', '소식']],

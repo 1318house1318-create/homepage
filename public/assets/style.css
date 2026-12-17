@@ -799,3 +799,18 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 .bl-head p{max-width:620px}
 .st-why p,.st-time p{max-width:34em}
 .st-v blockquote{font-size:15px}
+/* 위아래 여백 줄이기 */
+.believe{padding:40px 0 34px}
+.bl-head h2{margin:6px 0 10px}
+.bl-grid{margin-top:22px}
+.bl-card{padding:20px 20px}
+.bl-facts{margin:20px 0 12px;padding-top:16px}
+#story{padding-top:48px;padding-bottom:48px}
+#story .head-row{margin-bottom:20px}
+.st-q{margin:6px 0 10px}
+.st-time li{padding-bottom:14px}
+.st-voices{margin-top:30px}
+.st-voices h3{margin-bottom:12px}
+.st-book{margin-top:30px;padding:20px}
+@media (max-width:900px){.believe{padding:32px 0 28px}}
+#believe .wrap,#story .wrap{max-width:var(--wrap)}
