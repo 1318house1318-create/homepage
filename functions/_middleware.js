@@ -1,0 +1,13 @@
+// 예전 주소(homepage-a13.pages.dev)로 들어오면 새 주소(www.1318house.org)로 넘깁니다.
+// 단, /api/ 는 넘기지 않습니다 (Make 등 외부 자동화가 예전 주소로 부르는 경우 그대로 작동하도록).
+const NEW_HOST = 'www.1318house.org';
+export async function onRequest({ request, next }) {
+  const url = new URL(request.url);
+  if (url.hostname === 'homepage-a13.pages.dev' && !url.pathname.startsWith('/api/')) {
+    url.hostname = NEW_HOST;
+    url.protocol = 'https:';
+    url.port = '';
+    return Response.redirect(url.toString(), 301);
+  }
+  return next();
+}
