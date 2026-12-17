@@ -19,7 +19,7 @@ export async function onRequestGet({ env, params, request }) {
       else if (ratio > 1.91) fit = '&w=1440&h=754&fit=cover&a=attention';
     } catch (e) {}
     const r = await fetch(`${base}&output=jpg&q=88${fit}`);
-    if (!r.ok) return new Response('convert error', { status: 502 });
+    if (!r.ok) return new Response('convert error ' + r.status + ' ' + (await r.text()).slice(0, 200), { status: 502 });
     return new Response(r.body, { headers: { 'content-type': 'image/jpeg', 'cache-control': 'public, max-age=300' } });
   }
   if (!id) return new Response('no id', { status: 400 });
