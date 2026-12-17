@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://1318house.org/sitemap.xml
+Sitemap: https://www.1318house.org/sitemap.xml
