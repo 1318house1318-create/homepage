@@ -794,3 +794,8 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 @media (max-width:900px){.st-grid,.st-v-grid{grid-template-columns:1fr}.st-book{grid-template-columns:110px minmax(0,1fr);gap:18px;padding:20px}}
 .st-v{background:#fff;border:1px solid var(--line)}
 @media (max-width:700px){.bl-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:24px -24px 0;padding:0 24px 6px;scroll-padding-left:24px}.bl-card{flex:0 0 82%;scroll-snap-align:start}}
+/* 글이 많은 칸은 폭을 좁혀 읽기 편하게 */
+#believe .wrap,#story .wrap{max-width:1000px}
+.bl-head p{max-width:620px}
+.st-why p,.st-time p{max-width:34em}
+.st-v blockquote{font-size:15px}
