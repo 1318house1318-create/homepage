@@ -67,7 +67,7 @@ function renderChrome() {
         ${NAV.map(([h, t]) => Array.isArray(t)
           ? `<span class="nav-g${t.length > 1 ? ' multi' : ''}"><small>${t.length ? h : ''}</small><span class="nav-gl">${t.map(([a, b]) => navLink(a, b)).join('')}</span></span>`
           : navLink(h, t)).join('')}
-        <a class="btn btn-accent" href="${SITE.donate}">꿈 후원하기</a>
+        <a class="btn btn-accent" href="${SITE.donateRegular}" data-donate target="_blank" rel="noopener">꿈 후원하기</a>
       </nav>
     </div>`;
   document.body.prepend(header);
@@ -136,6 +136,16 @@ function renderChrome() {
   kakao.setAttribute('aria-label', '카카오톡 채널로 문의하기 (새 창)');
   kakao.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-.9 3.4c-.1.3.3.6.6.4l4-2.7c.5.1 1 .1 1.6.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg><span>카톡 문의</span>';
   document.body.append(kakao);
+
+  // '꿈 후원하기'(data-donate)를 누르면 정기후원 신청서(도네이션박스)를 바로 띄웁니다.
+  // PC는 가운데 작은 창으로, 휴대폰은 새 탭으로 엽니다.
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[data-donate]');
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || window.innerWidth <= 700) return;
+    const w = 520, h = Math.min(860, screen.availHeight - 60);
+    const win = window.open(SITE.donateRegular, 'donate', `width=${w},height=${h},left=${Math.round((screen.availWidth - w) / 2)},top=${Math.round((screen.availHeight - h) / 2)},scrollbars=yes,resizable=yes`);
+    if (win) { e.preventDefault(); win.focus(); }
+  });
 }
 
 /* ---------- 데이터 ---------- */
