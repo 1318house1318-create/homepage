@@ -634,3 +634,4 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 .lb-name{font-weight:500;font-size:14px;padding:3px 12px;color:#5E6B67}
 @media (max-width:700px){.lb-track{gap:30px}.lb-item,.lb-item img{height:24px}}
 .lb-item img[src*="logo-p-jungnang"]{height:20px}.lb-item img[src*="logo-p-sen"],.lb-item img[src*="logo-p-nts"]{height:30px}
+.logo-band{background:var(--sand);border-top:0;padding:6px 0 18px}
