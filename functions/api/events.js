@@ -34,7 +34,7 @@ export async function onRequest({ env, request }) {
       }
       cursor = r.has_more ? r.next_cursor : undefined;
     } while (cursor && items.length < 500);
-    return new Response(JSON.stringify({ items }), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=300' } });
+    return new Response(JSON.stringify({ items }), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=60' } });
   } catch (e) {
     return new Response(JSON.stringify({ items: [], error: String(e.message || e) }), { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=30' } });
   }
