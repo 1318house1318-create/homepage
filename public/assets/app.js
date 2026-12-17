@@ -126,6 +126,16 @@ function renderChrome() {
     </div>`;
   document.body.append(footer);
   document.body.append(band);
+
+  // 오른쪽 아래 카카오톡 채널 상담 버튼 (모든 페이지)
+  const kakao = document.createElement('a');
+  kakao.className = 'kakao-fab';
+  kakao.href = SITE.kakao;
+  kakao.target = '_blank';
+  kakao.rel = 'noopener';
+  kakao.setAttribute('aria-label', '카카오톡 채널로 문의하기 (새 창)');
+  kakao.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-.9 3.4c-.1.3.3.6.6.4l4-2.7c.5.1 1 .1 1.6.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg><span>카톡 문의</span>';
+  document.body.append(kakao);
 }
 
 /* ---------- 데이터 ---------- */
