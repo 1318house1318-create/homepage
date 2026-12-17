@@ -646,3 +646,7 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 .lb-item{margin-right:clamp(26px,3.5vw,56px)}
 @keyframes lb-move2{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 .lb-track{animation-duration:120s}@media (max-width:700px){.lb-track{animation-duration:90s}}
+/* 운영위원회: 사진 옆에 활동 목록 */
+.council-kicker{color:var(--teal);font-weight:800}
+.council-row{margin-top:22px;align-items:start}
+.council-row .council-img{margin-top:0;max-width:none}
