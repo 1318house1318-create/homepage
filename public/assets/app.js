@@ -194,7 +194,7 @@ async function renderNews(el) {
 /* ---------- 메인 슬라이드 ---------- */
 // 노션에서 '메인' 꼬리표를 단 글이 있으면 그 글들을, 없으면 사진이 있는 최신 글 6개를 돌려 보여줍니다.
 async function renderSlider(el) {
-  const all = (await getNews()).filter(p => p.cover && mainOk(p));
+  const all = (await getNews()).filter(p => p.cover && mainOk(p) && !p.noSlide);
   const picked = all.filter(p => (p.tags || []).includes('메인'));
   // '메인' 꼬리표가 없으면 공지·학사일정은 빼고 청소년활동 글만 돌아갑니다.
   const acts = all.filter(p => { const t = p.tags || []; return t.includes('청소년활동') && !t.includes('공지') && !t.includes('학사일정'); });
@@ -238,7 +238,7 @@ async function renderSlider(el) {
 /* ---------- 공지 목록 ---------- */
 async function renderNotices(el) {
   const tag = el.dataset.tag || '공지';
-  const items = (await getNews()).filter(p => (p.tags || []).includes(tag) && !(p.tags || []).includes('보관') && !(p.tags || []).includes('메인제외')).slice(0, Number(el.dataset.limit || 5));
+  const items = (await getNews()).filter(p => (p.tags || []).includes(tag) && !(p.tags || []).includes('보관')).slice(0, Number(el.dataset.limit || 5));
   const SPACES = ['딩가동2번지', '딩가동4번지', '청카', '내일더하기'];
   el.innerHTML = items.length ? items.map(p => {
     const sp = SPACES.find(t => (p.tags || []).includes(t));
