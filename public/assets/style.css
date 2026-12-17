@@ -656,3 +656,30 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 .kakao-fab:hover,.kakao-fab:focus-visible{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.22)}
 @media (max-width:700px){.kakao-fab{right:14px;bottom:14px;padding:12px}.kakao-fab span{display:none}}
 @media print{.kakao-fab{display:none}}
+/* (미리보기) 이달의 일정 + 갤러리 */
+.sample-badge{font-size:13px;font-weight:700;color:#C2491D;background:#FBE7DE;border-radius:999px;padding:3px 10px;vertical-align:middle;margin-left:6px}
+.cal-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:start}
+.cal-box{background:var(--bg);border-radius:18px;padding:22px}
+.cal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:18px}
+.cal-top button{border:1px solid var(--line);background:#fff;border-radius:8px;width:32px;height:32px;margin-left:6px;cursor:pointer;font-size:18px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal-w span{font-size:13px;color:var(--muted);padding:4px 0}
+.cal-d{position:relative;padding:10px 0 14px;border-radius:10px;font-size:15px}
+.cal-d.sun{color:#C2491D}
+.cal-d.has{background:#fff;font-weight:700}
+.cal-d i{position:absolute;left:50%;bottom:5px;width:6px;height:6px;border-radius:50%;transform:translateX(-50%)}
+.cal-legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font-size:13px;color:var(--muted)}
+.cal-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.cal-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.cal-list li{display:flex;align-items:center;gap:14px;background:var(--bg);border-radius:14px;padding:14px 18px}
+.cal-date{font-weight:700;min-width:78px}
+.cal-t{flex:1;font-weight:600}
+.cal-sp{font-size:12px;font-weight:700;border:1px solid;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.gal-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.gal-i{position:relative;display:block;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#eee}
+.gal-i img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.gal-i:hover img{transform:scale(1.06)}
+.gal-i span{position:absolute;left:0;right:0;bottom:0;padding:24px 10px 8px;font-size:12px;font-weight:600;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6));opacity:0;transition:opacity .2s;line-height:1.4}
+.gal-i:hover span{opacity:1}
+@media (max-width:900px){.cal-wrap{grid-template-columns:1fr}.gal-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.gal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cal-list li{flex-wrap:wrap;gap:6px 10px}}
