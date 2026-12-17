@@ -613,3 +613,16 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 .council-sub{font-size:18px;font-weight:600;color:#4A5A55;margin:-2px 0 12px}
 .council-logo{display:block;margin-top:18px;width:100%;max-width:300px;height:auto}
 .club-grid > .club > .club-img{aspect-ratio:16/9}
+/* 하단 로고 띠 + 하단 메뉴 맨 위 */
+.logo-band{overflow:hidden;background:#fff;border-top:1px solid var(--line);padding:22px 0}
+.lb-track{display:flex;align-items:center;gap:56px;width:max-content;animation:lb-move 40s linear infinite;padding-left:56px}
+.logo-band:hover .lb-track,.logo-band:focus-within .lb-track{animation-play-state:paused}
+.lb-item{display:flex;align-items:center;height:44px;flex:none;opacity:.85;transition:opacity .2s}
+.lb-item:hover{opacity:1}
+.lb-item img{height:44px;width:auto;max-width:200px;object-fit:contain}
+.lb-name{font-weight:700;font-size:17px;color:#4A5A55;white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:8px 18px}
+@keyframes lb-move{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.lb-track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}.lb-item[aria-hidden]{display:none}}
+@media (max-width:700px){.lb-track{gap:36px;animation-duration:30s}.lb-item,.lb-item img{height:34px}}
+.site-footer nav{flex-basis:100%;order:-1;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.site-footer nav a{color:var(--ink);font-weight:600}

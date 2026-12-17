@@ -78,17 +78,34 @@ function renderChrome() {
     btn.setAttribute('aria-expanded', open);
   });
 
+  // 하단 로고 띠: img가 있으면 로고, 없으면 이름 글자로 표시 (로고 파일을 받으면 img만 채우면 됨)
+  const LOGOS = [
+    { name: '사단법인 1318상상발전소', img: SITE.logo, url: 'about.html' },
+    { name: '청카', url: 'chungka.html' },
+    { name: '딩가동2번지', img: 'assets/logo-ding2.png', url: 'ding2.html' },
+    { name: '딩가동4번지', img: 'assets/logo-ding4.png', url: 'ding4.html' },
+    { name: '내일더하기', img: 'assets/logo-naeil.png', url: 'naeil.html' },
+    { name: '중청자연', img: 'assets/logo-jcjy.png', url: 'chungka.html#council' },
+    { name: '중랑구청', url: 'https://www.jungnang.go.kr' },
+    { name: '서울특별시교육청', url: 'https://www.sen.go.kr' },
+    { name: '삼성꿈장학재단', url: 'https://www.dreamfull.or.kr' },
+    { name: '국세청', url: 'https://www.nts.go.kr' }
+  ];
+  const logoItem = (l, dup) => {
+    const ext = /^https?:/.test(l.url || '');
+    const inner = l.img ? `<img src="${esc(l.img)}" alt="${dup ? '' : esc(l.name)}" loading="lazy">` : `<span class="lb-name">${esc(l.name)}</span>`;
+    return `<a class="lb-item" href="${esc(l.url || '#')}"${ext ? ' target="_blank" rel="noopener"' : ''}${dup ? ' tabindex="-1" aria-hidden="true"' : ''}>${inner}</a>`;
+  };
+  const band = document.createElement('div');
+  band.className = 'logo-band';
+  band.setAttribute('aria-label', '함께하는 기관');
+  band.innerHTML = `<div class="lb-track">${LOGOS.map(l => logoItem(l)).join('')}${LOGOS.map(l => logoItem(l, true)).join('')}</div>`;
+  document.body.append(band);
+
   const footer = document.createElement('footer');
   footer.className = 'site-footer';
   footer.innerHTML = `
     <div class="wrap">
-      <div><strong>${SITE.name}</strong><br>${SITE.address}<br>${SITE.phone}<br><span class="foot-bank">후원계좌 우리은행 1005-404-141166 (예금주 사단법인 1318상상발전소) · <a href="support.html">후원 안내</a></span><br>${SITE.regno}</div>
-      <div class="foot-tel"><strong>기관별 연락처</strong>
-        <span>청카 <a href="tel:0262127905">02-6212-7905</a></span>
-        <span>내일더하기 <a href="tel:0262127906">02-6212-7906</a></span>
-        <span>딩가동2번지 <a href="tel:0222077942">02-2207-7942</a></span>
-        <span>딩가동4번지 <a href="tel:0264937942">02-6493-7942</a></span>
-      </div>
       <nav aria-label="하단 메뉴">
         <a href="about.html#budget">예산공개</a>
         <a href="${SITE.hometax}" target="_blank" rel="noopener">국세청 ↗</a>
@@ -99,6 +116,13 @@ function renderChrome() {
         <a href="${SITE.instagram}">인스타그램</a>
         <a href="${SITE.facebook}">페이스북</a>
       </nav>
+      <div><strong>${SITE.name}</strong><br>${SITE.address}<br>${SITE.phone}<br><span class="foot-bank">후원계좌 우리은행 1005-404-141166 (예금주 사단법인 1318상상발전소) · <a href="support.html">후원 안내</a></span><br>${SITE.regno}</div>
+      <div class="foot-tel"><strong>기관별 연락처</strong>
+        <span>청카 <a href="tel:0262127905">02-6212-7905</a></span>
+        <span>내일더하기 <a href="tel:0262127906">02-6212-7906</a></span>
+        <span>딩가동2번지 <a href="tel:0222077942">02-2207-7942</a></span>
+        <span>딩가동4번지 <a href="tel:0264937942">02-6493-7942</a></span>
+      </div>
     </div>`;
   document.body.append(footer);
 }
