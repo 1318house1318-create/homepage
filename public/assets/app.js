@@ -662,7 +662,7 @@ async function renderCalendar(el) {
 
 /* ---------- (미리보기) 사진 갤러리 ---------- */
 async function renderGallery(el) {
-  const items = (await getNews()).filter(p => p.cover && mainOk(p)).slice(0, 10);
+  const items = (await getNews()).filter(p => { const t = p.tags || []; return p.cover && mainOk(p) && t.includes('청소년활동') && !t.includes('공지') && !t.includes('학사일정'); }).slice(0, 10);
   el.innerHTML = items.map(p => `<a href="post.html?id=${encodeURIComponent(p.id)}" class="gal-i"><img src="${esc(p.cover)}" alt="${esc(p.title)}" loading="lazy"><span>${esc(p.title)}</span></a>`).join('');
 }
 document.querySelectorAll('[data-calendar]').forEach(renderCalendar);
