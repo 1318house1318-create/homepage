@@ -650,3 +650,4 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 .council-kicker{color:var(--teal);font-weight:800}
 .council-row{margin-top:22px;align-items:start}
 .council-row .council-img{margin-top:0;max-width:none}
+.council-row{align-items:center}
