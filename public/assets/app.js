@@ -92,13 +92,15 @@ function renderChrome() {
   ];
   const logoItem = (l, dup) => {
     const ext = /^https?:/.test(l.url || '');
-    const inner = l.img ? `<img src="${esc(l.img)}" alt="${dup ? '' : esc(l.name)}" loading="lazy">` : `<span class="lb-name">${esc(l.name)}</span>`;
+    const inner = l.img ? `<img src="${esc(l.img)}" alt="${dup ? '' : esc(l.name)}" decoding="async">` : `<span class="lb-name">${esc(l.name)}</span>`;
     return `<a class="lb-item" href="${esc(l.url || '#')}"${ext ? ' target="_blank" rel="noopener"' : ''}${dup ? ' tabindex="-1" aria-hidden="true"' : ''}>${inner}</a>`;
   };
   const band = document.createElement('div');
   band.className = 'logo-band';
   band.setAttribute('aria-label', '함께하는 기관');
-  band.innerHTML = `<div class="lb-track">${LOGOS.map(l => logoItem(l)).join('')}${LOGOS.map(l => logoItem(l, true)).join('')}</div>`;
+  // 넓은 화면에서도 빈칸 없이 이어지도록 같은 묶음을 6번 이어 붙이고 절반(3묶음)만큼 움직입니다.
+  const set = dup => LOGOS.map(l => logoItem(l, dup)).join('');
+  band.innerHTML = `<div class="lb-track">${set()}${set(true)}${set(true)}${set(true)}${set(true)}${set(true)}</div>`;
 
   const footer = document.createElement('footer');
   footer.className = 'site-footer';

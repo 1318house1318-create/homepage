@@ -641,3 +641,8 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 .lb-item img[src*="logo-p-sen"],.lb-item img[src*="logo-p-nts"]{height:clamp(22px,2.5vw,36px)}
 .lb-item img{max-width:none}
 .lb-track{gap:clamp(26px,3.5vw,56px);padding-left:clamp(26px,3.5vw,56px)}
+/* 로고 띠 이음매 없이: 간격을 각 로고 오른쪽 여백으로 */
+.lb-track{gap:0;padding-left:0;will-change:transform;animation-name:lb-move2}
+.lb-item{margin-right:clamp(26px,3.5vw,56px)}
+@keyframes lb-move2{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.lb-track{animation-duration:120s}@media (max-width:700px){.lb-track{animation-duration:90s}}
