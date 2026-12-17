@@ -635,3 +635,9 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 @media (max-width:700px){.lb-track{gap:30px}.lb-item,.lb-item img{height:24px}}
 .lb-item img[src*="logo-p-jungnang"]{height:20px}.lb-item img[src*="logo-p-sen"],.lb-item img[src*="logo-p-nts"]{height:30px}
 .logo-band{background:var(--sand);border-top:0;padding:6px 0 18px}
+/* 로고 띠: 화면 너비에 따라 크기 자동 조정 */
+.lb-item,.lb-item img{height:clamp(20px,2.3vw,34px)}
+.lb-item img[src*="logo-p-jungnang"]{height:clamp(15px,1.7vw,25px)}
+.lb-item img[src*="logo-p-sen"],.lb-item img[src*="logo-p-nts"]{height:clamp(22px,2.5vw,36px)}
+.lb-item img{max-width:none}
+.lb-track{gap:clamp(26px,3.5vw,56px);padding-left:clamp(26px,3.5vw,56px)}
