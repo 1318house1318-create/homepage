@@ -626,3 +626,11 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 @media (max-width:700px){.lb-track{gap:36px;animation-duration:30s}.lb-item,.lb-item img{height:34px}}
 .site-footer nav{flex-basis:100%;order:-1;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:4px}
 .site-footer nav a{color:var(--ink);font-weight:600}
+/* 로고 띠: 맨 아래, 얇게 */
+.logo-band{padding:12px 0;border-top:1px solid var(--line);background:#fff}
+.lb-track{gap:44px;padding-left:44px}
+.lb-item,.lb-item img{height:28px}
+.lb-item img{max-width:160px}
+.lb-name{font-weight:500;font-size:14px;padding:3px 12px;color:#5E6B67}
+@media (max-width:700px){.lb-track{gap:30px}.lb-item,.lb-item img{height:24px}}
+.lb-item img[src*="logo-p-jungnang"]{height:20px}.lb-item img[src*="logo-p-sen"],.lb-item img[src*="logo-p-nts"]{height:30px}

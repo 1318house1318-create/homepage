@@ -86,10 +86,10 @@ function renderChrome() {
     { name: '딩가동4번지', img: 'assets/logo-ding4.png', url: 'ding4.html' },
     { name: '내일더하기', img: 'assets/logo-naeil.png', url: 'naeil.html' },
     { name: '중청자연', img: 'assets/logo-jcjy.png', url: 'chungka.html#council' },
-    { name: '중랑구청', url: 'https://www.jungnang.go.kr' },
-    { name: '서울특별시교육청', url: 'https://www.sen.go.kr' },
-    { name: '삼성꿈장학재단', url: 'https://www.dreamfull.or.kr' },
-    { name: '국세청', url: 'https://www.nts.go.kr' }
+    { name: '중랑구청', img: 'assets/logo-p-jungnang.webp', url: 'https://www.jungnang.go.kr' },
+    { name: '서울특별시교육청', img: 'assets/logo-p-sen.webp', url: 'https://www.sen.go.kr' },
+    { name: '삼성꿈장학재단', img: 'assets/logo-p-samsung.webp', url: 'https://www.dreamfull.or.kr' },
+    { name: '국세청', img: 'assets/logo-p-nts.webp', url: 'https://www.nts.go.kr' }
   ];
   const logoItem = (l, dup) => {
     const ext = /^https?:/.test(l.url || '');
@@ -100,7 +100,6 @@ function renderChrome() {
   band.className = 'logo-band';
   band.setAttribute('aria-label', '함께하는 기관');
   band.innerHTML = `<div class="lb-track">${LOGOS.map(l => logoItem(l)).join('')}${LOGOS.map(l => logoItem(l, true)).join('')}</div>`;
-  document.body.append(band);
 
   const footer = document.createElement('footer');
   footer.className = 'site-footer';
@@ -125,6 +124,7 @@ function renderChrome() {
       </div>
     </div>`;
   document.body.append(footer);
+  document.body.append(band);
 }
 
 /* ---------- 데이터 ---------- */
