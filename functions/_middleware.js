@@ -9,5 +9,12 @@ export async function onRequest({ request, next }) {
     url.port = '';
     return Response.redirect(url.toString(), 301);
   }
+  // www 없는 주소(1318house.org)로 들어오면 www.1318house.org 로 넘깁니다.
+  if (url.hostname === '1318house.org') {
+    url.hostname = NEW_HOST;
+    url.protocol = 'https:';
+    url.port = '';
+    return Response.redirect(url.toString(), 301);
+  }
   return next();
 }
