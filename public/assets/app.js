@@ -765,3 +765,18 @@ document.addEventListener('click', e => {
   const kakaoChatWin = window.open(url, 'kakao', `width=${w},height=${h},left=${Math.round(screen.availWidth - w - 40)},top=${Math.round((screen.availHeight - h) / 2)},scrollbars=yes,resizable=yes`);
   if (!kakaoChatWin) location.href = url;
 });
+
+// 아직 열리지 않은 신청 버튼: 누르면 안내 창을 띄웁니다 (data-closed-msg)
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-closed-msg]');
+  if (!a) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  const box = document.createElement('div');
+  box.className = 'cmsg';
+  box.innerHTML = `<div class="cmsg-in" role="dialog" aria-modal="true"><p>${a.dataset.closedMsg}</p><div class="cmsg-act"><a class="btn btn-accent" href="${SITE.kakao}" target="_blank" rel="noopener">카카오톡 채널 문의</a><button type="button" class="btn btn-line" data-x>닫기</button></div></div>`;
+  const close = () => box.remove();
+  box.addEventListener('click', ev => { if (ev.target === box || ev.target.closest('[data-x]')) close(); });
+  document.addEventListener('keydown', function k(ev) { if (ev.key === 'Escape') { close(); document.removeEventListener('keydown', k); } });
+  document.body.append(box);
+  box.querySelector('[data-x]').focus();
+}, true);
