@@ -150,7 +150,7 @@ function renderChrome() {
   don.target = '_blank';
   don.rel = 'noopener';
   don.setAttribute('aria-label', '후원 신청하기 (새 창)');
-  don.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.1 0 3.5 1.1 4.3 2.4.8-1.3 2.2-2.4 4.3-2.4 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg><span class="df-s">후원</span><span class="df-l">바로 후원하기</span>';
+  don.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.7 4.5c2.1 0 3.5 1.1 4.3 2.4.8-1.3 2.2-2.4 4.3-2.4 3.7 0 5.8 3.8 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg><span class="df-s">후원</span><span class="df-l">꿈 바로 후원하기</span>';
   document.body.append(don);
 
   // '꿈 후원하기'(data-donate)를 누르면 정기후원 신청서(도네이션박스)를 바로 띄웁니다.
