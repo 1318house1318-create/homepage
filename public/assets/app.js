@@ -498,7 +498,9 @@ async function renderPopup() {
       ${items.map((p, i) => ytId(p.video) ? `
       <div class="popup-body popup-video"${i ? ' hidden' : ''} data-yt="${ytId(p.video)}">
         <div class="pv-frame"><iframe title="${esc(p.title)} 영상" ${i ? 'data-src' : 'src'}="https://www.youtube-nocookie.com/embed/${ytId(p.video)}?rel=0&playsinline=1" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
-        <a class="pv-link" href="post.html?id=${encodeURIComponent(p.id)}">${esc(p.title)} <span>자세히 보기 →</span></a>
+        ${(p.tags || []).includes('보관')
+          ? `<a class="pv-link" href="https://www.youtube.com/watch?v=${ytId(p.video)}" target="_blank" rel="noopener">${esc(p.title)} <span>유튜브에서 보기 →</span></a>`
+          : `<a class="pv-link" href="post.html?id=${encodeURIComponent(p.id)}">${esc(p.title)} <span>자세히 보기 →</span></a>`}
       </div>` : `
       <a href="post.html?id=${encodeURIComponent(p.id)}" class="popup-body"${i ? ' hidden' : ''}>
         ${p.cover ? `<img src="${esc(popupImg(p))}" onerror="this.onerror=null;this.src='${esc(p.cover)}'" alt="${esc(p.title)} (누르면 원글로 이동)">` : `<strong>${esc(p.title)}</strong>${p.summary ? `<span>${esc(p.summary)}</span>` : ''}`}
