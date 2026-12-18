@@ -1215,3 +1215,10 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 #mission .mv-list li{margin:0;height:100%}
 #mission .mv-core{margin-top:14px}
 @media (max-width:860px){#mission .mv-list{grid-template-columns:1fr;gap:10px}}
+/* 우리가 지향하는 것 (미션·운영지향점 통합) */
+.mv-mission .mv-slogan-k{margin:0 0 6px;font-size:14px;font-weight:800;color:var(--accent)}
+.mv-mission .mv-m{display:inline-flex;align-items:center;gap:10px;margin:18px 0 0;padding:8px 18px;background:#fff;border:1px solid #D3E0F5;border-radius:999px;font-weight:800;color:#14306E;font-size:16px}
+.mv-mission .mv-m b{font-size:11px;letter-spacing:.2em;color:#3A63CF}
+.mv-core strong small{font-size:14px;font-weight:700;color:#9FCBF2;margin-left:8px}
+@media (max-width:700px){.mv-mission .mv-m{font-size:14px;padding:7px 14px;flex-wrap:wrap;justify-content:center}}
+.mv-mission .kicker{letter-spacing:.06em;font-size:13px}
