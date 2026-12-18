@@ -743,3 +743,14 @@ document.querySelectorAll('[data-stats]').forEach(async el => {
   el.classList.toggle('five', items.length === 5);
   el.innerHTML = items.map(x => `<div class="nb"><b>${x.pre ? `<small class="pre">${esc(x.pre)}</small>` : ''}${esc(x.n)}${x.u ? `<small>${esc(x.u)}</small>` : ''}</b><strong>${esc(x.t)}</strong>${x.d ? `<span>${esc(x.d)}</span>` : ''}</div>`).join('');
 });
+
+// 카카오톡 문의: PC에서는 바로 대화창(작은 창)으로, 휴대폰에서는 카카오톡 앱으로 엽니다.
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href*="pf.kakao.com"]');
+  if (!a || matchMedia('(max-width: 900px)').matches) return;
+  e.preventDefault();
+  const url = /\/chat$/.test(a.href) ? a.href : a.href.replace(/\/?$/, '/chat');
+  const w = 420, h = 680;
+  const kakaoChatWin = window.open(url, 'kakao', `width=${w},height=${h},left=${Math.round(screen.availWidth - w - 40)},top=${Math.round((screen.availHeight - h) / 2)},scrollbars=yes,resizable=yes`);
+  if (!kakaoChatWin) location.href = url;
+});
