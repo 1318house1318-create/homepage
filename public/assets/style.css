@@ -1139,3 +1139,15 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
   .st-buy{margin-top:10px}
   .st-buy a{padding:6px 11px;font-size:13px}
 }
+
+/* 펼쳐보기 */
+.clamp{max-height:calc(var(--lines,3) * 1.8em);overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+.st-why-box.clamp{max-height:calc(var(--lines,3) * 1.8em + 36px)}
+.clamp-btn{display:inline-block;margin-top:8px;background:none;border:0;padding:4px 0;font:inherit;font-size:14px;font-weight:700;color:var(--accent);cursor:pointer}
+.st-rec-more{margin-top:12px}
+.st-rec-more>summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--accent);list-style:none}
+.st-rec-more>summary::-webkit-details-marker{display:none}
+.st-rec-more>summary::after{content:' +'}
+.st-rec-more[open]>summary::after{content:' −'}
+@media (max-width:700px){.st-book .st-rec-more .st-rec{display:grid;grid-template-columns:1fr}}
+@media (max-width:700px){.st-book p:not(.st-meta){display:none}.st-book .st-rec-more p{display:block}}

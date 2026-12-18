@@ -722,3 +722,14 @@ document.querySelectorAll('[data-schedule]').forEach(renderSchedule);
 
 // 넓은 화면(PC)에서는 임원 현황을 펼쳐 두고, 휴대폰에서는 접어 둡니다.
 document.querySelectorAll('details[data-open-wide]').forEach(d => { if (matchMedia('(min-width: 901px)').matches) d.open = true; });
+
+// 긴 글은 몇 줄만 보이고 '펼쳐보기'로 엽니다 (data-clamp="줄 수")
+document.querySelectorAll('[data-clamp]').forEach(el => {
+  el.style.setProperty('--lines', el.dataset.clamp);
+  el.classList.add('clamp');
+  if (el.scrollHeight <= el.clientHeight + 4) { el.classList.remove('clamp'); return; }
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'clamp-btn'; b.textContent = '펼쳐보기 +';
+  b.addEventListener('click', () => { const open = el.classList.toggle('clamp'); b.textContent = open ? '펼쳐보기 +' : '접기 −'; });
+  el.after(b);
+});
