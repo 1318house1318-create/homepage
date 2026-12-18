@@ -1031,3 +1031,13 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 .st-feature strong{margin:2px 0 8px;font-size:19px}
 .st-feature blockquote{margin:0;line-height:1.75;font-size:15.5px}
 @media (max-width:560px){.st-feature{padding:16px 18px}}
+
+/* 숫자로 보는 1318 */
+#numbers{padding-top:30px;padding-bottom:30px}
+.nb-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.nb{background:rgba(255,255,255,.07);border-radius:16px;padding:18px 20px}
+.nb b{display:block;font-size:34px;font-weight:900;letter-spacing:-.02em;color:#FFB48F;line-height:1.1}
+.nb b small{font-size:16px;margin-left:2px;font-weight:800}
+.nb strong{display:block;margin-top:8px;font-size:15.5px;color:#fff}
+.nb span{display:block;margin-top:2px;font-size:13px;color:#D6CFC6}
+@media (max-width:900px){.nb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nb b{font-size:28px}.nb{padding:14px 16px}}
