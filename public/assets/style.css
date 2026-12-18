@@ -986,3 +986,16 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 .era-range{display:flex;align-items:center;gap:10px}
 .era-tog{flex:0 0 26px;width:26px;height:26px}
 @media (max-width:700px){.era summary{grid-template-columns:minmax(0,1fr)}}
+
+/* 책 카드: 실제 표지 · 추천사 · 구매 링크 */
+.st-book{align-items:start}
+.st-book-img{width:100%;height:auto;border-radius:8px;box-shadow:0 10px 24px rgba(0,0,0,.12);display:block}
+.st-rec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 4px}
+.st-rec blockquote{margin:0;background:#fff;border-radius:14px;padding:16px 18px;font-size:14.5px;line-height:1.7}
+.st-rec cite{display:block;margin-top:8px;font-style:normal;font-size:12.5px;color:var(--muted)}
+.st-buy{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px}
+.st-buy span{font-size:13px;font-weight:800;color:var(--muted);margin-right:4px}
+.st-buy a{font-size:14px;font-weight:700;padding:7px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.st-buy a:hover{border-color:var(--accent);color:var(--accent)}
+@media (max-width:900px){.st-rec{grid-template-columns:1fr}}
+@media (max-width:560px){.st-book{grid-template-columns:1fr}.st-book-img{max-width:180px}}
