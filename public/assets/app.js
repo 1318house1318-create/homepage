@@ -353,7 +353,7 @@ async function renderHistory(el) {
         <ul>${g.items.map(t => {
           const m = t.match(/^([\d.~ ]+)\s(.*)$/);
           const txt = m ? m[2] : t;
-          return `<li${big.test(txt) ? ' class="big"' : ''}>${m ? `<span class="md">${esc(m[1].trim())}</span>` : ''}<span>${esc(txt)}</span></li>`;
+          return `<li${big.test(txt) ? ' class="big"' : ''}>${m ? `<span class="md">${esc(m[1].trim())}</span>` : ''}<span>${esc(txt).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')}</span></li>`;
         }).join('')}</ul>
         ${(g.photos || []).length ? `<div class="hy-photos">${g.photos.map(p => `
           <${p.id ? 'a' : 'div'} class="hy-ph"${p.id ? ` href="post.html?id=${encodeURIComponent(p.id)}"` : ''} title="${esc(p.title)}">
