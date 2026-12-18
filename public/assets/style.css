@@ -1091,3 +1091,7 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 .don-btn{display:block;text-align:center;font-size:17px;padding:14px 18px}
 .don-acc{margin:12px 0 0;font-size:13.5px;color:#555}
 @media (max-width:800px){.don-panel{grid-template-columns:1fr;padding:20px}.don-msg strong{font-size:20px}}
+
+.don-rcpt{margin:14px 0 0;background:#FFF8EE;border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.6;color:#4a4a4a}
+.don-rcpt a,.don-more a{color:var(--accent);font-weight:700;white-space:nowrap}
+.don-more{margin:8px 0 0;font-size:13.5px}
