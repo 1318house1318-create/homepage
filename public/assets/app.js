@@ -24,6 +24,7 @@ const SITE = {
 const NAV = [
   ['about.html', '법인소개'],
   ['programs.html', '꿈지원사업'],
+  ['research.html', '연구·정책'],
   ['청소년커뮤니티공간', [['chungka.html', '청카'], ['ding2.html', '딩가동2번지'], ['ding4.html', '딩가동4번지']]],
   ['학교밖청소년 대안교육기관', [['naeil.html', '내일더하기']]],
   ['news.html', '소식'],
@@ -48,6 +49,7 @@ function renderChrome() {
   const SPACE_SUB = [['#news', '소식'], ['#council', '청소년운영위원회'], ['#clubs', '동아리'], ['#rooms', '공간 둘러보기'], ['#visit', '오시는 길']];
   const SUB = {
     'about.html': [['about.html', '법인소개'], ['history.html', '연혁'], ['org.html', '조직·투명경영']],
+    'research.html': [['#lab', '연구소'], ['#work', '활동 기록'], ['#library', '자료실'], ['#network', '청소년공간네트워크'], ['#ask', '강의·자문 요청']],
     'programs.html': [['#arts', '문화예술'], ['#career', '진로·학업멘토링'], ['#camp', '캠프·체험'], ['#self', '자치·참여'], ['#festival', '상상날개를 펴다']],
     'chungka.html': SPACE_SUB, 'ding2.html': SPACE_SUB, 'ding4.html': SPACE_SUB,
     'naeil.html': [['#aims', '지향하는 것'], ['#curriculum', '교육과정'], ['#admission', '입학 안내'], ['#news', '소식']],
