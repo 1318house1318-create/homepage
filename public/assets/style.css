@@ -1126,3 +1126,16 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
   .join4 .card::after{content:'→';font-weight:800;font-size:16px;opacity:.8}
 }
 .subnav-pages a{font-size:15px;padding:7px 16px}
+/* 휴대폰에서 법인소개 더 짧게 */
+@media (max-width:700px){
+  .mv-venn{display:none}
+  .aims.four{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:8px}
+  .aims.four .aim{padding:14px 12px;gap:4px}
+  .aims.four .aim p{font-size:13px;line-height:1.55}
+  .st-book{grid-template-columns:84px minmax(0,1fr) !important;gap:14px;padding:16px}
+  .st-book-img{max-width:84px}
+  .st-book h3{font-size:16px}
+  .st-book .st-rec{display:none}
+  .st-buy{margin-top:10px}
+  .st-buy a{padding:6px 11px;font-size:13px}
+}
