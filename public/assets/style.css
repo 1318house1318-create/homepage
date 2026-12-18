@@ -1000,8 +1000,11 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 @media (max-width:900px){.st-rec{grid-template-columns:1fr}}
 @media (max-width:560px){.st-book{grid-template-columns:1fr}.st-book-img{max-width:180px}}
 
-/* 메인: 2005년부터 외쳐 온 말 */
-.bl-since{display:flex;gap:14px;align-items:center;margin:20px auto 0;max-width:760px;background:#fff;border:1.5px solid var(--accent);border-radius:16px;padding:14px 20px;text-align:left;font-size:15.5px;line-height:1.65}
-.bl-since b{flex:0 0 auto;font-size:20px;font-weight:900;color:var(--accent)}
-.bl-since em{font-style:normal;font-weight:800;background:linear-gradient(transparent 60%,#FFE3A8 60%)}
-@media (max-width:560px){.bl-since{flex-direction:column;align-items:flex-start;gap:4px;font-size:14.5px}}
+/* 메인: 슬로건과 세 가지 믿음을 한 줄로 */
+.bl-row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,3fr);gap:28px;align-items:stretch}
+.bl-row .bl-head{max-width:none;display:flex;flex-direction:column;justify-content:center}
+.bl-row .bl-head h2{font-size:clamp(24px,2.3vw,32px)}
+.bl-row .bl-head p{font-size:15px;line-height:1.7}
+.bl-row .bl-grid{margin-top:0}
+@media (max-width:1100px){.bl-row{grid-template-columns:1fr;gap:0}.bl-row .bl-grid{margin-top:22px}.bl-row .bl-head h2{font-size:clamp(26px,4vw,34px)}}
+.bl-head .nw{white-space:nowrap}
