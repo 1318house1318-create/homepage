@@ -670,7 +670,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 /* ---------- 일정: 달력 + 다가오는 일정 (노션 '일정' 데이터베이스) ---------- */
-const CAL_SP = { '청카': '#C2491D', '딩가동2번지': '#2E8B57', '딩가동4번지': '#1F9BB0', '내일더하기': '#7A5BD6', '법인': '#3E6FD8' };
+const CAL_SP = { '청카': '#C2491D', '딩가동2번지': '#2E8B57', '딩가동4번지': '#1F9BB0', '내일더하기': '#7A5BD6', '법인': '#3E6FD8', '공동활동': '#D9A400', '삼성배움터': '#D4508A' };
 const CAL_W = ['일', '월', '화', '수', '목', '금', '토'];
 const kstToday = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
 const ymd = (y, m, d) => `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
