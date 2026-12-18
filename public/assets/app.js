@@ -366,9 +366,8 @@ async function renderHistory(el) {
     if (!ys.length) return '';
     return `<details class="era"${n === ERAS.length - 1 ? ' open' : ''}>
       <summary>
-        <span class="era-range">${e.range}</span>
+        <span class="era-range">${e.range}<span class="era-tog" aria-hidden="true"></span></span>
         <span class="era-main"><span class="era-type">${e.type}</span><strong>${e.title}</strong><span class="era-desc">${e.desc}</span></span>
-        <span class="era-tog" aria-hidden="true"></span>
       </summary>
       <ol class="hy-line">${ys.map(year).join('')}</ol>
     </details>`;

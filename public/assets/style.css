@@ -980,3 +980,9 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 .era[open] summary{border-bottom:1px solid var(--line)}
 .era .hy-line{padding:0;margin:18px 24px 6px}
 @media (max-width:700px){.era summary{grid-template-columns:minmax(0,1fr) 28px;padding:16px 18px;gap:10px}.era-range{grid-column:1/-1;font-size:17px}.era-main{grid-column:1}.era .hy-line{padding:0;margin:14px 16px 4px}}
+
+/* 펼치기 버튼을 연도 바로 옆에 */
+.era summary{grid-template-columns:190px minmax(0,1fr)}
+.era-range{display:flex;align-items:center;gap:10px}
+.era-tog{flex:0 0 26px;width:26px;height:26px}
+@media (max-width:700px){.era summary{grid-template-columns:minmax(0,1fr)}}
