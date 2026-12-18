@@ -1222,3 +1222,10 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 .mv-core strong small{font-size:14px;font-weight:700;color:#9FCBF2;margin-left:8px}
 @media (max-width:700px){.mv-mission .mv-m{font-size:14px;padding:7px 14px;flex-wrap:wrap;justify-content:center}}
 .mv-mission .kicker{letter-spacing:.06em;font-size:13px}
+.mv-aims{list-style:none;padding:0;margin:20px auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:1000px;text-align:left}
+.mv-aims li{background:rgba(255,255,255,.75);border:1px solid #D3E0F5;border-radius:14px;padding:12px 14px}
+.mv-aims b{display:block;font-size:15px;color:#14306E}
+.mv-aims span{display:block;margin-top:2px;font-size:13px;color:#5A6782;line-height:1.5}
+@media (max-width:860px){.mv-aims{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mv-aims li{padding:10px 12px}.mv-aims b{font-size:14px}.mv-aims span{font-size:12.5px}}
+.mv-aims-k{margin:22px 0 0;font-size:12px;font-weight:800;letter-spacing:.08em;color:#3A63CF}
+.mv-aims-k+.mv-aims{margin-top:8px}
