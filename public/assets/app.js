@@ -376,7 +376,8 @@ async function renderHistory(el) {
   el.innerHTML = ERAS.map((e, n) => {
     const ys = data.filter(g => +g.y >= e.from && +g.y <= e.to);
     if (!ys.length) return '';
-    return `<details class="era">
+    const eraOpen = n === ERAS.length - 1 && matchMedia('(min-width: 901px)').matches && /history/.test(location.pathname);
+    return `<details class="era"${eraOpen ? ' open' : ''}>
       <summary>
         <span class="era-range">${e.range}<span class="era-tog" aria-hidden="true"></span></span>
         <span class="era-main"><span class="era-type">${e.type}</span><strong>${e.title}</strong><span class="era-desc">${e.desc}</span></span>
