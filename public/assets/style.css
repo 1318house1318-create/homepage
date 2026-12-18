@@ -1101,3 +1101,21 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 .don-intro h2 em{font-style:normal;color:var(--accent)}
 .don-intro p{margin:0;color:#555;line-height:1.7}
 .card .text small{display:block;margin-top:6px;color:var(--accent);font-size:13px}
+<<<<<<< HEAD
+=======
+
+/* 임원 현황 접기 · 휴대폰에서 운영 공간 간단히 */
+.org-more>summary{list-style:none;cursor:pointer}
+.org-more>summary::-webkit-details-marker{display:none}
+.org-more>summary::after{content:'펼치기 +';margin-left:10px;font-size:13px;font-weight:700;color:var(--accent)}
+.org-more[open]>summary::after{content:'접기 −'}
+@media (max-width:700px){
+  #spaces .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  #spaces .card{padding:14px}
+  #spaces .card .text,#spaces .card .kicker,#spaces .card .card-logo,#spaces .card .logo-card{display:none}
+  #spaces .card .title{font-size:17px}
+  #spaces .card .info{font-size:12px;line-height:1.5}
+  #spaces .card .go{font-size:13px}
+}
+@media (max-width:700px){#spaces .wrap.grid,#spaces .grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;display:grid}#spaces .card .info{display:none}#spaces .ext-links{display:flex;gap:8px;flex-wrap:wrap}#spaces .ext-links .btn{font-size:13px;padding:8px 12px}}
+>>>>>>> main
