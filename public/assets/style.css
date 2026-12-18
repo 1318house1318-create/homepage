@@ -1169,3 +1169,5 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
   .club p{font-size:13px;line-height:1.5}
 }
 @media (max-width:700px){.news-list:not(.board){display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:16px 10px}.news-list:not(.board)>*{width:auto !important;flex:none !important;min-width:0}.news-list .news-card .t{font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.news-list .news-card .thumb{aspect-ratio:4/3}.news-list .news-card .tags{font-size:12px}.news-list .news-card .d{font-size:12px}}
+.bl-qq{display:inline-block;margin:6px 0;color:var(--ink);font-weight:800}
+.bl-head p+p{margin-top:10px}
