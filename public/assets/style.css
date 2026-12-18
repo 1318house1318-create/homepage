@@ -1192,3 +1192,8 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
   .kakao-fab{bottom:80px}
 }
 @media (max-width:700px){.donate-fab .df-l{display:none}}
+/* 지향점 문구 간격 고르게 */
+.bl-head p{line-height:1.6;margin:0}
+.bl-head p+p{margin-top:6px}
+.bl-head .bl-qq{display:inline;margin:0}
+.bl-head h2{margin-bottom:10px}
