@@ -718,3 +718,6 @@ async function renderSchedule(row) {
   }).join('');
 }
 document.querySelectorAll('[data-schedule]').forEach(renderSchedule);
+
+// 넓은 화면(PC)에서는 임원 현황을 펼쳐 두고, 휴대폰에서는 접어 둡니다.
+document.querySelectorAll('details[data-open-wide]').forEach(d => { if (matchMedia('(min-width: 901px)').matches) d.open = true; });

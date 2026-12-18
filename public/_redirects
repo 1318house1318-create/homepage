@@ -1,1 +1,3 @@
 /forum/view/:id  /post?id=cl-:id  301
+/space.html  /about.html#spaces  301
+/space  /about.html#spaces  301
