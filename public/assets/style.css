@@ -761,3 +761,10 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 .pv-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .pv-link{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 18px 0;font-weight:700;color:var(--ink);text-decoration:none;line-height:1.4}
 .pv-link span{flex:none;font-size:.9rem;color:var(--accent)}
+/* 팝업 영상 크기: 일반 영상 640px(16:9), 쇼츠는 세로(9:16) */
+.popup.has-video{max-width:640px}
+.pv-frame.short{aspect-ratio:9/16;height:min(64vh,600px);width:auto;max-width:100%;margin:0 auto;background:#000}
+.popup-video:has(.short){background:#111}
+.popup-video:has(.short) .pv-link{color:#fff}
+/* 다가오는 일정: PC에서 달력 높이만큼 3줄(9개) */
+@media (min-width:1101px){.up2 li:nth-child(n+7){display:flex}.up2 li:nth-child(n+10){display:none}}

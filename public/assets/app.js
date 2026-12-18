@@ -481,6 +481,8 @@ function ytId(u) {
   const m = String(u || '').match(/(?:youtu\.be\/|v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/);
   return m ? m[1] : '';
 }
+// 쇼츠(세로 영상)인지: 주소에 /shorts/ 가 있으면 세로로 보여 줍니다
+const isShort = u => /\/shorts\//.test(String(u || ''));
 function popupImg(p) {
   const src = /^https:\/\/prod-files|amazonaws/.test(p.cover) ? location.origin + '/api/cover/' + p.id : new URL(p.cover, location.href).href;
   return 'https://wsrv.nl/?url=' + encodeURIComponent(src) + '&w=900&output=webp&q=85';
@@ -494,10 +496,10 @@ async function renderPopup() {
   const box = document.createElement('div');
   box.className = 'popup-bg';
   box.innerHTML = `
-    <div class="popup${items.some(p => ytId(p.video)) ? ' has-video' : ''}" role="dialog" aria-modal="true" aria-label="알림">
+    <div class="popup${items.some(p => ytId(p.video) && !isShort(p.video)) ? ' has-video' : ''}" role="dialog" aria-modal="true" aria-label="알림">
       ${items.map((p, i) => ytId(p.video) ? `
       <div class="popup-body popup-video"${i ? ' hidden' : ''} data-yt="${ytId(p.video)}">
-        <div class="pv-frame"><iframe title="${esc(p.title)} 영상" ${i ? 'data-src' : 'src'}="https://www.youtube-nocookie.com/embed/${ytId(p.video)}?rel=0&playsinline=1" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+        <div class="pv-frame${isShort(p.video) ? ' short' : ''}"><iframe title="${esc(p.title)} 영상" ${i ? 'data-src' : 'src'}="https://www.youtube-nocookie.com/embed/${ytId(p.video)}?rel=0&playsinline=1&autoplay=1&mute=1" allow="autoplay; accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
         ${(p.tags || []).includes('보관')
           ? `<a class="pv-link" href="https://www.youtube.com/watch?v=${ytId(p.video)}" target="_blank" rel="noopener">${esc(p.title)} <span>유튜브에서 보기 →</span></a>`
           : `<a class="pv-link" href="post.html?id=${encodeURIComponent(p.id)}">${esc(p.title)} <span>자세히 보기 →</span></a>`}
