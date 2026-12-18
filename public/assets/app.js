@@ -336,12 +336,17 @@ async function renderSpaceNews(el) {
 }
 
 /* ---------- 연혁 ---------- */
+// 연혁을 세 시기로 묶어 접고 펼칩니다(오래된 시기부터). 최근 시기만 처음에 펼쳐 둡니다.
+const ERAS = [
+  { from: 2005, to: 2012, range: '2005 ~ 2012', type: '임의단체', title: '씨앗을 심다', desc: '소년원 봉사와 동네 교회의 토요음악교실에서 청소년들과의 첫 만남이 시작되었습니다.' },
+  { from: 2013, to: 2020, range: '2013 ~ 2020', type: '비영리 민간단체', title: '뿌리를 내리다', desc: '가방공장이던 묵동 지하를 청소년들과 칠해 공간을 열고, 위기 때마다 이웃과 함께 공간을 지켜 냈습니다.' },
+  { from: 2021, to: 9999, range: '2021 ~ 현재', type: '비영리 사단법인', title: '나무가 되어', desc: '사단법인으로 거듭나 청카·딩가동·내일더하기를 운영하며 지역의 청소년 언덕이 되어 갑니다.' }
+];
 async function renderHistory(el) {
   const data = await getJSON('data/history.json', null) || [];
   // 설립·개소·수상·위탁 같은 큰 사건은 굵게 표시합니다.
   const big = /설립|비영리|등록|시작|발족|지정|공간상|수상|표창|우수상|S등급|이전|공익법인|1위/;
-  const jump = `<nav class="hy-jump" aria-label="연도 바로가기">${data.map(g => `<a href="#hy-${esc(g.y)}">${esc(g.y)}</a>`).join('')}</nav>`;
-  el.innerHTML = jump + `<ol class="hy-line">${data.map(g => `
+  const year = g => `
     <li class="hy" id="hy-${esc(g.y)}">
       <h3>${esc(g.y)}</h3>
       <div class="hy-body">
@@ -355,8 +360,23 @@ async function renderHistory(el) {
             <img src="${esc(p.src)}" alt="" loading="lazy"><span>${esc(p.title)}</span>
           </${p.id ? 'a' : 'div'}>`).join('')}</div>` : ''}
       </div>
-    </li>`).join('')}</ol>`;
-  if (location.hash.startsWith('#hy-')) document.querySelector(location.hash)?.scrollIntoView();
+    </li>`;
+  el.innerHTML = ERAS.map((e, n) => {
+    const ys = data.filter(g => +g.y >= e.from && +g.y <= e.to);
+    if (!ys.length) return '';
+    return `<details class="era"${n === ERAS.length - 1 ? ' open' : ''}>
+      <summary>
+        <span class="era-range">${e.range}</span>
+        <span class="era-main"><span class="era-type">${e.type}</span><strong>${e.title}</strong><span class="era-desc">${e.desc}</span></span>
+        <span class="era-tog" aria-hidden="true"></span>
+      </summary>
+      <ol class="hy-line">${ys.map(year).join('')}</ol>
+    </details>`;
+  }).join('');
+  if (location.hash.startsWith('#hy-')) {
+    const t = document.querySelector(location.hash);
+    if (t) { t.closest('details').open = true; t.scrollIntoView(); }
+  }
 }
 
 /* ---------- 유튜브 ---------- */
