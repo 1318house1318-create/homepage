@@ -1289,3 +1289,29 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 .sp-use li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;font-size:14px;color:#555;line-height:1.55}
 .sp-use b{display:block;font-size:16px;color:var(--ink);margin-bottom:4px}
 @media (max-width:900px){.sp-use ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 연구·정책 역할 배지 */
+.rs-roles{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.rs-role{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px 3px 3px;background:#F1F3F8;color:#333}
+.rs-role em{font-style:normal;font-size:12px;color:#fff;border-radius:999px;padding:2px 8px}
+.rs-role.host em{background:#14306E}.rs-role.lab em{background:#2C807A}.rs-role.me em{background:var(--accent)}
+.rs-legend{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.rs-did{margin-top:14px;font-size:14px;background:#EAF5F3;border-radius:10px;padding:10px 14px;color:#1f5e59}
+.rs-did b{margin-right:8px}
+/* 자원봉사 */
+.vo-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.vo-fields>div{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px}
+.vo-fields strong{font-size:17px;display:block}
+.vo-fields span{font-size:12px;font-weight:700;color:var(--accent)}
+.vo-fields p{margin:6px 0 0;font-size:14px;color:#555;line-height:1.6}
+.vo-k{font-weight:800;margin:24px 0 10px}
+.vo-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.vo-steps li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.vo-steps b{width:26px;height:26px;border-radius:50%;background:#14306E;color:#fff;display:grid;place-items:center;font-size:13px}
+.vo-steps strong{font-size:16px}
+.vo-steps span{font-size:13px;color:#666;line-height:1.5}
+.vo-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:20px}
+@media (max-width:900px){.vo-fields,.vo-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.nf-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
+.nf-links a{font-size:14px;font-weight:700;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;color:var(--ink);text-decoration:none}
