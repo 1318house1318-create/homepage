@@ -2,7 +2,7 @@
 import { notion, pageToItem, json, cached } from '../../lib/notion.js';
 
 export async function onRequestGet({ env, request }) {
-  return cached(request, 300, async () => {
+  return cached(request, 60, async () => {
     try {
       const items = [];
       let cursor;
