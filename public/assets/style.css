@@ -1075,3 +1075,4 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 .st-rec.one{grid-template-columns:1fr;max-width:720px}
 @media (max-width:900px){.st-v-grid.two{grid-template-columns:1fr}}
 .st-book .st-rec blockquote{background:var(--bg)}
+.nb b small.pre{margin:0 4px 0 0}
