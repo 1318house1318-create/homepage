@@ -1041,3 +1041,9 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 .nb strong{display:block;margin-top:8px;font-size:15.5px;color:#fff}
 .nb span{display:block;margin-top:2px;font-size:13px;color:#D6CFC6}
 @media (max-width:900px){.nb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nb b{font-size:28px}.nb{padding:14px 16px}}
+
+.nb-grid.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.nb-grid.five .nb b{font-size:30px}
+.bl-more{display:inline-block;margin-top:12px}
+.believe{padding-bottom:28px}
+@media (max-width:1000px){.nb-grid.five{grid-template-columns:repeat(2,minmax(0,1fr))}.nb-grid.five .nb:first-child{grid-column:1/-1}}
