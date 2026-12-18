@@ -843,3 +843,4 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 .o2-side .o2-pill:last-child::before{right:100%}
 @media (max-width:760px){.o2-side .o2-pill:first-child::after,.o2-side .o2-pill:last-child::before{width:10px}}
 @media (max-width:760px){.o2-pill{max-width:42vw}.o2-box{min-width:180px;padding:12px 20px}}
+.o2-tels{display:flex;flex-direction:column;align-items:flex-end;gap:4px}

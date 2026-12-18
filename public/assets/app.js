@@ -123,7 +123,7 @@ function renderChrome() {
       <div><strong>${SITE.name}</strong><br>${SITE.address}<br>${SITE.phone}<br><span class="foot-bank">후원계좌 우리은행 1005-404-141166 (예금주 사단법인 1318상상발전소) · <a href="support.html">후원 안내</a></span><br>${SITE.regno}</div>
       <div class="foot-tel"><strong>기관별 연락처</strong>
         <span>청카 <a href="tel:0262127905">02-6212-7905</a></span>
-        <span>내일더하기 <a href="tel:0262127906">02-6212-7906</a></span>
+        <span>내일더하기 <a href="tel:0262127906">02-6212-7906</a> · <a href="tel:0262127903">02-6212-7903</a></span>
         <span>딩가동2번지 <a href="tel:0222077942">02-2207-7942</a></span>
         <span>딩가동4번지 <a href="tel:0264937942">02-6493-7942</a></span>
       </div>
