@@ -844,3 +844,14 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 @media (max-width:760px){.o2-side .o2-pill:first-child::after,.o2-side .o2-pill:last-child::before{width:10px}}
 @media (max-width:760px){.o2-pill{max-width:42vw}.o2-box{min-width:180px;padding:12px 20px}}
 .o2-tels{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+/* 조직도 정리: 한쪽만 있는 줄, 여백 줄이기 */
+.o2-one > span{display:block}
+.o2-side .o2-pill:first-child::after{left:100%}
+.o2-one > span:first-child + i + .o2-pill{justify-self:start}
+.o2-one > .o2-pill:first-child{justify-self:end}
+.o2-one > span:last-child{display:block}
+.o2-side > .o2-pill:last-child::before{right:100%}
+.o2{margin-bottom:22px}
+#people{padding-bottom:36px}
+#budget{padding-top:40px}
+.o2-side{padding:0}.o2-side .o2-pill{margin:12px 0}.o2-lv{padding-top:0}.o2-lv:not(:first-child)::before{display:none}.o2-teams{padding-top:20px}.o2-teams::before{display:none}.o2-teams::after{top:0}.o2-team::before{top:-20px}
