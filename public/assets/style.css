@@ -1047,3 +1047,7 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 .bl-more{display:inline-block;margin-top:12px}
 .believe{padding-bottom:28px}
 @media (max-width:1000px){.nb-grid.five{grid-template-columns:repeat(2,minmax(0,1fr))}.nb-grid.five .nb:first-child{grid-column:1/-1}}
+
+.st-book{margin-top:14px}
+.st-voices{margin-bottom:0}
+.st-v-grid{margin-bottom:0}
