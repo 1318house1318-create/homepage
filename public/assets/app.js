@@ -734,3 +734,12 @@ document.querySelectorAll('[data-clamp]').forEach(el => {
   b.addEventListener('click', () => { const open = el.classList.toggle('clamp'); b.textContent = open ? '펼쳐보기 +' : '접기 −'; });
   el.after(b);
 });
+
+// 법인소개 '숫자로 보는 1318': 노션 '활동 실적' 표에서 숫자를 읽어 바꿉니다 (못 읽으면 페이지에 적힌 숫자 그대로).
+document.querySelectorAll('[data-stats]').forEach(async el => {
+  const data = await getJSON('/api/stats', null);
+  const items = (data && data.items) || [];
+  if (!items.length) return;
+  el.classList.toggle('five', items.length === 5);
+  el.innerHTML = items.map(x => `<div class="nb"><b>${x.pre ? `<small class="pre">${esc(x.pre)}</small>` : ''}${esc(x.n)}${x.u ? `<small>${esc(x.u)}</small>` : ''}</b><strong>${esc(x.t)}</strong>${x.d ? `<span>${esc(x.d)}</span>` : ''}</div>`).join('');
+});
