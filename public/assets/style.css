@@ -1076,3 +1076,22 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 @media (max-width:900px){.st-v-grid.two{grid-template-columns:1fr}}
 .st-book .st-rec blockquote{background:var(--bg)}
 .nb b small.pre{margin:0 4px 0 0}
+
+/* 후원 페이지: 신청 안내를 페이지 안에 상시 노출 */
+.don-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;margin-top:26px;background:#FFF4E6;border:1.5px solid #F4C58F;border-radius:20px;padding:26px 28px}
+.don-k{font-size:13px;font-weight:800;color:var(--accent)}
+.don-msg strong{display:block;font-size:24px;line-height:1.45;margin:6px 0 10px;letter-spacing:-.02em}
+.don-msg em{font-style:normal;color:var(--accent)}
+.don-msg p{margin:0;color:#555;line-height:1.7;font-size:15px}
+.don-box{background:#fff;border-radius:16px;padding:20px 22px}
+.don-steps{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px}
+.don-steps li{display:grid;grid-template-columns:28px 1fr;column-gap:10px;font-weight:700;font-size:15.5px}
+.don-steps b{grid-row:span 2;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.don-steps span{font-weight:400;font-size:13px;color:var(--muted)}
+.don-btn{display:block;text-align:center;font-size:17px;padding:14px 18px}
+.don-acc{margin:12px 0 0;font-size:13.5px;color:#555}
+@media (max-width:800px){.don-panel{grid-template-columns:1fr;padding:20px}.don-msg strong{font-size:20px}}
+
+.don-rcpt{margin:14px 0 0;background:#FFF8EE;border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.6;color:#4a4a4a}
+.don-rcpt a,.don-more a{color:var(--accent);font-weight:700;white-space:nowrap}
+.don-more{margin:8px 0 0;font-size:13.5px}
