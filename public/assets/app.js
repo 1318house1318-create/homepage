@@ -71,7 +71,7 @@ function renderChrome() {
         ${NAV.map(([h, t]) => Array.isArray(t)
           ? `<span class="nav-g${t.length > 1 ? ' multi' : ''}"><small>${t.length ? h : ''}</small><span class="nav-gl">${t.map(([a, b]) => navLink(a, b)).join('')}</span></span>`
           : navLink(h, t)).join('')}
-        <a class="btn btn-accent" href="${SITE.donateRegular}" data-donate target="_blank" rel="noopener">꿈 후원하기</a>
+        <a class="btn btn-accent" href="support.html">꿈 후원하기</a>
       </nav>
     </div>`;
   document.body.prepend(header);
@@ -336,7 +336,7 @@ async function renderSpaceNews(el) {
 }
 
 /* ---------- 연혁 ---------- */
-// 연혁을 세 시기로 묶어 접고 펼칩니다(오래된 시기부터). 최근 시기만 처음에 펼쳐 둡니다.
+// 연혁을 세 시기로 묶어 접고 펼칩니다(오래된 시기부터). 처음에는 모두 접어 둡니다.
 const ERAS = [
   { from: 2005, to: 2012, range: '2005 ~ 2012', type: '임의단체', title: '첫 소절을 부르다', desc: '쉼터, 지역아동센터, 소년원 그리고 지역사회에서 토요음악교실을 통해 청소년들과 함께한 시작!' },
   { from: 2013, to: 2020, range: '2013 ~ 2020', type: '비영리 민간단체', title: '화음을 쌓다', desc: '가방공장이던 묵동 지하를 청소년들과 함께 꾸며 만들고, 지역사회 이웃과 목소리를 모아 지켜 온 공간!' },
@@ -364,7 +364,7 @@ async function renderHistory(el) {
   el.innerHTML = ERAS.map((e, n) => {
     const ys = data.filter(g => +g.y >= e.from && +g.y <= e.to);
     if (!ys.length) return '';
-    return `<details class="era"${n === ERAS.length - 1 ? ' open' : ''}>
+    return `<details class="era">
       <summary>
         <span class="era-range">${e.range}<span class="era-tog" aria-hidden="true"></span></span>
         <span class="era-main"><span class="era-type">${e.type}</span><strong>${e.title}</strong><span class="era-desc">${e.desc}</span></span>
