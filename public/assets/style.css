@@ -1116,3 +1116,12 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
   #spaces .card .go{font-size:13px}
 }
 @media (max-width:700px){#spaces .wrap.grid,#spaces .grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;display:grid}#spaces .card .info{display:none}#spaces .ext-links{display:flex;gap:8px;flex-wrap:wrap}#spaces .ext-links .btn{font-size:13px;padding:8px 12px}}
+/* 휴대폰: 참여하기 칸을 한 줄씩 작게 (카카오톡은 오른쪽 떠 있는 버튼으로 대신) */
+@media (max-width:700px){
+  .join4{grid-template-columns:1fr !important;gap:8px}
+  .join4 #kakao-link{display:none}
+  .join4 .card{flex-direction:row;align-items:center;justify-content:space-between;padding:13px 16px;min-height:0}
+  .join4 .card .text{display:none}
+  .join4 .card .title{font-size:16px;margin:0}
+  .join4 .card::after{content:'→';font-weight:800;font-size:16px;opacity:.8}
+}
