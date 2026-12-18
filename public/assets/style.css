@@ -1026,3 +1026,8 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 #ci .head-row,#principles .head-row,#story .head-row,#spaces .head-row,#history .head-row,#people .head-row,#budget .head-row{margin-bottom:14px}
 .st-voices{margin-top:28px}.st-book{margin-top:28px}
 @media (max-width:700px){#ci,#mission,#principles,#story,#spaces,#history,#people,#budget,#map{padding-top:16px;padding-bottom:16px}}
+
+.st-feature{padding:18px 24px;margin-bottom:12px}
+.st-feature strong{margin:2px 0 8px;font-size:19px}
+.st-feature blockquote{margin:0;line-height:1.75;font-size:15.5px}
+@media (max-width:560px){.st-feature{padding:16px 18px}}
