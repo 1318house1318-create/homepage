@@ -1065,3 +1065,8 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 }
 @media (max-width:900px){.st-time li::before{left:2px}}
 @media (max-width:900px){.st-time{padding-top:0;background-position:0 7px}.st-time li{padding-top:26px}.st-time li::before{top:2px}}
+
+.st-why-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px}
+.st-why-box p{margin:0}
+.st-why-box p+p{margin-top:8px}
+@media (max-width:560px){.st-why-box{padding:16px 18px}}
