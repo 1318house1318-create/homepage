@@ -754,6 +754,66 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 .up2 li{max-width:100%}
 @media (min-width:1101px){.up2 li:nth-child(n+7){display:none}}
 @media (min-width:701px) and (max-width:1100px){.up2 li:nth-child(n+5){display:none}}
+/* 우리가 믿는 것 (메인) */
+.believe{background:#fff;border-bottom:1px solid var(--line);padding:64px 0 56px}
+.bl-head{max-width:760px}
+.bl-head .kicker{color:var(--accent);font-weight:800;font-size:14px}
+.bl-head h2{font-size:clamp(28px,3.6vw,42px);line-height:1.3;margin:8px 0 14px;letter-spacing:-.02em}
+.bl-head p{color:var(--muted);font-size:17px;line-height:1.75;margin:0}
+.bl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.bl-card{background:var(--bg);border-radius:18px;padding:24px 22px}
+.bl-n{display:block;font-size:13px;font-weight:800;color:var(--accent);letter-spacing:.08em;margin-bottom:10px}
+.bl-card strong{display:block;font-size:19px;line-height:1.4;margin-bottom:8px}
+.bl-card p{margin:0;color:#4a4a4a;line-height:1.7;font-size:15px}
+.bl-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:28px 0 18px;border-top:1px solid var(--line);padding-top:22px}
+.bl-facts b{display:block;font-size:26px;font-weight:900;letter-spacing:-.02em}
+.bl-facts b small{font-size:15px;font-weight:700;margin-left:2px}
+.bl-facts span{font-size:13.5px;color:var(--muted)}
+@media (max-width:900px){.bl-grid{grid-template-columns:1fr}.bl-facts{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}.believe{padding:44px 0 40px}}
+/* 우리 이야기 (법인소개) */
+.st-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:start}
+.st-why .kicker,.st-book .kicker{color:var(--accent);font-weight:800;font-size:14px}
+.st-q{font-size:22px;font-weight:800;line-height:1.5;margin:10px 0 14px}
+.st-why p{line-height:1.8;color:#3d3d3d}
+.st-time{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.st-time li{position:relative;padding:0 0 20px 22px}
+.st-time li::before{content:'';position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.st-time b{font-size:17px}
+.st-time p{margin:4px 0 0;color:#4a4a4a;line-height:1.7;font-size:15px}
+.st-voices{margin-top:44px}
+.st-voices h3{font-size:22px;margin:0 0 16px}
+.st-v-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.st-v{margin:0;background:var(--bg);border-radius:18px;padding:22px;display:flex;flex-direction:column;justify-content:space-between}
+.st-v blockquote{margin:0 0 14px;line-height:1.75;font-size:15.5px}
+.st-v figcaption{font-size:13px;color:var(--muted)}
+.st-book{display:grid;grid-template-columns:180px minmax(0,1fr);gap:28px;align-items:center;margin-top:44px;background:var(--paper);border-radius:20px;padding:26px}
+.st-book-cover{aspect-ratio:3/4;border-radius:10px;background:#F6E7C9;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;font-size:13px;line-height:1.5;color:#5b4520;box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.st-book-cover b{font-size:16px}
+.st-book h3{margin:6px 0 6px;font-size:20px;line-height:1.45}
+.st-meta{font-size:14px;color:var(--muted)}
+@media (max-width:900px){.st-grid,.st-v-grid{grid-template-columns:1fr}.st-book{grid-template-columns:110px minmax(0,1fr);gap:18px;padding:20px}}
+.st-v{background:#fff;border:1px solid var(--line)}
+@media (max-width:700px){.bl-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:24px -24px 0;padding:0 24px 6px;scroll-padding-left:24px}.bl-card{flex:0 0 82%;scroll-snap-align:start}}
+/* 글이 많은 칸은 폭을 좁혀 읽기 편하게 */
+#believe .wrap,#story .wrap{max-width:1000px}
+.bl-head p{max-width:620px}
+.st-why p,.st-time p{max-width:34em}
+.st-v blockquote{font-size:15px}
+/* 위아래 여백 줄이기 */
+.believe{padding:40px 0 34px}
+.bl-head h2{margin:6px 0 10px}
+.bl-grid{margin-top:22px}
+.bl-card{padding:20px 20px}
+.bl-facts{margin:20px 0 12px;padding-top:16px}
+#story{padding-top:48px;padding-bottom:48px}
+#story .head-row{margin-bottom:20px}
+.st-q{margin:6px 0 10px}
+.st-time li{padding-bottom:14px}
+.st-voices{margin-top:30px}
+.st-voices h3{margin-bottom:12px}
+.st-book{margin-top:30px;padding:20px}
+@media (max-width:900px){.believe{padding:32px 0 28px}}
+#believe .wrap,#story .wrap{max-width:var(--wrap)}
 /* 팝업 영상 */
 .popup.has-video{max-width:720px}
 .popup-video{padding:0 0 12px}
@@ -903,7 +963,6 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
   .o3-teams::after,.o3-team::before{display:none}
 }
 .o3-hq{background:#0B86B6}
-
 /* 연혁 시기별 접기 */
 .era{background:#fff;border:1px solid var(--line);border-radius:18px;margin-bottom:12px;overflow:hidden}
 .era summary{list-style:none;display:grid;grid-template-columns:150px minmax(0,1fr) 28px;gap:18px;align-items:center;padding:20px 24px;cursor:pointer}
@@ -927,3 +986,93 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 .era-range{display:flex;align-items:center;gap:10px}
 .era-tog{flex:0 0 26px;width:26px;height:26px}
 @media (max-width:700px){.era summary{grid-template-columns:minmax(0,1fr)}}
+
+/* 책 카드: 실제 표지 · 추천사 · 구매 링크 */
+.st-book{align-items:start}
+.st-book-img{width:100%;height:auto;border-radius:8px;box-shadow:0 10px 24px rgba(0,0,0,.12);display:block}
+.st-rec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 4px}
+.st-rec blockquote{margin:0;background:#fff;border-radius:14px;padding:16px 18px;font-size:14.5px;line-height:1.7}
+.st-rec cite{display:block;margin-top:8px;font-style:normal;font-size:12.5px;color:var(--muted)}
+.st-buy{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px}
+.st-buy span{font-size:13px;font-weight:800;color:var(--muted);margin-right:4px}
+.st-buy a{font-size:14px;font-weight:700;padding:7px 14px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink);text-decoration:none}
+.st-buy a:hover{border-color:var(--accent);color:var(--accent)}
+@media (max-width:900px){.st-rec{grid-template-columns:1fr}}
+@media (max-width:560px){.st-book{grid-template-columns:1fr}.st-book-img{max-width:180px}}
+
+/* 메인: 슬로건과 세 가지 믿음을 한 줄로 */
+.bl-row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,3fr);gap:28px;align-items:stretch}
+.bl-row .bl-head{max-width:none;display:flex;flex-direction:column;justify-content:center}
+.bl-row .bl-head h2{font-size:clamp(24px,2.3vw,32px)}
+.bl-row .bl-head p{font-size:15px;line-height:1.7}
+.bl-row .bl-grid{margin-top:0}
+@media (max-width:1100px){.bl-row{grid-template-columns:1fr;gap:0}.bl-row .bl-grid{margin-top:22px}.bl-row .bl-head h2{font-size:clamp(26px,4vw,34px)}}
+.bl-head .nw{white-space:nowrap}
+
+/* 한 사람의 이야기: 대표 이야기 */
+.st-feature{margin:0 0 16px;background:var(--paper);border-left:5px solid var(--accent);border-radius:18px;padding:26px 28px}
+.st-feature .kicker{color:var(--accent);font-weight:800;font-size:13px}
+.st-feature strong{display:block;font-size:21px;margin:4px 0 12px}
+.st-feature blockquote{margin:0 0 12px;line-height:1.85;font-size:16px}
+.st-feature figcaption{font-size:13px;color:var(--muted)}
+@media (max-width:560px){.st-feature{padding:20px}.st-feature blockquote{font-size:15px}}
+
+/* 간격 줄이기 · 책 발췌 */
+.believe{padding-bottom:22px}
+.bl-card{display:flex;flex-direction:column}
+.bl-q{display:block;margin-top:auto;padding-top:14px;font-style:normal;font-size:14px;font-weight:700;color:var(--accent);line-height:1.6}
+.bl-q span{font-weight:500;color:var(--muted);font-size:12.5px;white-space:nowrap}
+#ci,#mission,#principles,#story,#spaces,#history,#people,#budget,#map{padding-top:20px;padding-bottom:20px}
+#ci .head-row,#principles .head-row,#story .head-row,#spaces .head-row,#history .head-row,#people .head-row,#budget .head-row{margin-bottom:14px}
+.st-voices{margin-top:28px}.st-book{margin-top:28px}
+@media (max-width:700px){#ci,#mission,#principles,#story,#spaces,#history,#people,#budget,#map{padding-top:16px;padding-bottom:16px}}
+
+.st-feature{padding:18px 24px;margin-bottom:12px}
+.st-feature strong{margin:2px 0 8px;font-size:19px}
+.st-feature blockquote{margin:0;line-height:1.75;font-size:15.5px}
+@media (max-width:560px){.st-feature{padding:16px 18px}}
+
+/* 숫자로 보는 1318 */
+#numbers{padding-top:30px;padding-bottom:30px}
+.nb-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.nb{background:rgba(255,255,255,.07);border-radius:16px;padding:18px 20px}
+.nb b{display:block;font-size:34px;font-weight:900;letter-spacing:-.02em;color:#FFB48F;line-height:1.1}
+.nb b small{font-size:16px;margin-left:2px;font-weight:800}
+.nb strong{display:block;margin-top:8px;font-size:15.5px;color:#fff}
+.nb span{display:block;margin-top:2px;font-size:13px;color:#D6CFC6}
+@media (max-width:900px){.nb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nb b{font-size:28px}.nb{padding:14px 16px}}
+
+.nb-grid.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.nb-grid.five .nb b{font-size:30px}
+.bl-more{display:inline-block;margin-top:12px}
+.believe{padding-bottom:28px}
+@media (max-width:1000px){.nb-grid.five{grid-template-columns:repeat(2,minmax(0,1fr))}.nb-grid.five .nb:first-child{grid-column:1/-1}}
+
+.st-book{margin-top:14px}
+.st-voices{margin-bottom:0}
+.st-v-grid{margin-bottom:0}
+/* 스토리: 글은 가로로 넓게, 연도는 가로 흐름으로 */
+.st-grid{grid-template-columns:1fr;gap:22px}
+.st-why p{max-width:none}
+.st-time{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;border-left:0;border-top:2px solid var(--line);padding-top:0}
+.st-time li{padding:20px 0 0;}
+.st-time li::before{left:0;top:-7px}
+.st-time p{max-width:none;font-size:14.5px}
+.st-voices{margin-top:22px}
+@media (max-width:900px){
+  .st-time{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0;padding:0 0 6px;border-top:0;background:linear-gradient(var(--line),var(--line)) 0 0/100% 2px no-repeat}
+  .st-time li{flex:0 0 72%;scroll-snap-align:start}
+}
+@media (max-width:900px){.st-time li::before{left:2px}}
+@media (max-width:900px){.st-time{padding-top:0;background-position:0 7px}.st-time li{padding-top:26px}.st-time li::before{top:2px}}
+
+.st-why-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px}
+.st-why-box p{margin:0}
+.st-why-box p+p{margin-top:8px}
+@media (max-width:560px){.st-why-box{padding:16px 18px}}
+
+.st-v-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.st-rec.one{grid-template-columns:1fr;max-width:720px}
+@media (max-width:900px){.st-v-grid.two{grid-template-columns:1fr}}
+.st-book .st-rec blockquote{background:var(--bg)}
+.nb b small.pre{margin:0 4px 0 0}
