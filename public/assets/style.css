@@ -1197,3 +1197,10 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 .bl-head p+p{margin-top:6px}
 .bl-head .bl-qq{display:inline;margin:0}
 .bl-head h2{margin-bottom:10px}
+/* 메인 칸 사이 간격 줄이기 */
+.believe{padding-top:30px !important;padding-bottom:18px !important}
+#news{padding-top:14px !important;padding-bottom:18px}
+.cal-row{margin-top:26px}
+#video{padding-top:22px;padding-bottom:22px}
+#join{padding-top:18px;padding-bottom:22px}
+@media (max-width:700px){.believe{padding-top:22px !important;padding-bottom:12px !important}#news{padding-top:10px !important;padding-bottom:12px}.cal-row{margin-top:18px}#video{padding-top:16px;padding-bottom:16px}#join{padding-top:14px;padding-bottom:18px}}
