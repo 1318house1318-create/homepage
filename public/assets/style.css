@@ -1016,3 +1016,13 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 .st-feature blockquote{margin:0 0 12px;line-height:1.85;font-size:16px}
 .st-feature figcaption{font-size:13px;color:var(--muted)}
 @media (max-width:560px){.st-feature{padding:20px}.st-feature blockquote{font-size:15px}}
+
+/* 간격 줄이기 · 책 발췌 */
+.believe{padding-bottom:22px}
+.bl-card{display:flex;flex-direction:column}
+.bl-q{display:block;margin-top:auto;padding-top:14px;font-style:normal;font-size:14px;font-weight:700;color:var(--accent);line-height:1.6}
+.bl-q span{font-weight:500;color:var(--muted);font-size:12.5px;white-space:nowrap}
+#ci,#mission,#principles,#story,#spaces,#history,#people,#budget,#map{padding-top:20px;padding-bottom:20px}
+#ci .head-row,#principles .head-row,#story .head-row,#spaces .head-row,#history .head-row,#people .head-row,#budget .head-row{margin-bottom:14px}
+.st-voices{margin-top:28px}.st-book{margin-top:28px}
+@media (max-width:700px){#ci,#mission,#principles,#story,#spaces,#history,#people,#budget,#map{padding-top:16px;padding-bottom:16px}}
