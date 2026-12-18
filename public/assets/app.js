@@ -123,7 +123,7 @@ function renderChrome() {
       <div><strong>${SITE.name}</strong><br>${SITE.address}<br>${SITE.phone}<br><span class="foot-bank">후원계좌 우리은행 1005-404-141166 (예금주 사단법인 1318상상발전소) · <a href="support.html">후원 안내</a></span><br>${SITE.regno}</div>
       <div class="foot-tel"><strong>기관별 연락처</strong>
         <span>청카 <a href="tel:0262127905">02-6212-7905</a></span>
-        <span>내일더하기 <a href="tel:0262127906">02-6212-7906</a></span>
+        <span>내일더하기 <a href="tel:0262127906">02-6212-7906</a> · <a href="tel:0262127903">02-6212-7903</a></span>
         <span>딩가동2번지 <a href="tel:0222077942">02-2207-7942</a></span>
         <span>딩가동4번지 <a href="tel:0264937942">02-6493-7942</a></span>
       </div>
@@ -476,6 +476,13 @@ async function renderPost(el) {
 // 메인 팝업: 노션 '소식'에서 '팝업' 꼬리표를 단 글을 최근 순으로 최대 3개 띄웁니다.
 // 여러 개면 한 창 안에서 넘겨 볼 수 있고, '오늘 하루 보지 않기'를 누르면 그날은 다시 뜨지 않습니다.
 // 팝업 사진은 원본이 커서 늦게 뜨므로 줄인 사진을 씁니다 (실패하면 원본).
+// 유튜브 주소에서 영상 ID만 꺼냅니다 (watch?v=, youtu.be/, shorts/, embed/ 모두)
+function ytId(u) {
+  const m = String(u || '').match(/(?:youtu\.be\/|v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/);
+  return m ? m[1] : '';
+}
+// 쇼츠(세로 영상)인지: 주소에 /shorts/ 가 있으면 세로로 보여 줍니다
+const isShort = u => /\/shorts\//.test(String(u || ''));
 function popupImg(p) {
   const src = /^https:\/\/prod-files|amazonaws/.test(p.cover) ? location.origin + '/api/cover/' + p.id : new URL(p.cover, location.href).href;
   return 'https://wsrv.nl/?url=' + encodeURIComponent(src) + '&w=900&output=webp&q=85';
@@ -489,8 +496,14 @@ async function renderPopup() {
   const box = document.createElement('div');
   box.className = 'popup-bg';
   box.innerHTML = `
-    <div class="popup" role="dialog" aria-modal="true" aria-label="알림">
-      ${items.map((p, i) => `
+    <div class="popup${items.some(p => ytId(p.video) && !isShort(p.video)) ? ' has-video' : ''}" role="dialog" aria-modal="true" aria-label="알림">
+      ${items.map((p, i) => ytId(p.video) ? `
+      <div class="popup-body popup-video"${i ? ' hidden' : ''} data-yt="${ytId(p.video)}">
+        <div class="pv-frame${isShort(p.video) ? ' short' : ''}"><iframe title="${esc(p.title)} 영상" ${i ? 'data-src' : 'src'}="https://www.youtube-nocookie.com/embed/${ytId(p.video)}?rel=0&playsinline=1&autoplay=1&mute=1" allow="autoplay; accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+        ${(p.tags || []).includes('보관')
+          ? `<a class="pv-link" href="https://www.youtube.com/watch?v=${ytId(p.video)}" target="_blank" rel="noopener">${esc(p.title)} <span>유튜브에서 보기 →</span></a>`
+          : `<a class="pv-link" href="post.html?id=${encodeURIComponent(p.id)}">${esc(p.title)} <span>자세히 보기 →</span></a>`}
+      </div>` : `
       <a href="post.html?id=${encodeURIComponent(p.id)}" class="popup-body"${i ? ' hidden' : ''}>
         ${p.cover ? `<img src="${esc(popupImg(p))}" onerror="this.onerror=null;this.src='${esc(p.cover)}'" alt="${esc(p.title)} (누르면 원글로 이동)">` : `<strong>${esc(p.title)}</strong>${p.summary ? `<span>${esc(p.summary)}</span>` : ''}`}
       </a>`).join('')}
@@ -509,7 +522,12 @@ async function renderPopup() {
   let cur = 0;
   const show = n => {
     cur = (n + pages.length) % pages.length;
-    pages.forEach((el, i) => el.hidden = i !== cur);
+    pages.forEach((el, i) => {
+      el.hidden = i !== cur;
+      // 영상: 보이는 칸만 불러오고, 넘기면 멈추도록 다시 넣습니다
+      const f = el.querySelector('iframe');
+      if (f) { const u = f.getAttribute('src') || f.dataset.src; f.dataset.src = u; if (i === cur) f.src = u; else f.removeAttribute('src'); }
+    });
     const c = box.querySelector('.popup-count'); if (c) c.textContent = `${cur + 1} / ${pages.length}`;
   };
   const close = () => { box.remove(); document.removeEventListener('keydown', onKey); };
