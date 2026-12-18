@@ -1151,3 +1151,21 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 .st-rec-more[open]>summary::after{content:' −'}
 @media (max-width:700px){.st-book .st-rec-more .st-rec{display:grid;grid-template-columns:1fr}}
 @media (max-width:700px){.st-book p:not(.st-meta){display:none}.st-book .st-rec-more p{display:block}}
+
+/* 휴대폰: 소식 분류 버튼 한 줄로 밀기, 꿈지원사업 카드 가로로 넘기기, 청카 동아리 2칸 */
+@media (max-width:700px){
+  .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -24px 18px;padding:0 24px 4px}
+  .filters button{flex:none;min-height:36px;padding:6px 13px;font-size:14px}
+  .prog .grid5.small,.prog .prog-videos .grid4{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;scrollbar-width:none;padding-bottom:4px}
+  .prog .grid5.small>*,.prog .prog-videos .grid4>*{flex:0 0 46%;scroll-snap-align:start;min-width:0}
+  .prog .prog-videos .grid4>*{flex-basis:72%}
+  .club-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:8px}
+  .club-grid>.club:first-child{grid-column:1/-1}
+  .club{padding:14px;--club-pad:14px}
+  .club-imgs{margin:0 -14px 10px}
+  .club-imgs img:nth-child(n+2){display:none}
+  .club-imgs{grid-template-columns:1fr !important}
+  .club .club-img{display:none}
+  .club p{font-size:13px;line-height:1.5}
+}
+@media (max-width:700px){.news-list:not(.board){display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:16px 10px}.news-list:not(.board)>*{width:auto !important;flex:none !important;min-width:0}.news-list .news-card .t{font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.news-list .news-card .thumb{aspect-ratio:4/3}.news-list .news-card .tags{font-size:12px}.news-list .news-card .d{font-size:12px}}

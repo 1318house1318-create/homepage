@@ -429,10 +429,11 @@ async function renderNewsPage(el) {
     moreBtn.hidden = all.length <= shown;
     count.textContent = `${all.length}개의 글`;
   };
-  let shown = 30;
+  const STEP = matchMedia('(max-width: 700px)').matches ? 12 : 24;
+  let shown = STEP;
   const moreBtn = document.createElement('button');
   moreBtn.type = 'button'; moreBtn.className = 'btn btn-line more-btn'; moreBtn.textContent = '더 보기';
-  moreBtn.addEventListener('click', () => { shown += 30; draw(); });
+  moreBtn.addEventListener('click', () => { shown += STEP; draw(); });
   el.after(moreBtn);
   const count = document.createElement('p');
   count.className = 'muted count';
@@ -441,7 +442,7 @@ async function renderNewsPage(el) {
     const b = e.target.closest('button');
     if (!b) return;
     current = b.dataset.t;
-    shown = 30;
+    shown = STEP;
     history.replaceState(null, '', current === '전체' ? 'news.html' : `news.html?tag=${encodeURIComponent(current)}`);
     draw();
   });
