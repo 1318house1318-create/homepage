@@ -1051,3 +1051,17 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 .st-book{margin-top:14px}
 .st-voices{margin-bottom:0}
 .st-v-grid{margin-bottom:0}
+/* 스토리: 글은 가로로 넓게, 연도는 가로 흐름으로 */
+.st-grid{grid-template-columns:1fr;gap:22px}
+.st-why p{max-width:none}
+.st-time{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;border-left:0;border-top:2px solid var(--line);padding-top:0}
+.st-time li{padding:20px 0 0;}
+.st-time li::before{left:0;top:-7px}
+.st-time p{max-width:none;font-size:14.5px}
+.st-voices{margin-top:22px}
+@media (max-width:900px){
+  .st-time{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0;padding:0 0 6px;border-top:0;background:linear-gradient(var(--line),var(--line)) 0 0/100% 2px no-repeat}
+  .st-time li{flex:0 0 72%;scroll-snap-align:start}
+}
+@media (max-width:900px){.st-time li::before{left:2px}}
+@media (max-width:900px){.st-time{padding-top:0;background-position:0 7px}.st-time li{padding-top:26px}.st-time li::before{top:2px}}
