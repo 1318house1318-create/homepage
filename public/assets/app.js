@@ -47,7 +47,7 @@ function renderChrome() {
   // PC에서 메뉴에 마우스를 올리면 나오는 하위 메뉴
   const SPACE_SUB = [['#news', '소식'], ['#council', '청소년운영위원회'], ['#clubs', '동아리'], ['#rooms', '공간 둘러보기'], ['#visit', '오시는 길']];
   const SUB = {
-    'about.html': [['#ci', '로고 소개'], ['#mission', '미션·비전'], ['#principles', '운영 지향점'], ['#story', '변화와 성장'], ['#numbers', '활동 실적'], ['#history', '연혁'], ['#people', '조직도·연락처'], ['#budget', '예산공개'], ['#spaces', '운영 공간'], ['#map', '오시는 길']],
+    'about.html': [['about.html', '법인소개'], ['history.html', '연혁'], ['org.html', '조직·투명경영']],
     'programs.html': [['#arts', '문화예술'], ['#career', '진로·학업멘토링'], ['#camp', '캠프·체험'], ['#self', '자치·참여'], ['#festival', '상상날개를 펴다']],
     'chungka.html': SPACE_SUB, 'ding2.html': SPACE_SUB, 'ding4.html': SPACE_SUB,
     'naeil.html': [['#aims', '지향하는 것'], ['#curriculum', '교육과정'], ['#admission', '입학 안내'], ['#news', '소식']],
@@ -57,7 +57,8 @@ function renderChrome() {
   };
   const subHref = (h, a) => a === '__QNA__' ? 'qna.html' : /^https?:|\.html/.test(a) ? a : h + a;
   const drop = h => SUB[h] ? `<span class="nav-drop">${SUB[h].map(([a, b]) => `<a href="${subHref(h, a)}"${/^https?:/.test(a) ? ' target="_blank" rel="noopener"' : ''}>${b}</a>`).join('')}</span>` : '';
-  const navLink0 = (h, t) => `<a href="${h}" class="${hereF === h.split('#')[0] && !h.includes('#') ? 'on' : ''}">${t}</a>`;
+  const hereG = { 'history.html': 'about.html', 'org.html': 'about.html' }[hereF] || hereF;
+  const navLink0 = (h, t) => `<a href="${h}" class="${hereG === h.split('#')[0] && !h.includes('#') ? 'on' : ''}">${t}</a>`;
   const navLink = (h, t) => SUB[h] ? `<span class="nav-i">${navLink0(h, t)}${drop(h)}</span>` : navLink0(h, t);
   const header = document.createElement('header');
   header.className = 'site-header';
@@ -111,10 +112,10 @@ function renderChrome() {
   footer.innerHTML = `
     <div class="wrap">
       <nav aria-label="하단 메뉴">
-        <a href="about.html#budget">예산공개</a>
+        <a href="org.html#budget">예산공개</a>
         <a href="${SITE.hometax}" target="_blank" rel="noopener">국세청 ↗</a>
-        <a href="about.html#people">조직도 및 연락처</a>
-        <a href="about.html#map">오시는 길</a>
+        <a href="org.html#people">조직도 및 연락처</a>
+        <a href="org.html#map">오시는 길</a>
         <a href="qna.html">Q&amp;A</a>
         <a href="${SITE.youtube}">유튜브</a>
         <a href="${SITE.instagram}">인스타그램</a>

@@ -1125,3 +1125,4 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
   .join4 .card .title{font-size:16px;margin:0}
   .join4 .card::after{content:'→';font-weight:800;font-size:16px;opacity:.8}
 }
+.subnav-pages a{font-size:15px;padding:7px 16px}
