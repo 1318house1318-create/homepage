@@ -54,7 +54,7 @@ function renderChrome() {
     'chungka.html': SPACE_SUB, 'ding2.html': SPACE_SUB, 'ding4.html': SPACE_SUB,
     'naeil.html': [['#aims', '지향하는 것'], ['#curriculum', '교육과정'], ['#admission', '입학 안내'], ['#news', '소식']],
     // 참여하기: 신청서·안내로 바로 가는 목록 (http로 시작하면 새 창)
-    'index.html#join': [[SITE.applyForm, '청소년활동·교육·멘토링 참여신청'], ['https://forms.gle/Nh7xctN8yUL5BbAz9', '자원봉사 활동가 신청'], ['support.html', '후원 안내 · 기부금 영수증'], ['qna.html', 'Q&A 문의'], [SITE.kakao, '카카오톡 문의']],
+    'index.html#join': [[SITE.applyForm, '청소년활동·교육·멘토링 참여신청'], ['support.html#volunteer', '자원봉사 활동가 신청'], ['support.html', '후원 안내 · 기부금 영수증'], ['qna.html', 'Q&A 문의'], [SITE.kakao, '카카오톡 문의']],
     'news.html': [['', '전체 소식'], ['?tag=공지', '공지사항'], ['?tag=청소년활동', '청소년활동'], ['?tag=열린게시판', '열린게시판'], ['?tag=예산공개', '예산공개'], ['__QNA__', 'Q&A']]
   };
   const subHref = (h, a) => a === '__QNA__' ? 'qna.html' : /^https?:|\.html/.test(a) ? a : h + a;
