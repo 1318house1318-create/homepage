@@ -24,11 +24,9 @@ const SITE = {
 const NAV = [
   ['about.html', '법인소개'],
   ['programs.html', '꿈지원사업'],
-  ['research.html', '연구·정책'],
   ['청소년커뮤니티공간', [['chungka.html', '청카'], ['ding2.html', '딩가동2번지'], ['ding4.html', '딩가동4번지']]],
   ['학교밖청소년 대안교육기관', [['naeil.html', '내일더하기']]],
   ['news.html', '소식'],
-  ['index.html#video', '영상'],
   ['index.html#join', '참여하기']
 ];
 
@@ -48,18 +46,17 @@ function renderChrome() {
   // PC에서 메뉴에 마우스를 올리면 나오는 하위 메뉴
   const SPACE_SUB = [['#news', '소식'], ['#council', '청소년운영위원회'], ['#clubs', '동아리'], ['#rooms', '공간 둘러보기'], ['#visit', '오시는 길']];
   const SUB = {
-    'about.html': [['about.html', '법인소개'], ['history.html', '연혁'], ['org.html', '조직·투명경영']],
-    'research.html': [['#lab', '연구소'], ['#work', '활동 기록'], ['#library', '자료실'], ['#network', '청소년공간네트워크'], ['#ask', '강의·자문 요청']],
+    'about.html': [['about.html', '법인소개'], ['history.html', '연혁'], ['org.html', '조직·투명경영'], ['research.html', '청소년미래공간연구소']],
     'programs.html': [['#arts', '문화예술'], ['#career', '진로·학업멘토링'], ['#camp', '캠프·체험'], ['#self', '자치·참여'], ['#festival', '상상날개를 펴다']],
     'chungka.html': SPACE_SUB, 'ding2.html': SPACE_SUB, 'ding4.html': SPACE_SUB,
     'naeil.html': [['#aims', '지향하는 것'], ['#curriculum', '교육과정'], ['#admission', '입학 안내'], ['#news', '소식']],
     // 참여하기: 신청서·안내로 바로 가는 목록 (http로 시작하면 새 창)
     'index.html#join': [[SITE.applyForm, '청소년활동·교육·멘토링 참여신청'], ['support.html#volunteer', '자원봉사 활동가 신청'], ['support.html', '후원 안내 · 기부금 영수증'], ['qna.html', 'Q&A 문의'], [SITE.kakao, '카카오톡 문의']],
-    'news.html': [['', '전체 소식'], ['?tag=공지', '공지사항'], ['?tag=청소년활동', '청소년활동'], ['?tag=열린게시판', '열린게시판'], ['?tag=예산공개', '예산공개'], ['__QNA__', 'Q&A']]
+    'news.html': [['', '전체 소식'], ['?tag=공지', '공지사항'], ['?tag=청소년활동', '청소년활동'], ['?tag=열린게시판', '열린게시판'], ['?tag=예산공개', '예산공개'], ['__QNA__', 'Q&A'], ['index.html#video', '영상']]
   };
   const subHref = (h, a) => a === '__QNA__' ? 'qna.html' : /^https?:|\.html/.test(a) ? a : h + a;
   const drop = h => SUB[h] ? `<span class="nav-drop">${SUB[h].map(([a, b]) => `<a href="${subHref(h, a)}"${/^https?:/.test(a) ? ' target="_blank" rel="noopener"' : ''}>${b}</a>`).join('')}</span>` : '';
-  const hereG = { 'history.html': 'about.html', 'org.html': 'about.html' }[hereF] || hereF;
+  const hereG = { 'history.html': 'about.html', 'org.html': 'about.html', 'research.html': 'about.html' }[hereF] || hereF;
   const navLink0 = (h, t) => `<a href="${h}" class="${hereG === h.split('#')[0] && !h.includes('#') ? 'on' : ''}">${t}</a>`;
   const navLink = (h, t) => SUB[h] ? `<span class="nav-i">${navLink0(h, t)}${drop(h)}</span>` : navLink0(h, t);
   const header = document.createElement('header');

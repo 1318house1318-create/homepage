@@ -1315,3 +1315,8 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 
 .nf-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
 .nf-links a{font-size:14px;font-weight:700;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;color:var(--ink);text-decoration:none}
+
+.rs-people{display:grid;gap:12px}
+.rs-person.alt{background:#2C807A}
+.rs-person.alt span{color:#D7F0EC}
+.rs-by{display:inline-block;margin-top:4px;font-size:13px;font-weight:700;color:var(--accent)}
