@@ -471,8 +471,9 @@ async function renderPost(el) {
     const p = (await getNews()).find(x => x.id === id);
     if (p) post = { ...p, html: `<p>${esc(p.summary || '')}</p>${p.source ? `<p><a class="more" href="${esc(p.source)}">원문 전체 보기 →</a></p>` : ''}` };
   }
-  if (!post) { el.innerHTML = '<div class="empty">글을 찾을 수 없습니다.</div>'; return; }
+  if (!post) { el.innerHTML = '<div class="empty">글을 찾을 수 없습니다.</div>'; document.head.appendChild(Object.assign(document.createElement('meta'), { name: 'robots', content: 'noindex' })); return; }
   document.title = `${post.title} | 1318상상발전소`;
+  { const c = document.querySelector('link[rel=canonical]') || document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'canonical' })); c.href = 'https://www.1318house.org/post?id=' + encodeURIComponent(id); }
   el.innerHTML = `
     <a class="more" href="news.html">← 소식 목록</a>
     <h1 style="margin-top:20px">${esc(post.title)}</h1>
