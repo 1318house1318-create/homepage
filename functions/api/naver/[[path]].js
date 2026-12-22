@@ -106,11 +106,10 @@ async function writeArticle(env, clubid, menuid, subject, content, images) {
       body = new FormData();
       body.append('subject', encodeURIComponent(subject));
       body.append('content', encodeURIComponent(content));
-      body.append('openyn', 'true');
-      images.forEach((b, i) => body.append(`image[${i}]`, b.blob, b.name));
+      images.forEach((b, i) => body.append(`image[${i}]`, new File([b.buf], b.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' })));
     } else {
       // 사진이 없을 때: form-urlencoded, 값은 두 번 인코딩해야 한글이 안 깨짐(네이버가 한 번 더 풀어 읽음)
-      body = 'subject=' + encodeURIComponent(encodeURIComponent(subject)) + '&content=' + encodeURIComponent(encodeURIComponent(content)) + '&openyn=true';
+      body = 'subject=' + encodeURIComponent(encodeURIComponent(subject)) + '&content=' + encodeURIComponent(encodeURIComponent(content));
       headers['Content-Type'] = 'application/x-www-form-urlencoded';
     }
     const r = await fetch(`https://openapi.naver.com/v1/cafe/${clubid}/menu/${menuid}/articles`, { method: 'POST', headers, body });
@@ -221,7 +220,7 @@ export async function onRequest({ request, env, params }) {
         const jpg = u => /\/media\/(img|space)\/[^/]+\.webp$/.test(new URL(u).pathname) ? new URL('/media/cafe/' + new URL(u).pathname.split('/').pop().replace(/\.webp$/, '.jpg'), url.origin).href : u;
         for (const src0 of imgs.slice(0, 3)) {
           const src = jpg(src0);
-          try { const r = await fetch(src); const ct = r.headers.get('content-type') || ''; if (r.ok && /jpe?g|png|gif/.test(ct)) { const blob = await r.blob(); if (blob.size < 9e6) images.push({ blob, name: (src.split('/').pop().split('?')[0] || 'photo.jpg') }); } } catch (e) {}
+          try { const r = await fetch(src); const ct = r.headers.get('content-type') || ''; if (r.ok && /jpe?g/.test(ct)) { const buf = await r.arrayBuffer(); if (buf.byteLength < 9e6) images.push({ buf, name: (src.split('/').pop().split('?')[0] || 'photo.jpg') }); } } catch (e) {}
         }
         const d = String(p.date).slice(0, 10).replace(/-/g, '.');
         const content = `<p style="color:#888">원래 게시일 ${d} · 1318상상발전소 홈페이지</p>${html}<p><br></p><p>👉 홈페이지에서 보기: <a href="${SITE}/post?id=${encodeURIComponent(p.id)}">${SITE}/post?id=${encodeURIComponent(p.id)}</a></p>`;
