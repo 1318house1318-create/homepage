@@ -74,7 +74,7 @@ async function allPosts(env, origin, since) {
   } catch (e) {}
   return list.filter(p => p.date && String(p.date).slice(0, 10) >= since)
     .map(p => ({ ...p, board: boardFor(p.tags) }))
-    .filter(p => p.board)
+    .filter(p => p.board && !/(면접|합격|결과\s*발표|명단|선발\s*결과)/.test(p.title || ''))
     .sort((a, b) => String(a.date).localeCompare(String(b.date)));
 }
 
@@ -109,8 +109,8 @@ async function writeArticle(env, clubid, menuid, subject, content, images) {
       body.append('openyn', 'true');
       images.forEach((b, i) => body.append(`image[${i}]`, b.blob, b.name));
     } else {
-      // 사진이 없을 때는 네이버 예제와 같은 방식(form-urlencoded)
-      body = 'subject=' + encodeURIComponent(subject) + '&content=' + encodeURIComponent(content) + '&openyn=true';
+      // 사진이 없을 때: form-urlencoded, 값은 두 번 인코딩해야 한글이 안 깨짐(네이버가 한 번 더 풀어 읽음)
+      body = 'subject=' + encodeURIComponent(encodeURIComponent(subject)) + '&content=' + encodeURIComponent(encodeURIComponent(content)) + '&openyn=true';
       headers['Content-Type'] = 'application/x-www-form-urlencoded';
     }
     const r = await fetch(`https://openapi.naver.com/v1/cafe/${clubid}/menu/${menuid}/articles`, { method: 'POST', headers, body });
@@ -165,6 +165,12 @@ export async function onRequest({ request, env, params }) {
   const since = url.searchParams.get('since') || config.since || new Date(Date.now() - 365 * 864e5).toISOString().slice(0, 10);
   const posted = JSON.parse(await env.NAVER_KV.get('posted') || '{}');
 
+  if (action === 'unmark') {
+    const id = url.searchParams.get('id');
+    if (id && posted[id]) { delete posted[id]; await env.NAVER_KV.put('posted', JSON.stringify(posted)); }
+    return out({ unmarked: id, postedCount: Object.keys(posted).length });
+  }
+
   if (action === 'status') {
     const t = JSON.parse(await env.NAVER_KV.get('token') || 'null');
     const posts = await allPosts(env, url.origin, since);
@@ -194,8 +200,10 @@ export async function onRequest({ request, env, params }) {
         const { html, imgs } = cafeHtml(full.html, url.origin);
         if (!imgs.length && (full.cover || p.cover)) imgs.push(new URL(full.cover || p.cover, url.origin).href);
         const images = [];
-        for (const src of imgs.slice(0, 3)) {
-          try { const r = await fetch(src); if (r.ok) { const blob = await r.blob(); if (blob.size < 9e6) images.push({ blob, name: (src.split('/').pop().split('?')[0] || 'photo.jpg') }); } } catch (e) {}
+        const jpg = u => /\/media\/(img|space)\/[^/]+\.webp$/.test(new URL(u).pathname) ? new URL('/media/cafe/' + new URL(u).pathname.split('/').pop().replace(/\.webp$/, '.jpg'), url.origin).href : u;
+        for (const src0 of imgs.slice(0, 3)) {
+          const src = jpg(src0);
+          try { const r = await fetch(src); const ct = r.headers.get('content-type') || ''; if (r.ok && /jpe?g|png|gif/.test(ct)) { const blob = await r.blob(); if (blob.size < 9e6) images.push({ blob, name: (src.split('/').pop().split('?')[0] || 'photo.jpg') }); } } catch (e) {}
         }
         const d = String(p.date).slice(0, 10).replace(/-/g, '.');
         const content = `<p style="color:#888">원래 게시일 ${d} · 1318상상발전소 홈페이지</p>${html}<p><br></p><p>👉 홈페이지에서 보기: <a href="${SITE}/post?id=${encodeURIComponent(p.id)}">${SITE}/post?id=${encodeURIComponent(p.id)}</a></p>`;
