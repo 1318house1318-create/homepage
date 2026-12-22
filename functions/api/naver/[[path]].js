@@ -11,7 +11,7 @@ const SITE = 'https://www.1318house.org';
 const CALLBACK = SITE + '/api/naver/callback';
 const DAILY_MAX = 20;
 // 카페(cafe.naver.com/1318house) 번호와 게시판 번호 — 확인되면 채움
-const CAFE = { clubid: '', menus: {} };
+const CAFE = { clubid: '25157664', menus: { '청카': '38' } };
 
 const page = (title, body, status = 200) => new Response(
   `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title>` +
