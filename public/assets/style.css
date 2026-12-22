@@ -1341,3 +1341,9 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 .rs-ask.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (max-width:900px){.rs-ask.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.rs-ask.four{grid-template-columns:1fr}}
+
+.rs-dir{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin-top:16px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.rs-dir span{font-size:12px;font-weight:800;color:#fff;background:#14306E;border-radius:999px;padding:2px 9px}
+.rs-dir b{font-size:16px}
+.rs-dir small{font-size:13px;color:#666}
+.rs-a p+p{margin-top:4px}
