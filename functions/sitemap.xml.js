@@ -1,7 +1,7 @@
 // GET /sitemap.xml — 검색엔진(네이버·구글)이 홈페이지 글을 찾을 수 있게 목록을 만들어 줍니다.
 import { notion, pageToItem } from '../lib/notion.js';
 
-const PAGES = ['', 'about', 'history', 'org', 'naeil', 'chungka', 'ding2', 'ding4', 'programs', 'news', 'support', 'qna'];
+const PAGES = ['', 'about', 'history', 'org', 'naeil', 'chungka', 'ding2', 'ding4', 'programs', 'research', 'news', 'support', 'qna'];
 
 export async function onRequestGet({ env, request }) {
   const base = 'https://www.1318house.org';
