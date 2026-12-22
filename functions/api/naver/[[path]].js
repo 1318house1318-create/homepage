@@ -171,7 +171,12 @@ export async function onRequest({ request, env, params }) {
     const token = await accessToken(env);
     const subject = '[시험] 한글 확인 ' + mode, content = '<p>홈페이지 연동 시험 글입니다. 확인 후 지워 주세요.</p>';
     let body, headers = { Authorization: 'Bearer ' + token };
-    if (mode === 'multi') { body = new FormData(); body.append('subject', encodeURIComponent(subject)); body.append('content', encodeURIComponent(content)); }
+    const testImg = 'https://www.1318house.org/media/cafe/0153a4f8a39e1499.jpg';
+    if (mode === 'multi' || mode === 'multiimg') {
+      body = new FormData(); body.append('subject', encodeURIComponent(subject)); body.append('content', encodeURIComponent(content));
+      if (mode === 'multiimg') { const ir = await fetch(testImg); body.append('image[0]', new File([await ir.arrayBuffer()], 'photo.jpg', { type: 'image/jpeg' })); }
+    }
+    else if (mode === 'imgtag') { const e = x => encodeURIComponent(encodeURIComponent(x)); body = 'subject=' + e(subject) + '&content=' + e(content + '<p><img src="' + testImg + '"></p>'); headers['Content-Type'] = 'application/x-www-form-urlencoded'; }
     else { const e = mode === 'double' ? (x => encodeURIComponent(encodeURIComponent(x))) : encodeURIComponent; body = 'subject=' + e(subject) + '&content=' + e(content); headers['Content-Type'] = 'application/x-www-form-urlencoded'; }
     const menu = url.searchParams.get('menu') || config.menus['청카'];
     const r = await fetch(`https://openapi.naver.com/v1/cafe/${config.clubid}/menu/${menu}/articles`, { method: 'POST', headers, body });
