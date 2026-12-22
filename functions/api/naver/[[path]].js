@@ -101,12 +101,19 @@ function cafeHtml(html, origin) {
 async function writeArticle(env, clubid, menuid, subject, content, images) {
   const token = await accessToken(env);
   const send = async withImages => {
-    const fd = new FormData();
-    fd.append('subject', encodeURIComponent(subject));
-    fd.append('content', encodeURIComponent(content));
-    fd.append('openyn', 'true');
-    if (withImages) images.forEach((b, i) => fd.append(`image[${i}]`, b.blob, b.name));
-    const r = await fetch(`https://openapi.naver.com/v1/cafe/${clubid}/menu/${menuid}/articles`, { method: 'POST', headers: { Authorization: 'Bearer ' + token }, body: fd });
+    let body, headers = { Authorization: 'Bearer ' + token };
+    if (withImages) {
+      body = new FormData();
+      body.append('subject', encodeURIComponent(subject));
+      body.append('content', encodeURIComponent(content));
+      body.append('openyn', 'true');
+      images.forEach((b, i) => body.append(`image[${i}]`, b.blob, b.name));
+    } else {
+      // 사진이 없을 때는 네이버 예제와 같은 방식(form-urlencoded)
+      body = 'subject=' + encodeURIComponent(subject) + '&content=' + encodeURIComponent(content) + '&openyn=true';
+      headers['Content-Type'] = 'application/x-www-form-urlencoded';
+    }
+    const r = await fetch(`https://openapi.naver.com/v1/cafe/${clubid}/menu/${menuid}/articles`, { method: 'POST', headers, body });
     const text = await r.text();
     let j; try { j = JSON.parse(text); } catch (e) { j = { raw: text.slice(0, 300) }; }
     return { ok: r.ok, status: r.status, body: j };
