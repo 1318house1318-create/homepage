@@ -218,7 +218,8 @@ export async function onRequest({ request, env, params }) {
     const day = JSON.parse(await env.NAVER_KV.get('day:' + today) || '0');
     const room = dry ? limit : Math.min(limit, DAILY_MAX - day);
     if (room <= 0) return out({ done: 0, note: `오늘 한도(${DAILY_MAX}개)를 다 올렸습니다. 내일 이어서 올립니다.` });
-    const posts = (await allPosts(env, url.origin, since)).filter(p => !posted[p.id] && config.menus[p.board] && (!only || p.id === only)).slice(0, room);
+    const fails = JSON.parse(await env.NAVER_KV.get('fails') || '{}');
+    const posts = (await allPosts(env, url.origin, since)).filter(p => !posted[p.id] && (fails[p.id] || 0) < 3 && config.menus[p.board] && (!only || p.id === only)).slice(0, room);
     if (dry) return out({ wouldPost: posts.map(p => ({ id: p.id, date: p.date, board: p.board, menuid: config.menus[p.board], title: p.title })) });
     const results = [];
     let count = day;
@@ -249,7 +250,7 @@ export async function onRequest({ request, env, params }) {
           await env.NAVER_KV.put('day:' + today, JSON.stringify(count), { expirationTtl: 3 * 86400 });
         }
         results.push({ id: p.id, title: p.title, board: p.board, ok: res.ok, status: res.status, note: res.note, error: res.ok ? undefined : res.body });
-        if (!res.ok) break;
+        if (!res.ok) { fails[p.id] = (fails[p.id] || 0) + 1; await env.NAVER_KV.put('fails', JSON.stringify(fails)); break; }
       } catch (e) {
         results.push({ id: p.id, error: String(e.message || e) });
         break;
