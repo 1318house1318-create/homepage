@@ -11,7 +11,7 @@ const SITE = 'https://www.1318house.org';
 const CALLBACK = SITE + '/api/naver/callback';
 const DAILY_MAX = 20;
 // 카페(cafe.naver.com/1318house) 번호와 게시판 번호 — 확인되면 채움
-const CAFE = { clubid: '25157664', menus: { '청카': '38' } };
+const CAFE = { clubid: '25157664', menus: { '공지': '35', '청카': '38', '딩가동2번지': '39', '딩가동4번지': '41', '내일더하기': '43' } };
 
 const page = (title, body, status = 200) => new Response(
   `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title>` +
@@ -211,7 +211,7 @@ export async function onRequest({ request, env, params }) {
 
   if (action === 'sync') {
     const dry = url.searchParams.get('dry') === '1';
-    const limit = Math.min(Number(url.searchParams.get('limit')) || 5, 8);
+    const limit = Math.min(Number(url.searchParams.get('limit')) || 4, 4);
     const only = url.searchParams.get('id');
     if (!config.clubid || !Object.keys(config.menus || {}).length) return out({ error: '카페 번호(clubid)와 게시판 번호(menus)를 먼저 config로 저장하세요.' }, 400);
     const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
