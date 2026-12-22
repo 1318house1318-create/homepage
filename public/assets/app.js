@@ -737,7 +737,8 @@ document.querySelectorAll('[data-schedule]').forEach(renderSchedule);
 document.querySelectorAll('details[data-open-wide]').forEach(d => { if (matchMedia('(min-width: 901px)').matches) d.open = true; });
 
 // 긴 글은 몇 줄만 보이고 '펼쳐보기'로 엽니다 (data-clamp="줄 수")
-document.querySelectorAll('[data-clamp]').forEach(el => {
+// PC(901px 이상)에서는 펼쳐보기 없이 전부 보여 주고, 휴대폰에서만 접습니다.
+if (!matchMedia('(min-width: 901px)').matches) document.querySelectorAll('[data-clamp]').forEach(el => {
   el.style.setProperty('--lines', el.dataset.clamp);
   el.classList.add('clamp');
   if (el.scrollHeight <= el.clientHeight + 4) { el.classList.remove('clamp'); return; }
