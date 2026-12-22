@@ -1332,3 +1332,8 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 .rs-rec-b strong{font-size:17px;display:block}
 .rs-rec-b ul{margin:6px 0 0;padding-left:16px;color:#555;font-size:14px;line-height:1.7}
 @media (max-width:700px){.rs-rec{grid-template-columns:1fr;gap:6px}}
+
+#lab .rs-video{margin:0}
+#lab .rs-video-f{max-width:none}
+.rs-head{margin-top:14px;font-size:15px;color:#555}
+.rs-head b{color:var(--ink)}
