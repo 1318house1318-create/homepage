@@ -165,6 +165,19 @@ export async function onRequest({ request, env, params }) {
   const since = url.searchParams.get('since') || config.since || new Date(Date.now() - 365 * 864e5).toISOString().slice(0, 10);
   const posted = JSON.parse(await env.NAVER_KV.get('posted') || '{}');
 
+  if (action === 'test') {
+    // 짧은 시험 글 1개 (mode=double|single|multi) — 한글·전송 방식 확인용
+    const mode = url.searchParams.get('mode') || 'double';
+    const token = await accessToken(env);
+    const subject = '[시험] 한글 확인 ' + mode, content = '<p>홈페이지 연동 시험 글입니다. 확인 후 지워 주세요.</p>';
+    let body, headers = { Authorization: 'Bearer ' + token };
+    if (mode === 'multi') { body = new FormData(); body.append('subject', encodeURIComponent(subject)); body.append('content', encodeURIComponent(content)); }
+    else { const e = mode === 'double' ? (x => encodeURIComponent(encodeURIComponent(x))) : encodeURIComponent; body = 'subject=' + e(subject) + '&content=' + e(content); headers['Content-Type'] = 'application/x-www-form-urlencoded'; }
+    const menu = url.searchParams.get('menu') || config.menus['청카'];
+    const r = await fetch(`https://openapi.naver.com/v1/cafe/${config.clubid}/menu/${menu}/articles`, { method: 'POST', headers, body });
+    return out({ mode, status: r.status, body: await r.text() });
+  }
+
   if (action === 'unmark') {
     const id = url.searchParams.get('id');
     if (id && posted[id]) { delete posted[id]; await env.NAVER_KV.put('posted', JSON.stringify(posted)); }
