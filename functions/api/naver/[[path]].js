@@ -56,6 +56,7 @@ function boardFor(tags) {
 }
 
 async function allPosts(env, origin, since) {
+  const recent = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
   const list = [];
   try {
     const res = await env.ASSETS.fetch(new URL('/data/archive/index.json', origin));
@@ -75,7 +76,9 @@ async function allPosts(env, origin, since) {
   return list.filter(p => p.date && String(p.date).slice(0, 10) >= since)
     .map(p => ({ ...p, board: boardFor(p.tags) }))
     .filter(p => p.board && !/(면접|합격|결과\s*발표|명단|선발\s*결과)/.test(p.title || ''))
-    .sort((a, b) => String(a.date).localeCompare(String(b.date)));
+    .sort((a, b) => String(a.date).localeCompare(String(b.date)))
+    // 최근 7일 안의 새 글은 지난 글보다 먼저 올림
+    .sort((a, b) => (String(b.date) >= recent) - (String(a.date) >= recent));
 }
 
 async function postBody(env, origin, id) {
