@@ -10,6 +10,8 @@ import { notion, pageToItem } from '../../../lib/notion.js';
 const SITE = 'https://www.1318house.org';
 const CALLBACK = SITE + '/api/naver/callback';
 const DAILY_MAX = 20;
+// 카페(cafe.naver.com/1318house) 번호와 게시판 번호 — 확인되면 채움
+const CAFE = { clubid: '', menus: {} };
 
 const page = (title, body, status = 200) => new Response(
   `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title>` +
@@ -130,7 +132,9 @@ export async function onRequest({ request, env, params }) {
     return page('네이버 카페 연결 완료 ✅', '<p>이제 이 창을 닫고 Claude에게 "연결 완료"라고 알려 주세요.</p>');
   }
 
-  if (!okKey(env, url)) return page('접근할 수 없습니다', '<p>관리용 주소입니다.</p>', 403);
+  // 상태 보기와 미리보기(dry)는 누구나 볼 수 있음(비밀 정보 없음). 나머지는 관리 키 필요.
+  const isPublic = action === 'status' || (action === 'sync' && url.searchParams.get('dry') === '1');
+  if (!isPublic && !okKey(env, url)) return page('접근할 수 없습니다', '<p>관리용 주소입니다.</p>', 403);
 
   if (action === 'login') {
     const state = crypto.randomUUID();
@@ -139,7 +143,8 @@ export async function onRequest({ request, env, params }) {
     return Response.redirect('https://nid.naver.com/oauth2.0/authorize?' + q, 302);
   }
 
-  const config = JSON.parse(await env.NAVER_KV.get('config') || '{}');
+  // 카페 번호·게시판 번호: 아래 기본값을 쓰고, KV에 저장된 값이 있으면 그 값을 씀
+  const config = { ...CAFE, ...JSON.parse(await env.NAVER_KV.get('config') || '{}') };
 
   if (action === 'config') {
     const clubid = url.searchParams.get('clubid'), menus = url.searchParams.get('menus');
@@ -166,7 +171,7 @@ export async function onRequest({ request, env, params }) {
     const dry = url.searchParams.get('dry') === '1';
     const limit = Math.min(Number(url.searchParams.get('limit')) || 5, 8);
     const only = url.searchParams.get('id');
-    if (!config.clubid || !config.menus) return out({ error: '카페 번호(clubid)와 게시판 번호(menus)를 먼저 config로 저장하세요.' }, 400);
+    if (!config.clubid || !Object.keys(config.menus || {}).length) return out({ error: '카페 번호(clubid)와 게시판 번호(menus)를 먼저 config로 저장하세요.' }, 400);
     const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
     const day = JSON.parse(await env.NAVER_KV.get('day:' + today) || '0');
     const room = dry ? limit : Math.min(limit, DAILY_MAX - day);
