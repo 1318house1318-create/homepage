@@ -98,6 +98,18 @@ function cafeHtml(html, origin) {
   return { html: h.trim(), imgs };
 }
 
+// 본문을 글자 수 기준으로 자르기 (네이버가 긴 본문을 거절하는 경우 대비)
+function cutHtml(html, max) {
+  let n = 0, outp = '';
+  for (const part of String(html).split(/(<[^>]+>)/)) {
+    if (part.startsWith('<')) { outp += part; continue; }
+    if (n >= max) continue;
+    const take = part.slice(0, max - n); n += take.length; outp += take;
+    if (n >= max) outp += '…';
+  }
+  return outp.replace(/<(p|b|strong|i|em|u|a|li|ul|ol)\b[^>]*>\s*<\/\1>/gi, '');
+}
+
 async function writeArticle(env, clubid, menuid, subject, content, images) {
   const token = await accessToken(env);
   const send = async withImages => {
@@ -223,8 +235,13 @@ export async function onRequest({ request, env, params }) {
           try { const r = await fetch(src); const ct = r.headers.get('content-type') || ''; if (r.ok && /jpe?g/.test(ct)) { const buf = await r.arrayBuffer(); if (buf.byteLength < 9e6) images.push({ buf, name: (src.split('/').pop().split('?')[0] || 'photo.jpg') }); } } catch (e) {}
         }
         const d = String(p.date).slice(0, 10).replace(/-/g, '.');
-        const content = `<p style="color:#888">원래 게시일 ${d} · 1318상상발전소 홈페이지</p>${html}<p><br></p><p>👉 홈페이지에서 보기: <a href="${SITE}/post?id=${encodeURIComponent(p.id)}">${SITE}/post?id=${encodeURIComponent(p.id)}</a></p>`;
-        const res = await writeArticle(env, config.clubid, config.menus[p.board], full.title || p.title, content, images);
+        const link = `${SITE}/post?id=${encodeURIComponent(p.id)}`;
+        const make = max => `<p>원래 게시일 ${d} · 1318상상발전소 홈페이지</p>${cutHtml(html, max)}<p><br></p><p>전체 내용은 홈페이지에서 볼 수 있어요: ${link}</p>`;
+        let res;
+        for (const max of [1500, 600, 200]) {
+          res = await writeArticle(env, config.clubid, config.menus[p.board], full.title || p.title, make(max), images);
+          if (res.ok) { if (max < 1500) res.note = (res.note ? res.note + ', ' : '') + `본문 ${max}자로 줄여 올림`; break; }
+        }
         if (res.ok) {
           posted[p.id] = { at: new Date().toISOString(), board: p.board, article: res.body?.message?.result?.articleId };
           count++;
