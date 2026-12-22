@@ -1347,3 +1347,5 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 .rs-dir b{font-size:16px}
 .rs-dir small{font-size:13px;color:#666}
 .rs-a p+p{margin-top:4px}
+
+.rs-rec.upcoming{border-style:dashed;background:#FFFBEA}
