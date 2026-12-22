@@ -1353,3 +1353,5 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 .rs-ppl{list-style:none;padding-left:0!important}
 .rs-ppl li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:6px}
 .rs-ppl em{font-style:normal;font-weight:800;color:var(--ink)}
+
+@media (min-width:901px){.rs-ask:not(.four){grid-template-columns:1fr 1.45fr 1fr}.rs-lines p{white-space:nowrap}}
