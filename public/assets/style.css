@@ -1364,3 +1364,8 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 .st-book-mini b{display:block;font-size:15px;line-height:1.4}
 .st-book-mini small{display:block;font-size:13px;color:var(--accent);margin-top:3px;font-weight:700}
 #book .st-book{margin-top:0}
+
+.rs-dls{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.rs-dl-line{background:#fff;color:var(--accent);border:1.5px solid var(--accent)}
+.rs-src{margin:6px 0 0;font-size:12.5px;color:#888;line-height:1.5}
+@media (max-width:700px){.rs-dls{flex-direction:row;flex-wrap:wrap;align-items:flex-start}}
