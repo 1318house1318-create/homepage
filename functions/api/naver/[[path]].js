@@ -50,7 +50,7 @@ function boardFor(tags) {
   if (t.has('보관') || t.has('예산공개') || t.has('열린게시판')) return null;
   for (const k of ['딩가동2번지', '딩가동4번지', '청카']) if (t.has(k)) return k;
   if (t.has('내일더하기') || t.has('학사일정') || t.has('입학안내')) return '내일더하기';
-  if (['문화예술', '진로', '캠프', '자치', '상상날개'].some(k => t.has(k))) return '꿈지원사업';
+  if (['문화예술', '진로', '캠프', '자치', '상상날개'].some(k => t.has(k))) return '청카'; // 꿈지원사업 글은 청카활동 게시판에 올림
   if (t.has('공지') || t.has('청소년활동')) return '공지';
   return null;
 }
