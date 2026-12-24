@@ -11,7 +11,7 @@ const SITE = 'https://www.1318house.org';
 const CALLBACK = SITE + '/api/naver/callback';
 const DAILY_MAX = 20;
 // 카페(cafe.naver.com/1318house) 번호와 게시판 번호 — 확인되면 채움
-const CAFE = { clubid: '25157664', menus: { '공지': '35', '청카': '38', '딩가동2번지': '39', '딩가동4번지': '41', '내일더하기': '43' } };
+const CAFE = { clubid: '25157664', menus: { '공지': '35', '청카': '38', '딩가동2번지': '39', '딩가동4번지': '41', '내일더하기': '43', '자료실': '45' } };
 
 const page = (title, body, status = 200) => new Response(
   `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title>` +
@@ -48,6 +48,7 @@ async function accessToken(env) {
 function boardFor(tags) {
   const t = new Set(tags || []);
   if (t.has('보관') || t.has('예산공개') || t.has('열린게시판')) return null;
+  if (t.has('자료실')) return '자료실';
   for (const k of ['딩가동2번지', '딩가동4번지', '청카']) if (t.has(k)) return k;
   if (t.has('내일더하기') || t.has('학사일정') || t.has('입학안내')) return '내일더하기';
   if (['문화예술', '진로', '캠프', '자치', '상상날개'].some(k => t.has(k))) return '청카'; // 꿈지원사업 글은 청카활동 게시판에 올림
@@ -97,7 +98,9 @@ function cafeHtml(html, origin) {
   h = h.replace(/<(script|style|iframe)[\s\S]*?<\/\1>/gi, '')
     .replace(/<(\/?)(h[1-6])[^>]*>/gi, (_, c) => c ? '</b></p>' : '<p><b>')
     .replace(/<(?!\/?(p|br|b|strong|i|em|u|a|ul|ol|li)\b)[^>]+>/gi, '')
-    .replace(/\s(class|style|id|data-[\w-]+)="[^"]*"/gi, '');
+    .replace(/\s(class|style|id|download|data-[\w-]+)="[^"]*"/gi, '')
+    // 홈페이지 안 주소(/media/... 등)는 카페에서도 열리게 전체 주소로 바꿈
+    .replace(/(<a\s[^>]*href=")\/(?!\/)/gi, `$1${SITE}/`);
   return { html: h.trim(), imgs };
 }
 
@@ -165,7 +168,8 @@ export async function onRequest({ request, env, params }) {
   }
 
   // 카페 번호·게시판 번호: 아래 기본값을 쓰고, KV에 저장된 값이 있으면 그 값을 씀
-  const config = { ...CAFE, ...JSON.parse(await env.NAVER_KV.get('config') || '{}') };
+  const saved = JSON.parse(await env.NAVER_KV.get('config') || '{}');
+  const config = { ...CAFE, ...saved, menus: { ...CAFE.menus, ...saved.menus } };
 
   if (action === 'config') {
     const clubid = url.searchParams.get('clubid'), menus = url.searchParams.get('menus');
