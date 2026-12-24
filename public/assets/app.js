@@ -52,7 +52,7 @@ function renderChrome() {
     'naeil.html': [['#aims', '지향하는 것'], ['#curriculum', '교육과정'], ['#admission', '입학 안내'], ['#news', '소식']],
     // 참여하기: 신청서·안내로 바로 가는 목록 (http로 시작하면 새 창)
     'index.html#join': [[SITE.applyForm, '청소년활동·교육·멘토링 참여신청'], ['support.html#volunteer', '자원봉사 활동가 신청'], ['support.html', '후원 안내 · 기부금 영수증'], ['qna.html', 'Q&A 문의'], [SITE.kakao, '카카오톡 문의']],
-    'news.html': [['', '전체 소식'], ['?tag=공지', '공지사항'], ['?tag=청소년활동', '청소년활동'], ['?tag=열린게시판', '열린게시판'], ['?tag=예산공개', '예산공개'], ['__QNA__', 'Q&A'], ['index.html#video', '영상']]
+    'news.html': [['', '전체 소식'], ['?tag=공지', '공지사항'], ['?tag=청소년활동', '청소년활동'], ['?tag=열린게시판', '열린게시판'], ['?tag=예산공개', '예산공개'], ['?tag=자료실', '일반자료실'], ['__QNA__', 'Q&A'], ['index.html#video', '영상']]
   };
   const subHref = (h, a) => a === '__QNA__' ? 'qna.html' : /^https?:|\.html/.test(a) ? a : h + a;
   const drop = h => SUB[h] ? `<span class="nav-drop">${SUB[h].map(([a, b]) => `<a href="${subHref(h, a)}"${/^https?:/.test(a) ? ' target="_blank" rel="noopener"' : ''}>${b}</a>`).join('')}</span>` : '';
@@ -194,7 +194,7 @@ function mainOk(p) {
   return !t.includes('메인제외') && !t.includes('보관') && !String(p.board || '').startsWith('딩2');
 }
 
-const BOARD_TAGS = ['공지', '열린게시판', '예산공개'];
+const BOARD_TAGS = ['공지', '열린게시판', '예산공개', '자료실'];
 const PLACE_TAGS = ['청카', '딩가동2번지', '딩가동4번지', '내일더하기'];
 function newsCard(p, only) {
   const img = p.cover ? `style="background-image:url('${esc(p.cover)}')"` : '';
@@ -428,15 +428,17 @@ function bindPlay(el) {
 
 /* ---------- 소식 목록 페이지 ---------- */
 async function renderNewsPage(el) {
-  const tags = ['전체', '청소년활동', '공지', '청카', '딩가동2번지', '딩가동4번지', '내일더하기', '문화예술', '진로', '캠프', '자치', '상상날개', '열린게시판', '예산공개'];
+  const tags = ['전체', '청소년활동', '공지', '청카', '딩가동2번지', '딩가동4번지', '내일더하기', '문화예술', '진로', '캠프', '자치', '상상날개', '열린게시판', '예산공개', '자료실'];
   const bar = document.querySelector('[data-filters]');
   let current = qs('tag') || '전체';
   const draw = async () => {
     bar.innerHTML = tags.map(t => `<button type="button" class="${t === current ? 'on' : ''}" data-t="${t}">${t}</button>`).join('');
     el.dataset.tag = current === '전체' ? '' : current;
+    // 일반자료실 글은 '전체' 목록에 섞지 않고 '자료실'을 눌렀을 때만 보여 줍니다
+    el.dataset.not = current === '전체' ? '자료실' : '';
     el.dataset.limit = String(shown);
     await renderNews(el);
-    const all = (await getNews()).filter(p => !(p.tags || []).includes('보관') && (current === '전체' || (p.tags || []).includes(current)));
+    const all = (await getNews()).filter(p => !(p.tags || []).includes('보관') && (current === '전체' ? !(p.tags || []).includes('자료실') : (p.tags || []).includes(current)));
     moreBtn.hidden = all.length <= shown;
     count.textContent = `${all.length}개의 글`;
   };
