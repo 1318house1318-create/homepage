@@ -79,6 +79,14 @@ export async function onRequestGet({ request }) {
           if (m) p.image = `https://wsrv.nl/?url=${encodeURIComponent(BASE + m[1])}&w=640&h=480&fit=cover&output=webp&q=80`;
         } catch (e) {}
       }));
+      // 최근 공지(운영안내 포스터 등)도 글 속 첫 그림을 찾아 왼쪽 소식 칸에 보여 줍니다.
+      await Promise.all(notices.slice(0, 3).map(async n => {
+        try {
+          const html = await (await fetch(n.url, { headers: { 'user-agent': 'Mozilla/5.0' } })).text();
+          const m = html.match(/src="(\/img_up\/shop_pds\/[^"]+?\/bbs\/[^"]+?\.(?:jpe?g|png|gif|webp))"/i);
+          if (m) n.image = `https://wsrv.nl/?url=${encodeURIComponent(BASE + m[1])}&w=640&h=480&fit=cover&a=top&output=webp&q=80`;
+        } catch (e) {}
+      }));
       return json({ notices: notices.slice(0, 5), events: events.slice(0, 6), photos, site: `${BASE}/bbs/${b.photos}` }, 1800);
     } catch (e) {
       return json({ notices: [], events: [], photos: [], error: String(e.message || e) }, 120);
