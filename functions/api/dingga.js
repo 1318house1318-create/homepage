@@ -80,14 +80,25 @@ export async function onRequestGet({ request }) {
         } catch (e) {}
       }));
       // 최근 공지(운영안내 포스터 등)도 글 속 첫 그림을 찾아 왼쪽 소식 칸에 보여 줍니다.
-      await Promise.all(notices.slice(0, 3).map(async n => {
-        try {
-          const html = await (await fetch(n.url, { headers: { 'user-agent': 'Mozilla/5.0' } })).text();
-          const m = html.match(/src="(\/img_up\/shop_pds\/[^"]+?\/bbs\/[^"]+?\.(?:jpe?g|png|gif|webp))"/i);
-          if (m) n.image = `https://wsrv.nl/?url=${encodeURIComponent(BASE + m[1])}&w=640&h=480&fit=cover&a=top&output=webp&q=80`;
-        } catch (e) {}
-      }));
-      return json({ notices: notices.slice(0, 5), events: events.slice(0, 6), photos, site: `${BASE}/bbs/${b.photos}` }, 1800);
+      // 딩가동 사이트가 한꺼번에 여러 글을 열면 가끔 실패해서, 하나씩 차례로 최대 3번 시도합니다.
+      let missed = false;
+      for (const n of notices.slice(0, 3)) {
+        let html = '';
+        for (let i = 0; i < 3 && !html; i++) {
+          try {
+            const r = await fetch(n.url, { headers: { 'user-agent': 'Mozilla/5.0 (1318house.org homepage)', 'accept-language': 'ko' } });
+            const t = r.ok ? await r.text() : '';
+            if (t.includes('/bbs_shop/')) html = t;
+          } catch (e) {}
+          if (!html) await new Promise(ok => setTimeout(ok, 300));
+        }
+        if (!html) missed = true;
+        const m = html.match(/src="(\/img_up\/shop_pds\/[^"]+?\/bbs\/[^"]+?\.(?:jpe?g|png|gif|webp))"/i);
+        if (m) n.image = `https://wsrv.nl/?url=${encodeURIComponent(BASE + m[1])}&w=640&h=480&fit=cover&a=top&output=webp&q=80`;
+      }
+      const res = json({ notices: notices.slice(0, 5), events: events.slice(0, 6), photos, site: `${BASE}/bbs/${b.photos}` }, 1800);
+      if (missed) res.headers.set('x-short-cache', '1'); // 못 가져온 그림이 있으면 2분 뒤 다시 시도
+      return res;
     } catch (e) {
       return json({ notices: [], events: [], photos: [], error: String(e.message || e) }, 120);
     }
