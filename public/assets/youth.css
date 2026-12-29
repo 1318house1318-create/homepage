@@ -1,0 +1,214 @@
+/* 메인·꿈지원사업·청카·딩가동·소식 전용 디자인. 법인소개 쪽 페이지에는 넣지 않습니다. */
+.yt{--k:#151412;--c:#8FD6FF;--c2:#FFE66B;--c3:#E2FDB8;color:var(--k)}
+.yt[data-y=chungka]{--c:#FFAF6B;--c2:#FFE66B;--c3:#CDEBFF}
+.yt[data-y=ding2]{--c:#BDEB76;--c2:#FFD9B0;--c3:#FFF3B0}
+.yt[data-y=ding4]{--c:#74ECD2;--c2:#FFC9D8;--c3:#E4FFF7}
+.yt[data-y=dream]{--c:#FFB9D6;--c2:#FFE66B;--c3:#CDF7FB}
+.yt h1,.yt h2,.yt h3,.yt button[data-pick],.yt-ans b,.yt .bl-card strong,.yt .club strong,.yt .room strong,.yt .promise li,.yt .join4 .title,.yt-name{font-family:'Jua','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em}
+.yt h2{font-size:clamp(27px,3.2vw,38px);line-height:1.2}
+.yt .head-row{margin-bottom:16px}
+.yt a:focus-visible,.yt button:focus-visible{outline:4px solid #1C6BFF;outline-offset:3px}
+.yt .more{color:var(--k);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.yt .btn-accent{background:var(--k);color:#fff}
+.yt .btn-line{background:#fff;border:2px solid var(--k)}
+.yt .kicker{color:var(--k)}
+.yt .thumb{border:3px solid var(--k);transition:transform .2s}
+.yt .news-card:nth-child(odd):hover .thumb{transform:rotate(-2deg)}.yt .news-card:nth-child(even):hover .thumb{transform:rotate(2deg)}
+.yt .news-card:hover .t{color:var(--k);text-decoration:underline;text-underline-offset:3px}
+.yt .frame{border:3px solid var(--k);border-radius:16px;overflow:hidden}
+.yt .notice-list,.yt .nn-board .board{border-top:3px solid var(--k)}
+/* 메인 첫 화면 */
+.yt-hero{background:var(--c);overflow:hidden}
+.yt-home-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:36px;align-items:center;padding-top:18px;padding-bottom:28px}
+.yt h1{font-size:clamp(40px,4.9vw,64px);line-height:1.12}
+.yt h1 span{white-space:nowrap}
+.yt-say p{font-size:18px;margin:18px 0 12px}
+.yt-pick{display:flex;flex-wrap:wrap;gap:10px}
+.yt button[data-pick]{min-height:56px;padding:8px 24px;border:3px solid var(--k);border-radius:999px;background:#fff;color:var(--k);font-size:21px;cursor:pointer}
+.yt button[data-pick=do]{background:var(--c2)}
+.yt button[data-pick]:hover,.yt button[data-pick][aria-pressed=true]{background:var(--k);color:#fff}
+.yt-ans{display:block;margin-top:16px;background:#fff;border:3px solid var(--k);border-radius:6px 24px 24px 24px;padding:14px 22px;min-height:88px}
+.yt-ans:hover{color:var(--k)}
+.yt-ans.chungka{background:#FFD3AC}.yt-ans.ding2{background:#D9F5AE}.yt-ans.ding4{background:#B9F6E7}
+.yt-ans b{display:block;font-size:25px;line-height:1.3}.yt-ans span{font-size:15.5px}
+.yt-gang{display:flex;justify-content:space-around;align-items:flex-end;height:112px;padding:0 18px;margin-bottom:-6px}
+.yt-gang img{height:100px;width:auto;transform-origin:50% 100%}
+.yt-gang img:nth-child(3){height:112px}
+.yt-gang.hop img{animation:ythop .55s}.yt-gang.hop img:nth-child(even){animation-delay:.1s}.yt-gang.hop img:nth-child(3){animation-delay:.18s}
+.yt-gang.nap img{animation:ytnap 1.6s}.yt-gang.nap img:nth-child(even){animation-name:ytnap2}
+@keyframes ythop{35%{transform:translateY(-20px) rotate(-6deg)}70%{transform:rotate(4deg)}}
+@keyframes ytnap{30%,75%{transform:rotate(-14deg) scaleY(.9)}}@keyframes ytnap2{30%,75%{transform:rotate(14deg) scaleY(.9)}}
+.yt-tv .slider{height:clamp(340px,38vw,500px);border:5px solid var(--k);border-radius:28px}
+.yt-tv .slide .cap{bottom:70px}.yt-tv .slider-ui{bottom:16px}.yt-tv .slide h2{font-size:clamp(22px,2.3vw,30px)}
+.yt-tv .slide .tag-pill{background:var(--c2);color:var(--k)}.yt-tv .slide a.more{color:#fff}
+.yt-tv .slide .d{margin:0}
+/* 메인 나머지 */
+.yt .believe{background:#fff;border:0}
+.yt .bl-head h2{font-size:clamp(26px,2.6vw,34px)}
+.yt .bl-head p{color:#33302c}
+.yt .bl-card{border:3px solid var(--k);border-radius:24px}
+.yt .bl-card:nth-child(1){background:#CDEBFF}.yt .bl-card:nth-child(2){background:#FFD6E6}.yt .bl-card:nth-child(3){background:var(--c3)}
+.yt .bl-n{display:none}.yt .bl-card strong{font-size:22px;line-height:1.25}.yt .bl-card p{color:#2b2926}.yt .bl-q{color:var(--k)}
+.yt[data-y=home] #news{background:var(--c2)}
+.yt .cal-box,.yt .up2 li{background:#fff}.yt .cal-box{border:3px solid var(--k)}
+.yt[data-y=home] #youth{background:#D9F5AE}
+.yt[data-y=home] #join .card{border:3px solid var(--k)!important;color:var(--k)!important;border-radius:24px}
+.yt #join .card .text{color:#2b2926!important}
+.yt #join .card:nth-child(1){background:#FFAF6B!important}.yt #join .card:nth-child(2){background:#CDEBFF}.yt #join .card:nth-child(3){background:#FFD6E6}.yt #join .card:nth-child(4){background:#FEE500}
+.yt .join4 .title{font-size:25px;line-height:1.25}
+/* 공간 페이지 */
+.yt .space-hero{background:var(--c)}
+.yt .space-hero .lead,.yt .space-hero .rows strong{color:var(--k)}
+.yt .space-title{font-size:clamp(60px,8vw,104px);line-height:1}
+.yt .space-hero-photo{border:4px solid var(--k);border-radius:30px;transform:rotate(1.5deg)}
+.yt .brand-row{background:#fff;border:3px solid var(--k);border-radius:24px;padding:12px 18px}
+.yt .chip{background:#fff;color:var(--k);border:2px solid var(--k)}.yt .chip:hover{background:var(--k);color:#fff}
+.yt .section.white{border:0}
+.yt .promise{margin-top:14px}
+.yt .promise li{border:3px solid var(--k);font-size:20px;border-radius:22px;padding:14px 18px;line-height:1.3}
+.yt .promise li:nth-child(1){background:var(--c)}.yt .promise li:nth-child(2){background:var(--c2)}.yt .promise li:nth-child(3){background:var(--c3)}
+.yt .promise li span{background:var(--k)}
+.yt.space-page #news{background:var(--c3)}
+.yt.space-page #clubs{background:var(--c2)}
+.yt.space-page #visit{background:var(--c)}.yt #visit .lead{color:var(--k)}
+.yt .council-list li{background:var(--c3);border:2px solid var(--k);border-radius:16px}
+.yt .council-img{border:3px solid var(--k)}
+.yt .club,.yt .room{border:3px solid var(--k);border-radius:22px;overflow:hidden}
+.yt .club strong{font-size:23px}.yt .club-kind,.yt .club-time{color:var(--k)}.yt .club p,.yt .room span{color:#3d3a35}
+.yt .room strong{font-size:19px;line-height:1.25}
+.yt .room:hover img,.yt .club:hover .club-img{transform:scale(1.05)}.yt .room img{transition:transform .25s}
+.yt .room:not(.has-pic){background:var(--c2)}
+.yt .nn-board{background:#fff;border:3px solid var(--k);border-radius:22px}
+/* 꿈지원사업 */
+.yt-top{padding-top:30px;padding-bottom:30px}
+.yt-name{font-size:24px;margin-top:8px!important}
+.yt-top .lead{color:var(--k);margin-top:8px!important}
+.yt .subnav a{color:var(--k);border:2px solid var(--k)}
+.yt .subnav a:hover,.yt .subnav a.on,.yt .subnav a.on2{background:var(--k);border-color:var(--k);color:#fff}
+.yt .prog-photo{border:4px solid var(--k);border-radius:28px}
+.yt .prog-text h2{font-size:clamp(32px,4vw,46px)}.yt .prog-text .lead{color:#2b2926}
+.yt .prog-items li,.yt .section.white .prog-items li{background:#fff;border:2px solid var(--k)}
+.yt #arts{background:#fff}.yt #career{background:#CDF7FB}.yt #camp{background:var(--c2)}.yt #self{background:#E2FDB8}.yt #festival{background:#FFD6E6}
+.yt .jcjy{border:2px solid var(--k)}
+/* 소식 */
+.yt[data-y=news] h1{font-size:clamp(44px,6vw,72px)}
+@media(max-width:900px){.yt-home-in{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:24px}.yt .space-hero-photo{transform:none}}
+@media(max-width:600px){.yt-gang{height:80px;padding:0 6px}.yt-gang img{height:70px}.yt-gang img:nth-child(3){height:80px}.yt-tv .slider{height:320px;border-width:4px}.yt button[data-pick]{flex:1 1 100%}.yt .promise li{font-size:18px}.yt .bl-grid{padding-bottom:4px}}
+@media(prefers-reduced-motion:reduce){.yt-gang img{animation:none!important}.yt .thumb,.yt .room img{transition:none}}
+.yt .news-card .tags,.yt .news-card .tags *{color:var(--k)}
+.yt .head-row .sub,.yt .news-card .d,.yt .notice-list .nd{color:#3d3a35}
+.yt .section.dark .sub{color:#D6CFC6}.yt .section.dark .more{color:#fff}
+.yt[data-y=home] #news,.yt.space-page #news{padding-top:24px!important}
+.yt-home h1{font-size:clamp(32px,3.1vw,40px);line-height:1.2}
+.yt-home .yt-say p{font-size:16px;margin:12px 0 10px}
+.yt-home .yt-pick{flex-direction:column;align-items:stretch;gap:8px}
+.yt-home button[data-pick]{min-height:50px;font-size:19px}
+.yt-home .yt-ans{margin-top:12px;padding:12px 18px}.yt-home .yt-ans b{font-size:21px}.yt-home .yt-ans span{font-size:14.5px}
+.yt-home .yt-gang{padding:0 60px}
+@media(max-width:600px){.yt-home h1{font-size:32px}.yt-home .yt-gang{padding:0 6px}.yt-tv .slider{height:340px}}
+.yt-home h1 span{display:block}
+.yt-tv .slide h2{font-size:clamp(19px,1.9vw,24px)}.yt-tv .slide .cap .wrap{gap:7px}.yt-tv .slide .cap{bottom:62px}
+.yt-tv .slide .tag-pill{font-size:13px;padding:4px 12px}.yt-tv .slide .d{font-size:13.5px}
+.yt-tv .slide::after{background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.8) 100%)}
+/* 왼쪽 글씨와 오른쪽(마스코트+사진)의 위아래 끝을 맞춤: 사진 높이는 왼쪽 높이를 따라감 */
+.yt-home .yt-ans{min-height:96px}
+@media(min-width:901px){
+.yt-home-in{align-items:stretch;padding-top:24px}
+.yt-home h1{margin-top:-5px}
+.yt-tv{display:flex;flex-direction:column;min-height:0}
+.yt-tv .yt-gang{flex:none;height:62px;padding:0 90px}.yt-tv .yt-gang img{height:56px}.yt-tv .yt-gang img:nth-child(3){height:62px}
+.yt-tv .slider{flex:1 1 0;height:0;min-height:0}
+}
+/* 사진 위 글씨를 두 줄로 모아 얼굴을 덜 가림 */
+@media(min-width:901px){
+.yt-tv .slide .cap{bottom:50px}
+.yt-tv .slide .cap .wrap{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:center;gap:6px 12px}
+.yt-tv .slide h2{grid-column:1/-1;grid-row:2}
+.yt-tv .slide a.more{font-size:14px;justify-self:start}
+.yt-tv .slider-ui{bottom:8px}.yt-tv .arrows button{width:40px;height:40px}
+}
+/* ---- 색 정리: 한 페이지에 대표색 하나 + 검정·흰색. 대표색은 첫 화면과 강조에만 씁니다. ---- */
+.yt{--c:#6EC1FF;--c2:#fff;--c3:#fff;--n:#F4F2EC}
+.yt[data-y=home]{--c:#6EC1FF;--c2:#fff;--c3:#fff}
+.yt[data-y=chungka]{--c:#FF9A4D;--c2:#fff;--c3:#fff}
+.yt[data-y=ding2]{--c:#A6DB55;--c2:#fff;--c3:#fff}
+.yt[data-y=ding4]{--c:#4FDDBF;--c2:#fff;--c3:#fff}
+.yt[data-y=dream]{--c:#B7A4FF;--c2:#fff;--c3:#fff}
+.yt h1,.yt h2,.yt h3,.yt button[data-pick],.yt-ans b,.yt .bl-card strong,.yt .club strong,.yt .room strong,.yt .promise li,.yt .join4 .title,.yt-name{font-family:'Do Hyeon','Noto Sans KR',sans-serif}
+.yt button[data-pick=do]{background:var(--k);color:#fff}
+.yt button[data-pick=rest][aria-pressed=true],.yt button[data-pick]:hover{background:var(--k);color:#fff}
+.yt-ans.chungka,.yt-ans.ding2,.yt-ans.ding4{background:#fff}
+.yt-tv .slide .tag-pill{background:#fff}
+.yt .bl-card:nth-child(n){background:#fff}
+.yt[data-y=home] #news,.yt.space-page #news,.yt.space-page #clubs{background:var(--n)}
+.yt[data-y=home] #youth,.yt #arts,.yt #camp,.yt #festival{background:#fff}
+.yt #career,.yt #self{background:var(--n)}
+.yt[data-y=home] #join .card:nth-child(n){background:#fff!important}
+.yt[data-y=home] #join .card:nth-child(1){background:var(--c)!important}
+.yt .promise li:nth-child(n){background:#fff}.yt .promise li span{background:var(--c);color:var(--k)}
+.yt .council-list li{background:#fff}
+.yt .room:not(.has-pic){background:var(--n)}
+.yt .thumb,.yt .club,.yt .room,.yt .bl-card,.yt .promise li,.yt .cal-box,.yt .nn-board,.yt[data-y=home] #join .card{border-width:2px!important}
+/* 공간 소개칸: 왼쪽 글을 촘촘하게 하고 사진과 위아래 끝을 맞춤 */
+.yt .space-hero{padding:24px 0 20px!important}
+.yt .space-hero-text{gap:10px}
+.yt .space-title{font-size:clamp(48px,5vw,68px)}
+.yt .space-hero .lead{font-size:16px;line-height:1.6}
+.yt .space-hero .space-sub{margin:0!important}
+.yt .space-hero .rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px;font-size:15px;line-height:1.5;border-top:2px solid var(--k);padding-top:10px}
+.yt .space-hero .rows>div{flex-direction:column;gap:0}
+.yt .space-hero .rows strong{flex:none}
+.yt .space-hero .rows span{overflow-wrap:anywhere}
+.yt .ext-links{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.yt .ext-links .btn{min-height:36px;padding:4px 13px;font-size:14px;white-space:nowrap}
+.yt .space-hero .brand-row{padding:8px 14px;border-width:2px}.yt .space-hero .brand-mascots img{height:72px}.yt .space-hero .space-logo{flex-basis:280px}
+.yt .space-jump{margin-top:14px;gap:8px}.yt .space-jump .chip{padding:5px 14px}
+@media(min-width:901px){
+.yt .space-hero-grid{align-items:stretch;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:36px}
+.yt img.space-hero-photo{transform:none;aspect-ratio:auto!important;height:0;min-height:100%;border-radius:24px}
+}
+@media(max-width:600px){.yt .space-hero .rows{grid-template-columns:minmax(0,1fr)}.yt .space-hero .rows>div{flex-direction:row;gap:12px}.yt .space-hero .rows strong{flex:0 0 44px}.yt .space-hero .brand-mascots img{height:56px}}
+/* 대표색 파스텔톤 (메인은 특정 정당 색이 떠오르지 않도록 연보라) */
+.yt[data-y=home]{--c:#DFD7F7}
+.yt[data-y=chungka]{--c:#FFDDBF}
+.yt[data-y=ding2]{--c:#DBEFBC}
+.yt[data-y=ding4]{--c:#C6EFE5}
+.yt[data-y=dream]{--c:#FAD7E1}
+/* 메인 최신 영상 제목: 검은 바탕에서 더 또렷하게 */
+.yt #video .video .vt{color:#fff!important;font-weight:800!important;font-size:16.5px;line-height:1.45;opacity:1}
+/* 메인 지향점 칸: 제목을 한 줄로, 왼쪽 글을 줄여 오른쪽 카드의 빈칸도 함께 줄임 */
+.yt .bl-head h2{font-size:min(28px,5.9vw);white-space:nowrap;margin:4px 0 8px}
+@media(min-width:1101px){.yt .bl-head h2{font-size:clamp(23px,2.2vw,28px)}.yt .bl-row .bl-head p{line-height:1.56}.yt .bl-card{padding:18px 20px}}
+/* 메인: 공간 네 곳 바로가기 (이름만 있는 얇은 한 줄) */
+.yt .yt-go{padding:18px 0 0;background:#fff}
+.yt-go4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.yt-go4 a{display:flex;align-items:center;justify-content:center;gap:10px;height:60px;background:var(--p);border:2px solid var(--k);border-radius:999px;color:var(--k);text-decoration:none;transition:transform .15s}
+.yt-go4 a:hover,.yt-go4 a:focus-visible{transform:translateY(-3px)}
+.yt-go4 b{font:400 21px/1.2 'Do Hyeon','Noto Sans KR',sans-serif;white-space:nowrap}
+.yt-go4 img,.yt-go4 svg{flex:none;width:40px;height:44px;object-fit:contain;order:-1}
+.yt-go4 svg{width:36px;height:36px}
+@media(max-width:700px){.yt-go4{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.yt-go4 a{height:54px;gap:6px}.yt-go4 b{font-size:18px}.yt-go4 img{width:32px;height:38px}.yt-go4 svg{width:30px;height:30px}}
+/* 메인: 일정이 적은 달에 빈자리 대신 보이는 안내 */
+.yt-free{display:none}
+@media(min-width:961px){
+.few>div:last-child{display:flex;flex-direction:column}
+.few .yt-free{display:flex;flex:1;align-items:center;gap:14px;margin-top:14px;padding:18px 26px;background:var(--c);border:2px solid var(--k);border-radius:22px}
+.cal-row.few{align-items:stretch}.few .yt-free>div{flex:1}
+.yt-free b{font:400 26px/1.25 'Do Hyeon','Noto Sans KR',sans-serif}.yt-free p{margin:6px 0 12px;font-size:15.5px}
+.yt-free img{height:96px;width:auto}}
+/* 덜 바뀐 칸 맞추기 */
+.yt .tr-left,.yt .tr-sub{border:2px solid var(--k);border-radius:22px}
+.yt .tr-list b{background:var(--c);color:var(--k)}
+.yt .tr-sub strong{font:400 23px/1.25 'Do Hyeon','Noto Sans KR',sans-serif}.yt .tr-sub p{color:#33302c}
+.yt .up2 li{border:2px solid var(--k);border-left:8px solid var(--c);border-radius:14px}
+/* 휴대폰: 떠 있는 카톡·후원 버튼에 가리지 않게 넘기기 버튼과 글을 왼쪽으로 */
+@media(max-width:700px){.yt-tv .slider-ui{justify-content:flex-start;gap:14px}.yt-tv .slide .cap .wrap{padding-right:72px}}
+@media(max-width:700px){.yt-tv .slide::after{background:linear-gradient(180deg,rgba(0,0,0,0) 15%,rgba(0,0,0,.72) 60%,rgba(0,0,0,.85) 100%)}}
+/* 컴퓨터에서는 위 메뉴와 겹치므로, 메뉴가 접히는 화면에서만 바로가기를 보여 줍니다 */
+@media(min-width:861px){.yt .yt-go{display:none}}
+/* 지향점 칸: 휴대폰에서만 짧은 글과 짧은 카드로 (컴퓨터는 전체 글) */
+.yt .bl-m{display:none}
+@media(max-width:700px){.yt .bl-pc,.yt .bl-card p{display:none}.yt .bl-m{display:block}
+.yt .bl-card{justify-content:space-between;gap:12px}.yt .bl-card strong{margin:0}.yt .bl-q{margin:0;padding:0;font-size:15px}}
+/* 휴대폰 메인 사진: 멈춤 버튼이 떠 있는 카톡·후원 버튼에 가리지 않게 왼쪽으로 */
+@media(max-width:700px){.slider .slider-ui{justify-content:flex-start;gap:14px}}

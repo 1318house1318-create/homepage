@@ -194,15 +194,17 @@ function mainOk(p) {
   return !t.includes('메인제외') && !t.includes('보관') && !String(p.board || '').startsWith('딩2');
 }
 
+// 화면을 고르는 데만 쓰는 꼬리표라 방문자에게는 보이지 않게 합니다.
+const HIDE_TAGS = ['보관', '메인', '메인제외', '팝업'];
 const BOARD_TAGS = ['공지', '열린게시판', '예산공개', '자료실'];
 const PLACE_TAGS = ['청카', '딩가동2번지', '딩가동4번지', '내일더하기'];
 function newsCard(p, only) {
   const img = p.cover ? `style="background-image:url('${esc(p.cover)}')"` : '';
   // 공간 페이지(청카·딩가동·내일더하기)에서는 그 공간 꼬리표만 보여 줍니다
-  const tags = only ? [only] : (p.tags || []).filter(t => t !== '청소년활동' && t !== '보관' && t !== '메인' && t !== '메인제외').slice(0, 3);
+  const tags = only ? [only] : (p.tags || []).filter(t => t !== '청소년활동' && !HIDE_TAGS.includes(t)).slice(0, 3);
   return `<a class="news-card" href="post.html?id=${encodeURIComponent(p.id)}">
     <div class="thumb" ${img} role="img" aria-label="${esc(p.title)} 대표 사진"></div>
-    <div class="tags">${(tags.length ? tags : (p.tags || []).slice(0, 1)).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+    <div class="tags">${(tags.length ? tags : (p.tags || []).filter(t => !HIDE_TAGS.includes(t)).slice(0, 1)).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
     <span class="t">${esc(p.title)}</span>
     <span class="d">${fmtDate(p.date)}</span>
   </a>`;
@@ -265,7 +267,7 @@ async function renderSlider(el) {
   slides.innerHTML = items.map((p, i) => `
     <div class="slide${i === 0 ? ' on' : ''}" style="background-image:url('${esc(p.cover)}')" role="group" aria-roledescription="슬라이드" aria-label="${i + 1} / ${items.length}">
       <div class="cap"><div class="wrap">
-        <span class="tag-pill">${esc((p.tags || []).find(t => t !== '메인') || '소식')}</span>
+        <span class="tag-pill">${esc((p.tags || []).find(t => !HIDE_TAGS.includes(t)) || '소식')}</span>
         <h2>${esc(p.title)}</h2>
         <span class="d">${fmtDate(p.date)}</span>
         <a class="more" href="post.html?id=${encodeURIComponent(p.id)}">자세히 보기 →</a>
@@ -483,7 +485,7 @@ async function renderPost(el) {
   el.innerHTML = `
     <a class="more" href="news.html">← 소식 목록</a>
     <h1 style="margin-top:20px">${esc(post.title)}</h1>
-    <div class="meta">${fmtDate(post.date)} ${(post.tags || []).map(t => `<a class="tag" href="news.html?tag=${encodeURIComponent(t)}">${esc(t)}</a>`).join('')}</div>
+    <div class="meta">${fmtDate(post.date)} ${(post.tags || []).filter(t => !HIDE_TAGS.includes(t)).map(t => `<a class="tag" href="news.html?tag=${encodeURIComponent(t)}">${esc(t)}</a>`).join('')}</div>
     <div class="body">${post.html || ''}</div>
     <div class="share">
       <button type="button" class="btn btn-line" id="blog-copy">네이버 블로그용 복사</button>
@@ -730,6 +732,7 @@ async function renderSchedule(row) {
     drawCal();
   });
   drawCal();
+  row.classList.toggle('few', upcoming.length <= 6);
   listEl.innerHTML = upcoming.slice(0, 12).map(e => {
     const dt = new Date(e.d + 'T00:00:00');
     const ed = e.end ? new Date(e.end + 'T00:00:00') : null;
