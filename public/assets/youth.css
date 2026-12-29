@@ -106,3 +106,7 @@
 .yt-home .yt-ans{margin-top:12px;padding:12px 18px}.yt-home .yt-ans b{font-size:21px}.yt-home .yt-ans span{font-size:14.5px}
 .yt-home .yt-gang{padding:0 60px}
 @media(max-width:600px){.yt-home h1{font-size:32px}.yt-home .yt-gang{padding:0 6px}.yt-tv .slider{height:340px}}
+.yt-home h1 span{display:block}
+.yt-tv .slide h2{font-size:clamp(19px,1.9vw,24px)}.yt-tv .slide .cap .wrap{gap:7px}.yt-tv .slide .cap{bottom:62px}
+.yt-tv .slide .tag-pill{font-size:13px;padding:4px 12px}.yt-tv .slide .d{font-size:13.5px}
+.yt-tv .slide::after{background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.8) 100%)}

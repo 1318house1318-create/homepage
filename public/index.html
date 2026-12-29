@@ -10,7 +10,7 @@
 <meta property="og:description" content="청소년들의 정서적 회복과 건강한 성장">
 <link rel="stylesheet" href="assets/style.css?v=bd18b24f">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
-<link rel="stylesheet" href="assets/youth.css?v=2">
+<link rel="stylesheet" href="assets/youth.css?v=3">
 <script src="assets/app.js?v=bd18b24f" defer></script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="사단법인 1318상상발전소">
@@ -24,7 +24,7 @@
 <section class="yt-hero yt-home">
   <div class="wrap yt-home-in">
     <div class="yt-say">
-      <h1><span>아무것도 하지</span> <span>않아도 되지만,</span> <span>무엇이든</span> <span>할 수 있는 곳</span></h1>
+      <h1><span>아무것도 하지</span> <span>않아도 되지만,</span> <span>무엇이든 할 수 있는 곳</span></h1>
       <p>오늘은 어떤 기분인가요? 하나 골라 보세요.</p>
       <div class="yt-pick">
         <button type="button" data-pick="rest">아무것도 안 할래요</button>
@@ -175,7 +175,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   document.querySelectorAll('[data-pick]').forEach(b=>b.addEventListener('click',()=>{
     const rest=b.dataset.pick==='rest',l=(rest?R:D).filter(x=>x[0]!==last),x=l[Math.floor(Math.random()*l.length)];last=x[0];
     document.querySelectorAll('[data-pick]').forEach(o=>o.setAttribute('aria-pressed',o===b));
-    a.href=x[2]+'.html#rooms';a.className='yt-ans '+x[2];a.innerHTML=`<b>${x[0]}</b><span>${x[1]}, 무료입니다. 구경하러 가기 →</span>`;
+    a.href=x[2]+'.html#rooms';a.className='yt-ans '+x[2];a.innerHTML=`<b>${x[0]}</b><span>${x[1]} (무료) 보러&nbsp;가기&nbsp;→</span>`;
     g.className='yt-gang';void g.offsetWidth;g.classList.add(rest?'nap':'hop');
   }));
 });
