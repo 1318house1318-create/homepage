@@ -69,3 +69,9 @@
 @media(max-width:900px){.nl-hero-in,.nl-cur{grid-template-columns:minmax(0,1fr);gap:24px}.nl-photos{grid-template-columns:repeat(2,minmax(0,1fr))}.nl-diff li{grid-template-columns:minmax(0,1fr);gap:4px}}
 @media(max-width:600px){.nl-band{padding:26px 0}.nl-machine{grid-template-columns:minmax(0,1fr) 92px}.nl-bulb{width:112px;margin-left:-14px}.nl-paper{padding:20px 16px 16px}.nl-paper li{padding:7px 12px;min-height:50px}.nl-paper li b{font-size:18px}.nl-paper li span{font-size:13px}.nl-who{grid-template-columns:minmax(0,1fr)}.nl-who li{font-size:17px}.nl-photos{gap:12px}.nl-photos b{font-size:19px}.nl-photos img{border-width:3px;border-radius:18px}}
 @media(prefers-reduced-motion:reduce){.nl-bulb.on{animation:none}.nl-photos img{transition:none}}
+/* 소식 칸도 같은 스타일로 */
+.nl #news{background:#fff}
+.nl #news .thumb,.nl #news .nn-board{border:2px solid var(--k);border-radius:18px}
+.nl #news .nn-board{background:#fff}
+.nl #news .tag,.nl #news a.more{color:var(--k)}
+.nl #news a.more{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
