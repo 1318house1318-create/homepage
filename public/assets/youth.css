@@ -206,3 +206,5 @@
 @media(max-width:700px){.yt-tv .slide::after{background:linear-gradient(180deg,rgba(0,0,0,0) 15%,rgba(0,0,0,.72) 60%,rgba(0,0,0,.85) 100%)}}
 /* 컴퓨터에서는 위 메뉴와 겹치므로, 메뉴가 접히는 화면에서만 바로가기를 보여 줍니다 */
 @media(min-width:861px){.yt .yt-go{display:none}}
+/* 지향점 칸: 글을 줄인 짧은 카드 */
+.yt .bl-card{justify-content:space-between;gap:12px}.yt .bl-card strong{margin:0}.yt .bl-q{margin:0;padding:0;font-size:15px}
