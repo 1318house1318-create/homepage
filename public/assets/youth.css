@@ -174,3 +174,5 @@
 .yt[data-y=ding2]{--c:#DBEFBC}
 .yt[data-y=ding4]{--c:#C6EFE5}
 .yt[data-y=dream]{--c:#FAD7E1}
+/* 메인 최신 영상 제목: 검은 바탕에서 더 또렷하게 */
+.yt #video .video .vt{color:#fff!important;font-weight:800!important;font-size:16.5px;line-height:1.45;opacity:1}
