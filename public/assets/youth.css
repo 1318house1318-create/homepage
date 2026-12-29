@@ -127,3 +127,25 @@
 .yt-tv .slide a.more{font-size:14px;justify-self:start}
 .yt-tv .slider-ui{bottom:8px}.yt-tv .arrows button{width:40px;height:40px}
 }
+/* ---- 색 정리: 한 페이지에 대표색 하나 + 검정·흰색. 대표색은 첫 화면과 강조에만 씁니다. ---- */
+.yt{--c:#6EC1FF;--c2:#fff;--c3:#fff;--n:#F4F2EC}
+.yt[data-y=home]{--c:#6EC1FF;--c2:#fff;--c3:#fff}
+.yt[data-y=chungka]{--c:#FF9A4D;--c2:#fff;--c3:#fff}
+.yt[data-y=ding2]{--c:#A6DB55;--c2:#fff;--c3:#fff}
+.yt[data-y=ding4]{--c:#4FDDBF;--c2:#fff;--c3:#fff}
+.yt[data-y=dream]{--c:#B7A4FF;--c2:#fff;--c3:#fff}
+.yt h1,.yt h2,.yt h3,.yt button[data-pick],.yt-ans b,.yt .bl-card strong,.yt .club strong,.yt .room strong,.yt .promise li,.yt .join4 .title,.yt-name{font-family:'Do Hyeon','Noto Sans KR',sans-serif}
+.yt button[data-pick=do]{background:var(--k);color:#fff}
+.yt button[data-pick=rest][aria-pressed=true],.yt button[data-pick]:hover{background:var(--k);color:#fff}
+.yt-ans.chungka,.yt-ans.ding2,.yt-ans.ding4{background:#fff}
+.yt-tv .slide .tag-pill{background:#fff}
+.yt .bl-card:nth-child(n){background:#fff}
+.yt[data-y=home] #news,.yt.space-page #news,.yt.space-page #clubs{background:var(--n)}
+.yt[data-y=home] #youth,.yt #arts,.yt #camp,.yt #festival{background:#fff}
+.yt #career,.yt #self{background:var(--n)}
+.yt[data-y=home] #join .card:nth-child(n){background:#fff!important}
+.yt[data-y=home] #join .card:nth-child(1){background:var(--c)!important}
+.yt .promise li:nth-child(n){background:#fff}.yt .promise li span{background:var(--c);color:var(--k)}
+.yt .council-list li{background:#fff}
+.yt .room:not(.has-pic){background:var(--n)}
+.yt .thumb,.yt .club,.yt .room,.yt .bl-card,.yt .promise li,.yt .cal-box,.yt .nn-board,.yt[data-y=home] #join .card{border-width:2px!important}
