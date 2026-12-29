@@ -1379,3 +1379,22 @@ body:has(.subnav) section[id]{scroll-margin-top:130px}
 .rs-lib-b .board-row .bt{white-space:normal;line-height:1.5}
 @media (max-width:1000px){.rs-split{grid-template-columns:1fr}}
 @media (max-width:600px){.rs-lib-b .board-row{grid-template-columns:minmax(0,1fr);gap:2px}}
+
+/* 내일더하기: 대상·입학 절차·자주 묻는 질문 */
+.nw-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.nw-list li{background:#fff;border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:14px;padding:16px 18px;font-weight:600;line-height:1.5}
+.nh-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:40px;align-items:start}
+.nh-steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:12px}
+.nh-steps li{counter-increment:s;position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px 14px 62px;min-height:66px}
+.nh-steps li::before{content:counter(s);position:absolute;left:16px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;display:grid;place-items:center}
+.nh-steps b{display:block;font-size:17px}
+.nh-steps span{font-size:15px;color:#555;line-height:1.5}
+.nh-faq{display:grid;gap:10px}
+.nh-faq details{background:#fff;border:1px solid var(--line);border-radius:14px}
+.nh-faq summary{list-style:none;cursor:pointer;padding:15px 18px;font-weight:700;display:flex;justify-content:space-between;gap:12px}
+.nh-faq summary::-webkit-details-marker{display:none}
+.nh-faq summary::after{content:'+';color:var(--teal);font-weight:800}
+.nh-faq details[open] summary::after{content:'−'}
+.nh-faq p{margin:0;padding:0 18px 16px;color:#444;line-height:1.65;font-size:15px}
+.naeil-cur #admission .rows a{color:inherit}
+@media(max-width:860px){.nw-list,.nh-grid{grid-template-columns:1fr}.nh-grid{gap:28px}}
