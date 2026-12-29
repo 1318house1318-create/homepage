@@ -116,7 +116,7 @@
 .yt-home-in{align-items:stretch;padding-top:24px}
 .yt-home h1{margin-top:-5px}
 .yt-tv{display:flex;flex-direction:column;min-height:0}
-.yt-tv .yt-gang{flex:none;height:88px}.yt-tv .yt-gang img{height:80px}.yt-tv .yt-gang img:nth-child(3){height:88px}
+.yt-tv .yt-gang{flex:none;height:62px;padding:0 90px}.yt-tv .yt-gang img{height:56px}.yt-tv .yt-gang img:nth-child(3){height:62px}
 .yt-tv .slider{flex:1 1 0;height:0;min-height:0}
 }
 /* 사진 위 글씨를 두 줄로 모아 얼굴을 덜 가림 */
