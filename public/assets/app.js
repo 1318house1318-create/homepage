@@ -322,7 +322,7 @@ async function renderDingga(el) {
     ${events ? `<ul class="notice-list" style="margin-top:18px">${events}</ul>` : ''}`;
 }
 
-/* ---------- 딩가동 소식: 왼쪽 사진 2칸 + 오른쪽 게시판 1칸 ---------- */
+/* ---------- 딩가동 소식: 왼쪽 사진(한 줄 4개, 두 줄) + 오른쪽 게시판 ---------- */
 async function renderSpaceNews(el) {
   const tag = el.dataset.spaceNews;
   const [data, news] = await Promise.all([getJSON(`/api/dingga?space=${el.dataset.dingga}&v=3`, null), getNews()]);
@@ -335,11 +335,11 @@ async function renderSpaceNews(el) {
   const fresh = (d.notices || []).filter(n => n.image && Date.parse(n.date) > since && !ours.some(p => plain(p.title) === plain(n.title))).slice(0, 2);
   const cards = [...fresh.map(n => ({ href: n.url, ext: true, img: n.image, t: n.title, sub: `공지 · ${fmtDate(n.date)}` })),
                  ...site.slice(0, 3).map(p => ({ href: p.url, ext: true, img: p.thumb, t: p.title, sub: '딩가동 사이트' })),
-                 ...ours.slice(0, 3).map(p => ({ href: `post.html?id=${encodeURIComponent(p.id)}`, img: p.cover, t: p.title, sub: fmtDate(p.date) }))].slice(0, 6);
+                 ...ours.slice(0, 3).map(p => ({ href: `post.html?id=${encodeURIComponent(p.id)}`, img: p.cover, t: p.title, sub: fmtDate(p.date) }))].slice(0, 8);
   const more = [...site.slice(3), ...ours.slice(3)];
-  while (cards.length < 6 && more.length) { const p = more.shift(); cards.push(p.thumb ? { href: p.url, ext: true, img: p.thumb, t: p.title, sub: '딩가동 사이트' } : { href: `post.html?id=${encodeURIComponent(p.id)}`, img: p.cover, t: p.title, sub: fmtDate(p.date) }); }
+  while (cards.length < 8 && more.length) { const p = more.shift(); cards.push(p.thumb ? { href: p.url, ext: true, img: p.thumb, t: p.title, sub: '딩가동 사이트' } : { href: `post.html?id=${encodeURIComponent(p.id)}`, img: p.cover, t: p.title, sub: fmtDate(p.date) }); }
   const rows = [...(d.notices || []).map(x => ({ ...x, k: '공지' })), ...(d.events || []).map(x => ({ ...x, k: '행사' }))]
-    .sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 8);
+    .sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 7);
   el.innerHTML = `
     <div class="nn-photos sn-photos">${cards.map(c => `<a class="news-card" href="${esc(c.href)}"${c.ext ? ' target="_blank" rel="noopener"' : ''}>
       <div class="thumb" style="background-image:url('${esc(c.img)}')" role="img" aria-label="${esc(c.t)}"></div>
