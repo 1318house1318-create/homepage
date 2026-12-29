@@ -204,3 +204,5 @@
 /* 휴대폰: 떠 있는 카톡·후원 버튼에 가리지 않게 넘기기 버튼과 글을 왼쪽으로 */
 @media(max-width:700px){.yt-tv .slider-ui{justify-content:flex-start;gap:14px}.yt-tv .slide .cap .wrap{padding-right:72px}}
 @media(max-width:700px){.yt-tv .slide::after{background:linear-gradient(180deg,rgba(0,0,0,0) 15%,rgba(0,0,0,.72) 60%,rgba(0,0,0,.85) 100%)}}
+/* 컴퓨터에서는 위 메뉴와 겹치므로, 메뉴가 접히는 화면에서만 바로가기를 보여 줍니다 */
+@media(min-width:861px){.yt .yt-go{display:none}}
