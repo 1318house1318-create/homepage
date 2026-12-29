@@ -168,3 +168,9 @@
 .yt img.space-hero-photo{transform:none;aspect-ratio:auto!important;height:0;min-height:100%;border-radius:24px}
 }
 @media(max-width:600px){.yt .space-hero .rows{grid-template-columns:minmax(0,1fr)}.yt .space-hero .rows>div{flex-direction:row;gap:12px}.yt .space-hero .rows strong{flex:0 0 44px}.yt .space-hero .brand-mascots img{height:56px}}
+/* 대표색 파스텔톤 (메인은 특정 정당 색이 떠오르지 않도록 연보라) */
+.yt[data-y=home]{--c:#DFD7F7}
+.yt[data-y=chungka]{--c:#FFDDBF}
+.yt[data-y=ding2]{--c:#DBEFBC}
+.yt[data-y=ding4]{--c:#C6EFE5}
+.yt[data-y=dream]{--c:#FAD7E1}

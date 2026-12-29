@@ -1,5 +1,5 @@
 /* 내일더하기 페이지 전용 디자인: 전구 마스코트의 굵은 선과 색을 씁니다. */
-.nl{--k:#151412;--y:#FFE66B;--lime:#E2FDB8;--mint:#CDF7FB;--g:#12B92B;--o:#FF9F1A;color:var(--k)}
+.nl{--k:#151412;--y:#FFF0AE;--lime:#E9F6D2;--mint:#DDF3F6;--g:#BFE8B4;--o:#FFD09A;color:var(--k)}
 .nl h1,.nl h2,.nl h3,.nl .nl-btn,.nl .nl-free,.nl .nl-diff b,.nl .nl-photos b,.nl .nl-paper b{font-family:'Jua','Noto Sans KR',sans-serif;font-weight:400;letter-spacing:-.01em}
 .nl h2{font-size:clamp(30px,4vw,44px);line-height:1.15}
 .nl-band{padding:30px 0}
@@ -13,7 +13,7 @@
 .nl-btns{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;margin-top:20px}
 .nl-btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:8px 26px;border:3px solid var(--k);border-radius:999px;background:#fff;color:var(--k);font-size:20px;cursor:pointer}
 .nl-btn.dark{background:var(--k);color:#fff}
-.nl-btn:hover{background:var(--g);color:#fff}
+.nl-btn:hover{background:var(--g);color:var(--k)}
 .nl-btn:focus-visible,.nl a:focus-visible,.nl summary:focus-visible{outline:4px solid #1C6BFF;outline-offset:3px}
 .nl-free{font-size:20px}
 .nl-machine{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 170px;column-gap:0;align-items:end}
