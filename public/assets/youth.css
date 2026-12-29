@@ -217,3 +217,9 @@
 @media(min-width:961px){.few .yt-free{flex-wrap:wrap}.few .yt-free>div{flex:1 1 270px}.yt-free .yt-who img{height:80px;width:auto}.yt-free .yt-who img.w{height:66px}}
 /* 메인 영상 제목을 더 또렷하게 */
 .home-video .video .vt{color:#fff!important;font-weight:800!important;font-size:16.5px!important;line-height:1.45}
+/* 메인 청소년활동 제목 옆 사진모음 바로가기 */
+.ph-go{display:flex;align-items:center;gap:14px}
+.ph-go a{display:inline-flex;align-items:center;gap:0;background:#DFD7F7;border:2px solid #151412;border-radius:999px;padding:6px 14px;font-size:15px;font-weight:700;color:#151412;text-decoration:none;white-space:nowrap}
+.ph-go a:hover,.ph-go a:focus-visible{background:#151412;color:#fff}
+@media(max-width:700px){.ph-o{display:none}.ph-go{gap:8px}.ph-go a{padding:4px 10px;font-size:13px}.ph-go svg{width:15px;height:15px}}
+.ph-go svg{margin-right:6px}
