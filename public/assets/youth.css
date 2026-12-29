@@ -149,3 +149,22 @@
 .yt .council-list li{background:#fff}
 .yt .room:not(.has-pic){background:var(--n)}
 .yt .thumb,.yt .club,.yt .room,.yt .bl-card,.yt .promise li,.yt .cal-box,.yt .nn-board,.yt[data-y=home] #join .card{border-width:2px!important}
+/* 공간 소개칸: 왼쪽 글을 촘촘하게 하고 사진과 위아래 끝을 맞춤 */
+.yt .space-hero{padding:24px 0 20px!important}
+.yt .space-hero-text{gap:10px}
+.yt .space-title{font-size:clamp(48px,5vw,68px)}
+.yt .space-hero .lead{font-size:16px;line-height:1.6}
+.yt .space-hero .space-sub{margin:0!important}
+.yt .space-hero .rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px;font-size:15px;line-height:1.5;border-top:2px solid var(--k);padding-top:10px}
+.yt .space-hero .rows>div{flex-direction:column;gap:0}
+.yt .space-hero .rows strong{flex:none}
+.yt .space-hero .rows span{overflow-wrap:anywhere}
+.yt .ext-links{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.yt .ext-links .btn{min-height:36px;padding:4px 13px;font-size:14px;white-space:nowrap}
+.yt .space-hero .brand-row{padding:8px 14px;border-width:2px}.yt .space-hero .brand-mascots img{height:72px}.yt .space-hero .space-logo{flex-basis:280px}
+.yt .space-jump{margin-top:14px;gap:8px}.yt .space-jump .chip{padding:5px 14px}
+@media(min-width:901px){
+.yt .space-hero-grid{align-items:stretch;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:36px}
+.yt img.space-hero-photo{transform:none;aspect-ratio:auto!important;height:0;min-height:100%;border-radius:24px}
+}
+@media(max-width:600px){.yt .space-hero .rows{grid-template-columns:minmax(0,1fr)}.yt .space-hero .rows>div{flex-direction:row;gap:12px}.yt .space-hero .rows strong{flex:0 0 44px}.yt .space-hero .brand-mascots img{height:56px}}
