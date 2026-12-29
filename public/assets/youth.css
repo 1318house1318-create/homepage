@@ -110,3 +110,20 @@
 .yt-tv .slide h2{font-size:clamp(19px,1.9vw,24px)}.yt-tv .slide .cap .wrap{gap:7px}.yt-tv .slide .cap{bottom:62px}
 .yt-tv .slide .tag-pill{font-size:13px;padding:4px 12px}.yt-tv .slide .d{font-size:13.5px}
 .yt-tv .slide::after{background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.8) 100%)}
+/* 왼쪽 글씨와 오른쪽(마스코트+사진)의 위아래 끝을 맞춤: 사진 높이는 왼쪽 높이를 따라감 */
+.yt-home .yt-ans{min-height:96px}
+@media(min-width:901px){
+.yt-home-in{align-items:stretch;padding-top:24px}
+.yt-home h1{margin-top:-5px}
+.yt-tv{display:flex;flex-direction:column;min-height:0}
+.yt-tv .yt-gang{flex:none;height:88px}.yt-tv .yt-gang img{height:80px}.yt-tv .yt-gang img:nth-child(3){height:88px}
+.yt-tv .slider{flex:1 1 0;height:0;min-height:0}
+}
+/* 사진 위 글씨를 두 줄로 모아 얼굴을 덜 가림 */
+@media(min-width:901px){
+.yt-tv .slide .cap{bottom:50px}
+.yt-tv .slide .cap .wrap{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:center;gap:6px 12px}
+.yt-tv .slide h2{grid-column:1/-1;grid-row:2}
+.yt-tv .slide a.more{font-size:14px;justify-self:start}
+.yt-tv .slider-ui{bottom:8px}.yt-tv .arrows button{width:40px;height:40px}
+}
