@@ -789,3 +789,6 @@ document.addEventListener('click', e => {
   document.body.append(box);
   box.querySelector('[data-x]').focus();
 }, true);
+
+// 정해진 날(data-before) 전까지는 이전 안내(data-before-html)를 보여 줍니다. 그날부터는 페이지에 적힌 새 안내가 그대로 보입니다.
+document.querySelectorAll('[data-before]').forEach(el => { if (kstToday() < el.dataset.before) el.innerHTML = el.dataset.beforeHtml; });
