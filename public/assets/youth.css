@@ -179,20 +179,15 @@
 /* 메인 지향점 칸: 제목을 한 줄로, 왼쪽 글을 줄여 오른쪽 카드의 빈칸도 함께 줄임 */
 .yt .bl-head h2{font-size:min(28px,5.9vw);white-space:nowrap;margin:4px 0 8px}
 @media(min-width:1101px){.yt .bl-head h2{font-size:clamp(23px,2.2vw,28px)}.yt .bl-row .bl-head p{line-height:1.56}.yt .bl-card{padding:18px 20px}}
-/* 메인: 어디로 가 볼래? (공간 네 곳 바로가기) */
-.yt .yt-go{padding:22px 0 4px;background:#fff}
-.yt-go .head-row{margin-bottom:12px;justify-content:flex-start;align-items:baseline;gap:12px}.yt-go .head-row .sub{margin:0}
-.yt-go4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.yt-go4 a{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;background:var(--p);border:2px solid var(--k);border-radius:22px;padding:16px 12px 0 18px;color:var(--k);text-decoration:none;overflow:hidden;transition:transform .15s}
-.yt-go4 a:hover,.yt-go4 a:focus-visible{transform:translateY(-4px)}
-.yt-go4 .g-t{display:flex;flex-direction:column;align-self:stretch;min-width:0;padding-bottom:14px}
-.yt-go4 b{font:400 23px/1.2 'Do Hyeon','Noto Sans KR',sans-serif;white-space:nowrap}
-.yt-go4 .g-t>span{font-size:14.5px;line-height:1.45;margin:5px 0 10px;word-break:keep-all}
-.yt-go4 em{font-style:normal;font-size:13px;font-weight:700;margin-top:auto}
-.yt-go4 img,.yt-go4 svg{flex:none;width:72px;height:84px;object-fit:contain;object-position:bottom}
-.yt-go4 svg{height:72px;margin-bottom:12px}
-@media(max-width:1100px){.yt-go4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.yt-go4{grid-template-columns:minmax(0,1fr);gap:10px}.yt-go4 a{padding-right:20px}}
+/* 메인: 공간 네 곳 바로가기 (이름만 있는 얇은 한 줄) */
+.yt .yt-go{padding:18px 0 0;background:#fff}
+.yt-go4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.yt-go4 a{display:flex;align-items:center;justify-content:center;gap:10px;height:60px;background:var(--p);border:2px solid var(--k);border-radius:999px;color:var(--k);text-decoration:none;transition:transform .15s}
+.yt-go4 a:hover,.yt-go4 a:focus-visible{transform:translateY(-3px)}
+.yt-go4 b{font:400 21px/1.2 'Do Hyeon','Noto Sans KR',sans-serif;white-space:nowrap}
+.yt-go4 img,.yt-go4 svg{flex:none;width:40px;height:44px;object-fit:contain;order:-1}
+.yt-go4 svg{width:36px;height:36px}
+@media(max-width:700px){.yt-go4{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.yt-go4 a{height:54px;gap:6px}.yt-go4 b{font-size:18px}.yt-go4 img{width:32px;height:38px}.yt-go4 svg{width:30px;height:30px}}
 /* 메인: 일정이 적은 달에 빈자리 대신 보이는 안내 */
 .yt-free{display:none}
 @media(min-width:961px){
