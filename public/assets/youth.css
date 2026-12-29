@@ -176,3 +176,6 @@
 .yt[data-y=dream]{--c:#FAD7E1}
 /* 메인 최신 영상 제목: 검은 바탕에서 더 또렷하게 */
 .yt #video .video .vt{color:#fff!important;font-weight:800!important;font-size:16.5px;line-height:1.45;opacity:1}
+/* 메인 지향점 칸: 제목을 한 줄로, 왼쪽 글을 줄여 오른쪽 카드의 빈칸도 함께 줄임 */
+.yt .bl-head h2{font-size:min(28px,5.9vw);white-space:nowrap;margin:4px 0 8px}
+@media(min-width:1101px){.yt .bl-head h2{font-size:clamp(23px,2.2vw,28px)}.yt .bl-row .bl-head p{line-height:1.56}.yt .bl-card{padding:18px 20px}}
