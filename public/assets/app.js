@@ -198,10 +198,12 @@ function mainOk(p) {
 const HIDE_TAGS = ['보관', '메인', '메인제외', '팝업'];
 const BOARD_TAGS = ['공지', '열린게시판', '예산공개', '자료실'];
 const PLACE_TAGS = ['청카', '딩가동2번지', '딩가동4번지', '내일더하기'];
+// 네 공간을 모두 고른 글은 공간 이름을 하나씩 늘어놓지 않고 '전체'로 묶습니다.
+const joinPlaces = tags => PLACE_TAGS.every(t => tags.includes(t)) ? [...tags.filter(t => !PLACE_TAGS.includes(t)), '전체'] : tags;
 function newsCard(p, only) {
   const img = p.cover ? `style="background-image:url('${esc(p.cover)}')"` : '';
   // 공간 페이지(청카·딩가동·내일더하기)에서는 그 공간 꼬리표만 보여 줍니다
-  const tags = only ? [only] : (p.tags || []).filter(t => t !== '청소년활동' && !HIDE_TAGS.includes(t)).slice(0, 3);
+  const tags = only ? [only] : joinPlaces(p.tags || []).filter(t => t !== '청소년활동' && !HIDE_TAGS.includes(t)).slice(0, 3);
   return `<a class="news-card" href="post.html?id=${encodeURIComponent(p.id)}">
     <div class="thumb" ${img} role="img" aria-label="${esc(p.title)} 대표 사진"></div>
     <div class="tags">${(tags.length ? tags : (p.tags || []).filter(t => !HIDE_TAGS.includes(t)).slice(0, 1)).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
@@ -303,8 +305,10 @@ async function renderNotices(el) {
   const items = (await getNews()).filter(p => (p.tags || []).includes(tag) && !(p.tags || []).includes('보관')).slice(0, Number(el.dataset.limit || 5));
   const SPACES = ['딩가동2번지', '딩가동4번지', '청카', '내일더하기'];
   el.innerHTML = items.length ? items.map(p => {
-    const sp = SPACES.find(t => (p.tags || []).includes(t));
-    const badge = sp && !el.dataset.tag ? `<span class="sp sp-${SPACES.indexOf(sp)}">${esc(sp)}</span>` : '';
+    const sp = SPACES.filter(t => (p.tags || []).includes(t));
+    // 공간을 하나만 고르면 그 이름, 넷 다 고르면 '전체', 둘이나 셋이면 '여러 공간'
+    const name = sp.length === 4 ? '전체' : sp.length > 1 ? '여러 공간' : sp[0];
+    const badge = name && !el.dataset.tag ? `<span class="sp sp-${sp.length > 1 ? 4 : SPACES.indexOf(name)}">${name}</span>` : '';
     return `<li><a href="post.html?id=${encodeURIComponent(p.id)}">${badge}<span class="nt">${esc(p.title)}</span><span class="nd">${fmtDate(p.date)}</span></a></li>`;
   }).join('') : '<li class="muted" style="padding:14px 4px">등록된 글이 없습니다.</li>';
 }
