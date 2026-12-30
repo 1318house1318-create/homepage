@@ -473,7 +473,10 @@ async function renderNewsPage(el) {
 async function renderPost(el) {
   const id = qs('id');
   let post = null;
-  if (id && id.startsWith('cl-')) post = await getJSON(`data/archive/posts/${encodeURIComponent(id)}.json`, null);
+  // 서버가 본문까지 넣어 보낸 화면이면 그대로 씁니다(functions/post.js). 다시 불러오지 않습니다.
+  const ready = el.dataset.ready && el.querySelector('.body');
+  if (ready) post = { ...JSON.parse(el.dataset.ready), html: ready.innerHTML };
+  else if (id && id.startsWith('cl-')) post = await getJSON(`data/archive/posts/${encodeURIComponent(id)}.json`, null);
   else if (id) post = await getJSON(`/api/post/${encodeURIComponent(id)}`, null);
   if (!post) {
     const p = (await getNews()).find(x => x.id === id);
@@ -486,12 +489,13 @@ async function renderPost(el) {
     <a class="more" href="news.html">← 소식 목록</a>
     <h1 style="margin-top:20px">${esc(post.title)}</h1>
     <div class="meta">${fmtDate(post.date)} ${(post.tags || []).filter(t => !HIDE_TAGS.includes(t)).map(t => `<a class="tag" href="news.html?tag=${encodeURIComponent(t)}">${esc(t)}</a>`).join('')}</div>
-    <div class="body">${post.html || ''}</div>
+    <div class="body">${ready ? '' : post.html || ''}</div>
     <div class="share">
       <button type="button" class="btn btn-line" id="blog-copy">네이버 블로그용 복사</button>
       <button type="button" class="btn btn-line" id="link-copy">글 주소 복사</button>
       <span class="muted" id="copy-msg" role="status"></span>
     </div>`;
+  if (ready) el.querySelector('.body').replaceWith(ready);
   const msg = el.querySelector('#copy-msg');
   const say = t => { msg.textContent = t; setTimeout(() => { msg.textContent = ''; }, 4000); };
   const pageUrl = location.href;
