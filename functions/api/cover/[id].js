@@ -1,7 +1,7 @@
 // GET /api/cover/:id — 노션 글의 대표사진을 이미지 그대로 돌려줍니다.
 // 페이스북 자동 게시(make.com)가 사진을 가져갈 때 씁니다.
 // 노션에 직접 올린 사진은 주소가 1시간 뒤 만료되므로, 요청 때마다 새 주소로 받아 전달합니다.
-import { notion, pageToItem } from '../../../lib/notion.js';
+import { notion, pageToItem, findFirstImage } from '../../../lib/notion.js';
 
 export async function onRequestGet({ env, params, request }) {
   const raw = String(params.id || '');
@@ -31,7 +31,7 @@ export async function onRequestGet({ env, params, request }) {
     if (!page.properties?.['게시']?.checkbox || dbId !== String(env.NOTION_DB || '').trim().replace(/-/g, '')) {
       return new Response('not found', { status: 404 });
     }
-    const { cover } = pageToItem(page);
+    const cover = pageToItem(page).cover || await findFirstImage(env, id);
     if (!cover) return new Response('no cover', { status: 404 });
     const img = await fetch(cover);
     if (!img.ok) return new Response('image error', { status: 502 });
