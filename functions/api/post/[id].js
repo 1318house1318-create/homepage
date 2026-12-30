@@ -1,5 +1,5 @@
 // GET /api/post/:id — 노션 글 하나의 본문을 HTML로 돌려줍니다.
-import { notion, pageToItem, blocksToHtml, json, cached } from '../../../lib/notion.js';
+import { notion, pageToItem, firstImage, coverPath, blocksToHtml, json, cached } from '../../../lib/notion.js';
 
 export async function onRequestGet({ env, params, request }) {
   const id = String(params.id || '').replace(/[^0-9a-f-]/gi, '');
@@ -20,6 +20,7 @@ export async function onRequestGet({ env, params, request }) {
         blocks.push(...r.results);
         cursor = r.has_more ? r.next_cursor : undefined;
       } while (cursor);
+      if (!item.cover && firstImage(blocks)) item.cover = coverPath(item.id);
       return json({ ...item, html: blocksToHtml(blocks) });
     } catch (e) {
       return new Response('not found', { status: 404 });
