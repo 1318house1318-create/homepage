@@ -1,5 +1,13 @@
 User-agent: *
 Allow: /
+Allow: /api/news
+Allow: /api/post/
+Allow: /api/cover/
+Allow: /api/file/
+Allow: /api/events
+Allow: /api/videos
+Allow: /api/stats
+Allow: /api/dingga
 Disallow: /api/
 
 Sitemap: https://www.1318house.org/sitemap.xml
